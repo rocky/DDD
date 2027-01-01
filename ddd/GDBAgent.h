@@ -6,25 +6,25 @@
 // Copyright (C) 2003-2025 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -56,7 +56,7 @@ class BreakPoint;
 // Debugger types
 //-----------------------------------------------------------------------------
 
-enum DebuggerType {DEBUGGER_INVALID = -1, BASH, GDB, PERL, MAKE };
+enum DebuggerType {DEBUGGER_INVALID = -1, BASH, GDB, PERL, MAKE, ZSH };
 
 //-----------------------------------------------------------------------------
 // Program language
@@ -66,7 +66,7 @@ enum DebuggerType {DEBUGGER_INVALID = -1, BASH, GDB, PERL, MAKE };
 #undef LANGUAGE_C		// DEC defines this
 #endif
 
-enum ProgramLanguage { 
+enum ProgramLanguage {
     LANGUAGE_ADA,		// Ada (GNAT), as supported by GDB
     LANGUAGE_BASH,		// Bash, as supported by bashdb.
     LANGUAGE_C,			// C-like: C, C++
@@ -78,6 +78,7 @@ enum ProgramLanguage {
     LANGUAGE_PERL,		// Perl, as supported by Perl.
     LANGUAGE_PHP,		// PHP, as supported by DBG.
     LANGUAGE_PYTHON,		// Python, as supported by PYDB.
+    LANGUAGE_ZSH,	        // zsh, as supported by zshdb.
     LANGUAGE_OTHER		// Others
 };
 
@@ -152,7 +153,7 @@ public:
 protected:
     enum State {
 	ReadyWithPrompt,
-	BusyOnCmd, 
+	BusyOnCmd,
 	BusyOnQuArray,
 	BusyOnInitialCmds
     };
@@ -245,7 +246,7 @@ public:
 
     // true iff command was sent.
     // If user_data == 0, _user_data remains unchanged.
-    bool send_user_cmd      (string cmd, void* user_data = 0);  
+    bool send_user_cmd      (string cmd, void* user_data = 0);
     bool send_user_ctrl_cmd (const string& cmd, void* user_data = 0);
 
 
@@ -283,7 +284,7 @@ public:
 
     // Debugger properties
     // True if debugger has `frame' command
-    bool has_frame_command() const    { return _has_frame_command; }	
+    bool has_frame_command() const    { return _has_frame_command; }
     bool has_frame_command(bool val)  { return _has_frame_command = val; }
 
     // True if debugger has `display' command
@@ -310,7 +311,7 @@ public:
     // `watch' capabilities
     WatchMode has_watch_command() const { return _has_watch_command; }
     WatchMode has_watch_command(WatchMode val)
-    { 
+    {
 	return _has_watch_command = val;
     }
 
@@ -333,7 +334,7 @@ public:
     // True if debugger has 'unwatch' command
     bool has_unwatch_command() const   { return _has_unwatch_command; }
     bool has_unwatch_command(bool val) { return _has_unwatch_command = val; }
-    
+
     // True if break info command contains breakpoint address
     bool break_info_has_address() const { return _break_info_has_address; }
     bool break_info_has_address(bool val) { return _break_info_has_address = val; }
@@ -352,7 +353,7 @@ public:
 
     // Current program language
     ProgramLanguage program_language() const   { return _program_language; }
-    ProgramLanguage program_language(ProgramLanguage val) 
+    ProgramLanguage program_language(ProgramLanguage val)
     {
 	if (_program_language != val)
 	{
@@ -365,15 +366,15 @@ public:
 
     // True if debugger can enable breakpoints
     bool has_disassembly() const
-    { 
-      return type() == GDB 
+    {
+      return type() == GDB
 	// || type() == PYDB  // In theory this could be done.
 	;
     }
 
     // True if debugger can enable breakpoints
     bool has_enable_command() const
-    { 
+    {
         return type() == BASH || type() == GDB;
     }
     bool has_disable_command() const
@@ -649,7 +650,7 @@ public:
 			       string& prefix, string& package, string& name);
 
     // Run program with given arguments
-    virtual string run_command(string args) const 
+    virtual string run_command(string args) const
 	{ return "run" + args; }
 
     // Run program, re-using current arguments
@@ -658,7 +659,7 @@ public:
     // Attach to process id PID
     virtual string attach_command(int pid, const string& file) const
 	{ /*UNUSED*/ (void (pid)); (void (file)); return ""; }
-    virtual string detach_command(int pid) const                
+    virtual string detach_command(int pid) const
 	{ /*UNUSED*/ (void (pid)); return ""; }
 
     // Default history file
@@ -679,12 +680,12 @@ public:
     // True if ANSWER ends in a prompt
     virtual bool ends_with_prompt(const string& answer);
     virtual bool ends_with_secondary_prompt(const string& answer) const
-    { 
+    {
 	/* Unused */ (void (answer));
 	return false;
     }
     virtual void cut_off_prompt(string& answer) const
-    { 
+    {
 	/* Unused */ (void (answer));
     }
     bool ends_with_yn(const string& answer) const;
@@ -692,7 +693,7 @@ public:
     // Return target init commands
     virtual string init_commands() const { return ""; }
 
-    // Return target settings 
+    // Return target settings
     virtual string settings() const { return ""; }
 
     // Clean up frame line
@@ -731,10 +732,10 @@ public:
         /* Unused */ (void (bp)); (void (info));
     }
 
-    virtual void restore_breakpoint_command (std::ostream& os, 
+    virtual void restore_breakpoint_command (std::ostream& os,
                     BreakPoint *bp, string pos, string num,
                     string cond, bool as_dummy) {
-        /* Unused */ (void (os)); (void (bp)); ((void) pos); 
+        /* Unused */ (void (os)); (void (bp)); ((void) pos);
                      (void (num)); (void (cond)); (void (as_dummy));
     }
 
@@ -801,7 +802,7 @@ protected:
     static void traceOutputHP(Agent *, void *, void *);
     static void traceErrorHP (Agent *, void *, void *);
 
-public:    
+public:
     // Terminator
     virtual void abort();
 };

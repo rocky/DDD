@@ -6,25 +6,25 @@
 // Copyright (C) 2003 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -69,6 +69,7 @@ bool is_single_display_cmd (const string& cmd, GDBAgent *gdb)
     case BASH:
     case MAKE:
     case PERL:
+    case ZSH:
     case DEBUGGER_INVALID:
 	return false;
     }
@@ -316,7 +317,7 @@ bool is_assign_cmd(const string& cmd, GDBAgent *gdb)
     if (type == PERL && cmd.contains("O ", 0))
 	return false;		// Setting command
 
-    return cmd.matches(rxset1_cmd) || 
+    return cmd.matches(rxset1_cmd) ||
 	((type == GDB) && cmd.matches(rxset2_cmd)) ||
 	((type == PERL) && cmd.matches(rxset3_cmd));
 }
@@ -396,6 +397,7 @@ bool is_file_cmd (const string& cmd, GDBAgent *gdb)
 	return cmd.contains("exec ", 0);
 
     case BASH:
+    case ZSH:
 	return cmd.contains("exec ", 0);
 
     case MAKE:
@@ -413,7 +415,7 @@ bool is_file_cmd (const string& cmd, GDBAgent *gdb)
 bool is_graph_cmd (const string& cmd)
 {
 #if RUNTIME_REGEX
-    static regex rxgraph_cmd("[ \t]*graph[ \t]+.*"); 
+    static regex rxgraph_cmd("[ \t]*graph[ \t]+.*");
 #endif
 
     return cmd.matches(rxgraph_cmd);
@@ -492,7 +494,7 @@ static bool starts_with(const string& cmd, const string& prefix)
     if (prefix.empty())
 	return false;
 
-    return cmd == prefix || 
+    return cmd == prefix ||
 	(prefix.contains(' ', -1) && cmd.contains(prefix, 0)) ||
 	cmd.contains(prefix + " ", 0);
 }
@@ -561,17 +563,17 @@ bool is_file_pos(const string& arg)
     return a.matches(rxfilepos);
 }
 
-// Return true if CMD begins recording commands 
+// Return true if CMD begins recording commands
 bool starts_recording(const string& cmd)
 {
     return cmd.contains("if", 0) ||
 	cmd.contains("while", 0) ||
 	cmd.contains("def", 0) ||
 	cmd.contains("doc", 0) ||
-	cmd.contains("comm", 0); 
+	cmd.contains("comm", 0);
 }
 
-// Return true if CMD ends recording commands 
+// Return true if CMD ends recording commands
 bool ends_recording(const string& cmd)
 {
     return cmd == "end";
@@ -601,13 +603,14 @@ int display_index (const string& gdb_answer, GDBAgent *gdb)
 
     switch (gdb->type())
     {
-    case GDB: 
+    case GDB:
 	prx = &rxgdb_begin_of_display;
 	break;
 
     case BASH:
     case MAKE:
     case PERL:
+    case ZSH:
 	prx = &rxdbx_begin_of_display;
 	break;
     case DEBUGGER_INVALID:
@@ -746,13 +749,14 @@ static int display_info_index (const string& gdb_answer, GDBAgent *gdb)
 
     switch (gdb->type())
     {
-    case GDB: 
+    case GDB:
 	prx = &rxgdb_begin_of_display_info;
 	break;
 
     case BASH:
     case MAKE:
     case PERL:
+    case ZSH:
     case DEBUGGER_INVALID:
 	return -1;		// No displays in these debuggers
     }
@@ -819,6 +823,7 @@ string read_next_disp_info (string& gdb_answer, GDBAgent *gdb)
     case PERL:
     case BASH:
     case MAKE:
+    case ZSH:
     case DEBUGGER_INVALID:
 	break;			// FIXME
     }
@@ -837,6 +842,7 @@ string get_info_disp_str (const string& display_info, GDBAgent *gdb)
     case PERL:
     case BASH:
     case MAKE:
+    case ZSH:
     case DEBUGGER_INVALID:
 	return "";		// FIXME
     }
@@ -853,6 +859,7 @@ bool disp_is_disabled (const string& info_disp_str, GDBAgent *gdb)
 	return info_disp_str.length() > 0 && info_disp_str[0] == 'n';
 
     case BASH:
+    case ZSH:
     case MAKE:
     case PERL:
     case DEBUGGER_INVALID:
@@ -886,6 +893,7 @@ string  read_disp_nr_str (string& display, GDBAgent *gdb)
 
     case PERL:
     case BASH:
+    case ZSH:
     case MAKE:
     case DEBUGGER_INVALID:
 	return "";		// FIXME
@@ -972,6 +980,6 @@ string get_scope(const string& where_output)
 
     int start_of_name = index + 1;
 
-    return where_output.at(start_of_name, 
+    return where_output.at(start_of_name,
 			   end_of_name - start_of_name);
 }

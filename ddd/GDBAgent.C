@@ -6,25 +6,25 @@
 // Copyright (C) 2001-2025 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -37,32 +37,32 @@ char GDBAgent_rcsid[] =
 //           appeared in fourth quarter, 1992
 // Newsgroups: rec.humor.funny.reruns
 // Date: Tue, 23 Dec 97 13:20:02 EST
-// 
+//
 // For the first bug of Christmas, my manager said to me
 //      See if they can do it again.
-// 
+//
 // For the second bug of Christmas, my manager said to me
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the third bug of Christmas, my manager said to me
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the fourth bug of Christmas, my manager said to me
 //      Run with the debugger
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the fifth bug of Christmas, my manager said to me
 //      Ask for a dump
 //      Run with the debugger
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the sixth bug of Christmas, my manager said to me
 //      Reinstall the software
 //      Ask for a dump
@@ -70,7 +70,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the seventh bug of Christmas, my manager said to me
 //      Say they need an upgrade
 //      Reinstall the software
@@ -79,7 +79,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the eighth bug of Christmas, my manager said to me
 //      Find a way around it
 //      Say they need an upgrade
@@ -89,7 +89,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the ninth bug of Christmas, my manager said to me
 //      Blame it on the hardware
 //      Find a way around it
@@ -100,7 +100,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the tenth bug of Christmas, my manager said to me
 //      Change the documentation
 //      Blame it on the hardware
@@ -112,7 +112,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the eleventh bug of Christmas, my manager said to me
 //      Say it's not supported
 //      Change the documentation
@@ -125,7 +125,7 @@ char GDBAgent_rcsid[] =
 //      Try to reproduce it
 //      Ask them how they did it and
 //      See if they can do it again.
-// 
+//
 // For the twelfth bug of Christmas, my manager said to me
 //      Tell them it's a feature
 //      Say it's not supported
@@ -150,6 +150,7 @@ char GDBAgent_rcsid[] =
 #include "GDBAgent_GDB.h"
 #include "GDBAgent_MAKE.h"
 #include "GDBAgent_PERL.h"
+#include "GDBAgent_ZSH.h"
 #include "base/cook.h"
 #include "ddd.h"
 #include "string-fun.h"
@@ -312,6 +313,8 @@ GDBAgent::Create (XtAppContext app_context,
 	    return (GDBAgent *) new GDBAgent_PERL (app_context, gdb_call); break;
 	case MAKE:
 	    return (GDBAgent *) new GDBAgent_MAKE (app_context, gdb_call); break;
+	case ZSH:
+	    return (GDBAgent *) new GDBAgent_ZSH (app_context, gdb_call); break;
 	default:
 	    assert (0);
     }
@@ -337,7 +340,7 @@ void GDBAgent::trace(const char *prefix, void *call_data) const
     s.gsub("\\n", nl);
 
     if (s_ends_with_nl)
-	s = s.before(int(s.length() - 1)) + "\\n" + 
+	s = s.before(int(s.length() - 1)) + "\\n" +
 	    s.from(int(s.length() - 1));
 
 
@@ -358,7 +361,7 @@ void GDBAgent::trace(const char *prefix, void *call_data) const
     dddlog << ltime << (strlen(ltime)!=0 ?"\n":"") << prefix << s << '\n';
     dddlog.flush();
 }
-    
+
 void GDBAgent::traceInputHP(Agent *source, void *, void *call_data)
 {
     GDBAgent *gdb = ptr_cast(GDBAgent, source);
@@ -410,7 +413,7 @@ void GDBAgent::start_plus (OAProc   on_answer,
 
     if (qu_count > 0) {
 	questions_waiting = true;
-	init_qu_array(cmds, qu_datas, qu_count, 
+	init_qu_array(cmds, qu_datas, qu_count,
 		      on_qu_array_completion, qa_data);
 	qa_data_registered = true;
     }
@@ -488,7 +491,7 @@ bool GDBAgent::send_user_cmd_plus (const std::vector<string>& cmds,
 				   void* user_data)
 {
     qa_data_registered = false;
-    if (state != ReadyWithPrompt) 
+    if (state != ReadyWithPrompt)
 	return false;
 
     if (user_data)
@@ -619,7 +622,7 @@ string GDBAgent::requires_reply (const string& answer)
     last_line.downcase();
     strip_control(last_line);
 
-    if (last_line.contains("end") 
+    if (last_line.contains("end")
 	|| last_line.contains("line")
 	|| last_line.contains("more")
 	|| last_line.contains("cont:")
@@ -697,9 +700,9 @@ void GDBAgent::strip_control(string& answer) const
 		}
 	        else
 		{
-		    // '\r' followed by something else: 
+		    // '\r' followed by something else:
 		    // Return to beginning of line
-		    while (target_index > 0 && 
+		    while (target_index > 0 &&
 			   answer[target_index - 1] != '\n')
 			target_index--;
 		}
@@ -767,7 +770,7 @@ void GDBAgent::strip_control(string& answer) const
 	    // `\e[22;1H', `\e[7m', `\e[K', regardless of TERM
 	    // settings.  We simply weed out everything up to and
 	    // including to the next letter.
-	    while (source_index < int(answer.length()) && 
+	    while (source_index < int(answer.length()) &&
 		   !isalpha(answer[source_index]))
 		source_index++;
 
@@ -1008,7 +1011,7 @@ void GDBAgent::handle_input(string& answer)
 	    if (buffer_gdb_output())
 	    {
 		// Buffer answer
-		ready_to_process = 
+		ready_to_process =
 		    had_a_prompt || ends_with_yn(complete_answer);
 
 		if (flush_next_output() && !ready_to_process)
@@ -1018,8 +1021,8 @@ void GDBAgent::handle_input(string& answer)
 		    ready_to_process = true;
 
 		    // Don't include it in the complete answer
-		    complete_answer = 
-			complete_answer.before(int(complete_answer.length() - 
+		    complete_answer =
+			complete_answer.before(int(complete_answer.length() -
 						   answer.length()));
 		}
 		else
@@ -1041,7 +1044,7 @@ void GDBAgent::handle_input(string& answer)
 		{
 		    strip_control(answer);
 		}
-		
+
 		on_answer(answer, user_data);
 	    }
 	}
@@ -1053,7 +1056,7 @@ void GDBAgent::handle_input(string& answer)
             // Set new state and call answer procedure
 	    if (state == BusyOnInitialCmds)
 	    {
-		if (!questions_waiting) 
+		if (!questions_waiting)
 		{
 		    state = ReadyWithPrompt;
 		    callHandlers(ReadyForCmd, (void *)true);
@@ -1417,6 +1420,7 @@ string GDBAgent::dereferenced_expr(const string& expr) const
     case LANGUAGE_MAKE:
     case LANGUAGE_PHP:
     case LANGUAGE_PERL:
+    case LANGUAGE_ZSH:
 	// Perl has three `dereferencing' operators, depending on the
 	// type of reference.  The `deref()' function provides a
 	// better solution.
@@ -1484,9 +1488,10 @@ string GDBAgent::address_expr(string expr) const
 
     case LANGUAGE_BASH:
     case LANGUAGE_MAKE:
-    case LANGUAGE_PHP:          // Is this right? 
+    case LANGUAGE_PHP:          // Is this right?
     case LANGUAGE_PERL:
-	return "";		// No such thing in bash/make/Perl
+    case LANGUAGE_ZSH:
+	return "";		// No such thing in bash/make/Perl/zsh
 
     case LANGUAGE_ADA:
 	return "";		// Not supported in GNAT/Ada
@@ -1514,6 +1519,7 @@ string GDBAgent::index_expr(const string& expr, const string& index) const
 	    return expr + "[" + index + "]";
 
     case LANGUAGE_BASH:
+    case LANGUAGE_ZSH:
       return "${" + expr + "[" + index + "]}";
 
     // Not sure if this is really right.
@@ -1547,6 +1553,7 @@ int GDBAgent::default_index_base() const
     case LANGUAGE_PHP:
     case LANGUAGE_PYTHON:
     case LANGUAGE_OTHER:
+    case LANGUAGE_ZSH:
 	return 0;
     }
 
@@ -1572,6 +1579,7 @@ string GDBAgent::member_separator() const
 
     case LANGUAGE_BASH:
     case LANGUAGE_MAKE:   // Might consider members of archives. Or target stem
+    case LANGUAGE_ZSH:
         return "";
 
     case LANGUAGE_ADA:
@@ -1611,6 +1619,7 @@ void GDBAgent::normalize_address(string& addr) const
 	case LANGUAGE_PHP:
 	case LANGUAGE_PYTHON:
 	case LANGUAGE_OTHER:
+	case LANGUAGE_ZSH:
 	    addr.prepend("0x");
 	    break;
 
@@ -1698,10 +1707,11 @@ ProgramLanguage GDBAgent::program_language(string text)
 	{ "perl",    LANGUAGE_PERL },
 	{ "python",  LANGUAGE_PYTHON },
 	{ "php",     LANGUAGE_PHP },
-	{ "auto",    LANGUAGE_OTHER }  // Keep current language
+	{ "auto",    LANGUAGE_OTHER },  // Keep current language
+	{ "zsh",     LANGUAGE_ZSH }
     };
 
-    for (int i = 0; 
+    for (int i = 0;
 	 i < int(sizeof(language_table) / sizeof(language_table[0])); i++)
     {
 	if (contains_word(text, language_table[i].name))
@@ -1904,8 +1914,9 @@ string GDBAgent::clear_command(string pos, bool clear_next, int first_bp)
         case GDB:
             return "clear " + pos;
 
+        case ZSH:
         case BASH:
-            // `zshdb' has no `clear' command; delete the breakpoints
+            // bashdb and `zshdb' has no `clear' command; delete the breakpoints
             // by number, as below.  `bashdb' understands that, too.
             break;
 

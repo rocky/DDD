@@ -5,29 +5,29 @@
 // Copyright (C) 2001 Universitaet Passau, Germany.
 // Copyright (C) 2001-2025 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char options_rcsid[] = 
+char options_rcsid[] =
     "$Id$";
 
 #include "options.h"
@@ -127,7 +127,7 @@ extern "C" int pclose(FILE *stream);
 //-----------------------------------------------------------------------------
 
 // If the current state file has changed, return true.
-// If MODE is ACKNOWLEDGE, refer to last acknowledgement time.  
+// If MODE is ACKNOWLEDGE, refer to last acknowledgement time.
 // If MODE is ACCESS, refer to last access time (read or write).
 // If RESET is given, reset modification time.
 enum ChangeMode { ACKNOWLEDGE, ACCESS };
@@ -140,7 +140,7 @@ static bool options_file_has_changed(ChangeMode mode, bool reset = false);
 
 void sourceToggleFindWordsOnlyCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.find_words_only = info->set;
@@ -155,7 +155,7 @@ void sourceToggleFindWordsOnlyCB (Widget, XtPointer, XtPointer call_data)
 
 void sourceToggleFindCaseSensitiveCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.find_case_sensitive = info->set;
@@ -170,7 +170,7 @@ void sourceToggleFindCaseSensitiveCB (Widget, XtPointer, XtPointer call_data)
 
 void sourceToggleCacheSourceFilesCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.cache_source_files = info->set;
@@ -186,7 +186,7 @@ void sourceToggleCacheSourceFilesCB (Widget, XtPointer, XtPointer call_data)
 
 void sourceToggleCacheMachineCodeCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.cache_machine_code = info->set;
@@ -249,7 +249,7 @@ void sourceSetUseSourcePathCB (Widget, XtPointer client_data, XtPointer)
 
 void sourceSetAllRegistersCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (info->set)
@@ -263,7 +263,7 @@ void sourceSetAllRegistersCB (Widget, XtPointer, XtPointer call_data)
 
 void sourceSetIntRegistersCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (info->set)
@@ -291,7 +291,7 @@ void sourceSetTabWidthCB (Widget, XtPointer, XtPointer call_data)
 
 void graphToggleDetectAliasesCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.detect_aliases = info->set;
@@ -307,11 +307,11 @@ void graphToggleDetectAliasesCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleAlign2dArraysCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.align_2d_arrays = info->set;
-    string displaying_arrays_as = 
+    string displaying_arrays_as =
         "Two-dimensional arrays will be displayed as ";
 
     if (info->set)
@@ -324,7 +324,7 @@ void graphToggleAlign2dArraysCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleShowHintsCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     Arg args[10];
@@ -342,7 +342,7 @@ void graphToggleShowHintsCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleShowAnnotationsCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     Arg args[10];
@@ -362,7 +362,7 @@ void graphToggleShowAnnotationsCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleShowDependentTitlesCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.show_dependent_display_titles = info->set;
@@ -378,7 +378,7 @@ void graphToggleShowDependentTitlesCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleClusterDisplaysCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.cluster_displays = info->set;
@@ -393,7 +393,7 @@ void graphToggleClusterDisplaysCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleSnapToGridCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     Arg args[10];
@@ -412,7 +412,7 @@ void graphToggleSnapToGridCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleCompactLayoutCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     LayoutMode mode = RegularLayoutMode;
@@ -434,7 +434,7 @@ void graphToggleCompactLayoutCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleAutoLayoutCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     Arg args[10];
@@ -452,7 +452,7 @@ void graphToggleAutoLayoutCB(Widget, XtPointer, XtPointer call_data)
 
 void graphToggleAutoCloseCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.auto_close_data_window = info->set;
@@ -493,7 +493,7 @@ void graphSetGridSizeCB (Widget, XtPointer, XtPointer call_data)
 void graphSetDisplayPlacementCB(Widget, XtPointer client_data,
                                 XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (info->set)
@@ -507,7 +507,7 @@ void graphSetDisplayPlacementCB(Widget, XtPointer client_data,
             set_status("New displays will be placed "
                        "below the downmost display.");
             break;
-            
+
         case XmHORIZONTAL:
             set_status("New displays will be placed on the "
                        "right of the rightmost display.");
@@ -548,11 +548,11 @@ void graphSetOverviewModeCB(Widget, XtPointer client_data, XtPointer)
 
 void dddToggleGroupIconifyCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.group_iconify = info->set;
-    string ddd_windows_are_iconified = 
+    string ddd_windows_are_iconified =
         DDD_NAME " windows are iconified ";
 
     if (info->set)
@@ -565,7 +565,7 @@ void dddToggleGroupIconifyCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleRaiseWhenReadyCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.raise_when_ready = info->set;
@@ -595,7 +595,7 @@ void dddSetGlobalTabCompletionCB(Widget, XtPointer client_data, XtPointer)
 
 void dddToggleSeparateExecWindowCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.separate_exec_window = info->set;
@@ -603,10 +603,10 @@ void dddToggleSeparateExecWindowCB (Widget, XtPointer, XtPointer call_data)
         "Debugged program will be executed in ";
 
     if (info->set)
-        set_status(debugged_program_will_be_executed_in 
+        set_status(debugged_program_will_be_executed_in
                    + "a separate execution window.");
     else
-        set_status(debugged_program_will_be_executed_in 
+        set_status(debugged_program_will_be_executed_in
                    + "the " DDD_NAME " debugger console.");
 
     update_options();
@@ -614,7 +614,7 @@ void dddToggleSeparateExecWindowCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleCheckGrabsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.check_grabs = info->set;
@@ -629,7 +629,7 @@ void dddToggleCheckGrabsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleSaveHistoryOnExitCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.save_history_on_exit = info->set;
@@ -644,7 +644,7 @@ void dddToggleSaveHistoryOnExitCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleSuppressWarningsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.suppress_warnings = info->set;
@@ -659,7 +659,7 @@ void dddToggleSuppressWarningsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleWarnIfLockedCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.warn_if_locked = info->set;
@@ -676,7 +676,7 @@ void dddToggleWarnIfLockedCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleButtonTipsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.button_tips = info->set;
@@ -691,7 +691,7 @@ void dddToggleButtonTipsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleValueTipsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.value_tips = info->set;
@@ -706,7 +706,7 @@ void dddToggleValueTipsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleButtonDocsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.button_docs = info->set;
@@ -721,7 +721,7 @@ void dddToggleButtonDocsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleValueDocsCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.value_docs = info->set;
@@ -736,7 +736,7 @@ void dddToggleValueDocsCB (Widget, XtPointer, XtPointer call_data)
 
 void dddToggleSaveOptionsOnExitCB (Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.save_options_on_exit = info->set;
@@ -810,7 +810,7 @@ static void post_startup_warning(Widget w)
     (void) w;                        // Use it
 }
 
-static string next_ddd_will_start_with = 
+static string next_ddd_will_start_with =
     "Next " DDD_NAME " invocation will start-up with ";
 
 void dddSetSeparateWindowsCB (Widget w, XtPointer client_data, XtPointer)
@@ -926,13 +926,13 @@ void dddSetKeyboardFocusPolicyCB (Widget w, XtPointer client_data, XtPointer)
         Widget default_button = 0;
 
         Widget bulletin_board = w;
-        while (bulletin_board != 0 && 
+        while (bulletin_board != 0 &&
                !XtIsSubclass(bulletin_board, xmBulletinBoardWidgetClass))
             bulletin_board = XtParent(bulletin_board);
 
         if (bulletin_board != 0)
         {
-            XtVaGetValues(bulletin_board, 
+            XtVaGetValues(bulletin_board,
                           XmNdefaultButton, &default_button, XtPointer(0));
         }
 
@@ -983,7 +983,7 @@ static void report_debugger_type()
 
     if (!type_ok || app_data.auto_debugger)
     {
-        set_status("Next " DDD_NAME 
+        set_status("Next " DDD_NAME
                    " invocation will determine the debugger automatically.");
     }
     else
@@ -1001,7 +1001,7 @@ static void report_debugger_type()
 
 void dddSetDebuggerCB (Widget w, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (!info->set)
@@ -1041,7 +1041,7 @@ void dddSetDebuggerVariantCB (Widget w, XtPointer client_data,
 
 void dddToggleAutoDebuggerCB(Widget w, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.auto_debugger = info->set;
@@ -1052,10 +1052,10 @@ void dddToggleAutoDebuggerCB(Widget w, XtPointer, XtPointer call_data)
     post_startup_warning(w);
 }
 
-void dddSetCutCopyPasteBindingsCB (Widget, XtPointer client_data, 
+void dddSetCutCopyPasteBindingsCB (Widget, XtPointer client_data,
                                    XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (!info->set)
@@ -1067,11 +1067,11 @@ void dddSetCutCopyPasteBindingsCB (Widget, XtPointer client_data,
     switch (style)
     {
     case KDEBindings:
-        set_status(next_ddd_will_start_with + 
+        set_status(next_ddd_will_start_with +
                    "KDE-style Cut/Copy/Paste bindings.");
         break;
     case MotifBindings:
-        set_status(next_ddd_will_start_with + 
+        set_status(next_ddd_will_start_with +
                    "Motif-style Cut/Copy/Paste bindings.");
         break;
     }
@@ -1079,10 +1079,10 @@ void dddSetCutCopyPasteBindingsCB (Widget, XtPointer client_data,
     update_options();
 }
 
-void dddSetSelectAllBindingsCB (Widget, XtPointer client_data, 
+void dddSetSelectAllBindingsCB (Widget, XtPointer client_data,
                                 XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (!info->set)
@@ -1094,11 +1094,11 @@ void dddSetSelectAllBindingsCB (Widget, XtPointer client_data,
     switch (style)
     {
     case KDEBindings:
-        set_status(next_ddd_will_start_with + 
+        set_status(next_ddd_will_start_with +
                    "KDE-style Select All bindings.");
         break;
     case MotifBindings:
-        set_status(next_ddd_will_start_with + 
+        set_status(next_ddd_will_start_with +
                    "Motif-style Select All bindings.");
         break;
     }
@@ -1265,7 +1265,7 @@ static void detach()
 }
 
 // Get core from running program
-static bool _get_core(const string& session, unsigned long flags, 
+static bool _get_core(const string& session, unsigned long flags,
                       string& target)
 {
     const bool may_kill    = (flags & MAY_KILL);
@@ -1337,7 +1337,7 @@ static bool _get_core(const string& session, unsigned long flags,
 
             // Get new core file from running process
             StatusDelay delay("Getting core dump via ptrace()");
-            
+
             // 1. Stop the program being debugged, using a STOP signal.
             kill(info.pid, SIGSTOP);
 
@@ -1355,7 +1355,7 @@ static bool _get_core(const string& session, unsigned long flags,
             else
             {
                 // 4. Get a core file from the running process
-                ok = ptrace(PTRACE_DUMPCORE, info.pid, 
+                ok = ptrace(PTRACE_DUMPCORE, info.pid,
                             int(gcore_target.chars()), 0);
 
                 if (ok < 0)
@@ -1363,7 +1363,7 @@ static bool _get_core(const string& session, unsigned long flags,
                   std::cerr << ddd_NAME ": PTRACE_DUMPCORE: "
                          << strerror(errno) << '\n';
                 }
-            
+
                 // 5. Detach from the debuggee, leaving it stopped
                 kill(info.pid, SIGSTOP);
                 ok = ptrace(PTRACE_DETACH, info.pid, 0x1, SIGSTOP);
@@ -1389,7 +1389,7 @@ static bool _get_core(const string& session, unsigned long flags,
             if (dont_save)
                 return false;        // unsupported
     }
-    
+
 
     if (may_gcore)
     {
@@ -1494,7 +1494,7 @@ static bool _get_core(const string& session, unsigned long flags,
 
             // Since g77 catches SIGABRT, we disable its handler first.
             std::ostringstream os;
-            os << "signal(" << SIGABRT << ", " 
+            os << "signal(" << SIGABRT << ", "
                << (unsigned long)SIG_DFL << ")";
             gdb_question(gdb->print_command(string(os)));
 
@@ -1506,7 +1506,7 @@ static bool _get_core(const string& session, unsigned long flags,
         {
             // It worked.  Fine!  Move generated core file to target.
             bool ok = move(core, target);
-            
+
             if (!ok)
             {
                 // Move failed.  Sorry.
@@ -1548,7 +1548,7 @@ static bool _get_core(const string& session, unsigned long flags,
     return false;
 }
 
-static bool get_core(const string& session, unsigned long flags, 
+static bool get_core(const string& session, unsigned long flags,
                      string& target)
 {
     const bool interact      = (flags & MAY_INTERACT);
@@ -1590,7 +1590,7 @@ static bool options_file_has_changed(ChangeMode mode, bool reset)
     time_t modification_time = last_modification_time(options_file);
 
 #if 0
-    std::clog << quote(options_file) << " last modified " 
+    std::clog << quote(options_file) << " last modified "
               << ctime(&modification_time);
 #endif
 
@@ -1643,7 +1643,7 @@ static void reload_options()
 
     string file = session_state_file(session);
 
-    StatusDelay *delay_ptr = 
+    StatusDelay *delay_ptr =
         new StatusDelay("Loading options from " + quote(file));
 
     XrmDatabase session_db = XrmGetFileDatabase(file.chars());
@@ -1667,7 +1667,7 @@ static void reload_options()
     XrmMergeDatabases(session_db, &target);
 
     XtVaGetApplicationResources(toplevel, (XtPointer)&app_data,
-                                ddd_resources, ddd_resources_size, 
+                                ddd_resources, ddd_resources_size,
                                 XtPointer(0));
 
     // Keep session ID across reloads
@@ -1743,11 +1743,11 @@ static void CheckOptionsFileCB(XtPointer client_data, XtIntervalId *id)
         if (!XtIsManaged(dialog))
             manage_and_raise(dialog);
     }
-    
+
     if (app_data.check_options > 0)
     {
         // Try again later
-        check_options_timer = 
+        check_options_timer =
             XtAppAddTimeOut(XtWidgetToApplicationContext(find_shell()),
                             app_data.check_options * 1000,
                             CheckOptionsFileCB, client_data);
@@ -1759,7 +1759,7 @@ void check_options_file()
     if (check_options_timer != 0)
         XtRemoveTimeOut(check_options_timer);
 
-    check_options_timer = 
+    check_options_timer =
         XtAppAddTimeOut(XtWidgetToApplicationContext(find_shell()), 0,
                         CheckOptionsFileCB, XtPointer(0));
 }
@@ -1777,7 +1777,7 @@ static bool is_fallback_value(const string& resource, string val)
     static String app_class = 0;
 
     if (app_name == 0)
-        XtGetApplicationNameAndClass(XtDisplay(find_shell()), 
+        XtGetApplicationNameAndClass(XtDisplay(find_shell()),
                                      &app_name, &app_class);
 
     string str_name  = string(app_name)  + "*" + resource;
@@ -1785,7 +1785,7 @@ static bool is_fallback_value(const string& resource, string val)
 
     char *type;
     XrmValue xrmvalue;
-    Bool success = XrmGetResource(default_db, str_name.chars(), str_class.chars(), 
+    Bool success = XrmGetResource(default_db, str_name.chars(), str_class.chars(),
                                   &type, &xrmvalue);
     string default_val = NO_GDB_ANSWER;
 
@@ -1811,14 +1811,14 @@ static bool is_fallback_value(const string& resource, string val)
     return val == default_val;
 }
 
-static string app_value(const string& resource, const string& value, 
+static string app_value(const string& resource, const string& value,
                         Boolean check_default)
 {
     static String app_name  = 0;
     static String app_class = 0;
 
     if (app_name == 0)
-        XtGetApplicationNameAndClass(XtDisplay(find_shell()), 
+        XtGetApplicationNameAndClass(XtDisplay(find_shell()),
                                      &app_name, &app_class);
 
     string prefix = "";
@@ -1840,7 +1840,7 @@ static string app_value(const string& resource, const string& value,
 
 inline const _XtString bool_value(Boolean value)
 {
-    // Since GDB uses `on' and `off' for its settings, we do so, too. 
+    // Since GDB uses `on' and `off' for its settings, we do so, too.
     return value ? "on" : "off";
 }
 
@@ -1858,7 +1858,7 @@ inline const _XtString binding_value(BindingStyle value)
     return "";                        // Never reached
 }
 
-static string bool_app_value(const string& name, Boolean value, 
+static string bool_app_value(const string& name, Boolean value,
                              Boolean check_default = False)
 {
     return app_value(name, bool_value(value), check_default);
@@ -1905,11 +1905,11 @@ static string widget_value(Widget w, const _XtString name,
                            Boolean check_default = False)
 {
     String value = 0;
-    XtVaGetValues(w, 
+    XtVaGetValues(w,
                   XtVaTypedArg, name, XtRString, &value, sizeof(value),
                   XtPointer(0));
 
-    return string_app_value(string(XtName(w)) + "." + name, value, 
+    return string_app_value(string(XtName(w)) + "." + name, value,
                             check_default);
 }
 
@@ -2060,7 +2060,7 @@ static string widget_geometry(Widget w, bool include_size = false)
     geometry << "+" << attr.x << "+" << attr.y;
     string geo(geometry);
 
-    return string_app_value(string(XtName(w)) + ".geometry", geo.chars(), 
+    return string_app_value(string(XtName(w)) + ".geometry", geo.chars(),
                             check_default);
 }
 
@@ -2101,7 +2101,7 @@ bool get_restart_commands(string& restart, unsigned long flags)
     const bool save_session = (flags & SAVE_SESSION);
     const bool reload_file  = !(flags & DONT_RELOAD_FILE);
 
-    string session = 
+    string session =
         (save_session ? app_data.session : DEFAULT_SESSION.chars());
 
     ProgramInfo info;
@@ -2121,14 +2121,14 @@ bool get_restart_commands(string& restart, unsigned long flags)
     if (!breakpoints_ok)
     {
         if (interact)
-            post_warning("Could not save all breakpoints", 
+            post_warning("Could not save all breakpoints",
                          "breakpoint_missing_warning");
         ok = false;
     }
 
     bool core_ok = false;
     string core;
-    bool have_data = 
+    bool have_data =
         info.running || (!info.core.empty() && info.core != NO_GDB_ANSWER);
 
     bool have_data_displays = (data_disp->count_data_displays() > 0);
@@ -2184,6 +2184,7 @@ bool get_restart_commands(string& restart, unsigned long flags)
 
         case PERL:
         case BASH:
+        case ZSH:
         case MAKE:
             if (!info.file.empty() && info.file != NO_GDB_ANSWER)
             {
@@ -2212,7 +2213,7 @@ static bool save_options_init(unsigned long flags)
     const bool save_geometry = (flags & SAVE_GEOMETRY);
     const bool interact      = (flags & MAY_INTERACT);
 
-    string session = 
+    string session =
         (save_session ? app_data.session : DEFAULT_SESSION.chars());
 
     create_session_dir(session);
@@ -2232,7 +2233,7 @@ static bool save_options_init(unsigned long flags)
         if (!is.is_open())
         {
             // File not found: create a new one
-            dddinit = 
+            dddinit =
                 "! " DDD_NAME " initialization file\n"
                 "! Enter your personal " DDD_NAME " resources here.\n"
                 "\n";
@@ -2293,7 +2294,7 @@ static bool save_options_init(unsigned long flags)
     if (app_data.initial_session != 0)
     {
         os << "\n! Session.\n";
-        os << string_app_value(XtNinitialSession, app_data.initial_session) 
+        os << string_app_value(XtNinitialSession, app_data.initial_session)
            << '\n';
     }
 
@@ -2306,6 +2307,7 @@ static bool save_options_init(unsigned long flags)
     string gdb_settings  = GDBAgent_GDB_settings;
     string make_settings = GDBAgent_MAKE_settings;
     string perl_settings = GDBAgent_PERL_settings;
+    string zsh_settings  = GDBAgent_ZSH_settings;
 
     if (need_settings() || need_save_defines())
     {
@@ -2332,6 +2334,10 @@ static bool save_options_init(unsigned long flags)
 
         case PERL:
             perl_settings = settings;
+            break;
+
+        case ZSH:
+            zsh_settings = settings;
             break;
 
         case DEBUGGER_INVALID:
@@ -2368,13 +2374,13 @@ static bool save_options_init(unsigned long flags)
     // Misc stuff
     os << "\n! Misc preferences.\n";
     unsigned char policy = '\0';
-    XtVaGetValues(command_shell, 
+    XtVaGetValues(command_shell,
                   XmNkeyboardFocusPolicy, &policy,
                   XtPointer(0));
     switch (policy)
     {
     case XmPOINTER:
-        os << string_app_value(string(XmNkeyboardFocusPolicy), "POINTER") 
+        os << string_app_value(string(XmNkeyboardFocusPolicy), "POINTER")
            << '\n';
         break;
     case XmEXPLICIT:
@@ -2397,12 +2403,12 @@ static bool save_options_init(unsigned long flags)
                          app_data.blink_while_busy) << '\n';
     os << bool_app_value(XtNsplashScreen,
                          app_data.splash_screen) << '\n';
-    os << bool_app_value(XtNstartupTips, 
+    os << bool_app_value(XtNstartupTips,
                          app_data.startup_tips) << '\n';
 
     // Keys
     os << "\n! Keys.\n";
-    os << bool_app_value(XtNglobalTabCompletion, 
+    os << bool_app_value(XtNglobalTabCompletion,
                          app_data.global_tab_completion) << '\n';
     os << binding_app_value(XtNcutCopyPasteBindings,
                             app_data.cut_copy_paste_bindings) << '\n';
@@ -2417,7 +2423,7 @@ static bool save_options_init(unsigned long flags)
     os << widget_value(data_disp->graph_edit, XtNshowAnnotations) << '\n';
     os << widget_value(data_disp->graph_edit, XtNlayoutMode) << '\n';
     os << widget_value(data_disp->graph_edit, XtNautoLayout) << '\n';
-    os << bool_app_value(XtNshowBaseDisplayTitles, 
+    os << bool_app_value(XtNshowBaseDisplayTitles,
                          app_data.show_base_display_titles) << '\n';
     os << bool_app_value(XtNshowDependentDisplayTitles,
                          app_data.show_dependent_display_titles) << '\n';
@@ -2431,14 +2437,14 @@ static bool save_options_init(unsigned long flags)
                   XtPointer(0));
     if (!save_session && grid_width == grid_height)
     {
-        os << int_app_value(string(XtName(data_disp->graph_edit)) + "." 
+        os << int_app_value(string(XtName(data_disp->graph_edit)) + "."
                             + XtCGridSize, grid_width, True) << '\n';
     }
     else
     {
-        os << int_app_value(string(XtName(data_disp->graph_edit)) + "." 
+        os << int_app_value(string(XtName(data_disp->graph_edit)) + "."
                             + XtNgridWidth,  grid_width, True) << '\n';
-        os << int_app_value(string(XtName(data_disp->graph_edit)) + "." 
+        os << int_app_value(string(XtName(data_disp->graph_edit)) + "."
                             + XtNgridHeight, grid_height, True) << '\n';
     }
     os << bool_app_value(XtNdetectAliases,  app_data.detect_aliases)   << '\n';
@@ -2451,9 +2457,9 @@ static bool save_options_init(unsigned long flags)
 
     os << bool_app_value(XtNalign2dArrays, app_data.align_2d_arrays)  << '\n';
 
-    os << orientation_app_value(XtNarrayOrientation, 
+    os << orientation_app_value(XtNarrayOrientation,
                                 app_data.array_orientation) << '\n';
-    os << orientation_app_value(XtNstructOrientation, 
+    os << orientation_app_value(XtNstructOrientation,
                                 app_data.struct_orientation) << '\n';
     os << bool_app_value(XtNshowMemberNames,
                          app_data.show_member_names) << '\n';
@@ -2490,7 +2496,7 @@ static bool save_options_init(unsigned long flags)
        << '\n';
     os << string_app_value(XtNplotCommand,    app_data.plot_command, True)
        << '\n';
-    os << string_app_value(XtNprintCommand,   app_data.print_command, True) 
+    os << string_app_value(XtNprintCommand,   app_data.print_command, True)
        << '\n';
 
     // Toolbar
@@ -2537,7 +2543,7 @@ static bool save_options_init(unsigned long flags)
 
             if (!labels[i].empty())
             {
-                expr += string('\t') + app_data.label_delimiter + ' ' + 
+                expr += string('\t') + app_data.label_delimiter + ' ' +
                     labels[i];
             }
         }
@@ -2546,10 +2552,12 @@ static bool save_options_init(unsigned long flags)
         string gdb_display_shortcuts  = app_data.gdb_display_shortcuts;
         string make_display_shortcuts = app_data.make_display_shortcuts;
         string perl_display_shortcuts = app_data.perl_display_shortcuts;
+        string zsh_display_shortcuts  = app_data.zsh_display_shortcuts;
 
         switch (gdb->type())
         {
         case BASH: bash_display_shortcuts = expr; break;
+        case ZSH:  zsh_display_shortcuts  = expr; break;
         case GDB:  gdb_display_shortcuts  = expr; break;
         case MAKE: make_display_shortcuts = expr; break;
         case PERL: perl_display_shortcuts = expr; break;
@@ -2568,6 +2576,9 @@ static bool save_options_init(unsigned long flags)
         if (!perl_display_shortcuts.empty())
             os << string_app_value(XtNperlDisplayShortcuts,
                                    perl_display_shortcuts.chars(), True) << '\n';
+        if (!zsh_display_shortcuts.empty())
+            os << string_app_value(XtNbashDisplayShortcuts,
+                                   zsh_display_shortcuts.chars(), True) << '\n';
     }
 
     // Fonts
@@ -2597,7 +2608,7 @@ static bool save_options_init(unsigned long flags)
     // prevent writing file without active window
     if (!app_data.data_window && !app_data.source_window && !app_data.debugger_console)
         app_data.debugger_console = True;
-    
+
     os << bool_app_value(XtNopenDataWindow, app_data.data_window)      << '\n';
     os << bool_app_value(XtNopenSourceWindow, app_data.source_window)    << '\n';
     os << bool_app_value(XtNopenDebuggerConsole, app_data.debugger_console) << '\n';
@@ -2699,7 +2710,7 @@ static bool save_options_settings(unsigned long flags)
     const bool interact      = (flags & MAY_INTERACT);
     bool saved = true;
 
-    string session = 
+    string session =
         (save_session ? app_data.session : DEFAULT_SESSION.chars());
 
     create_session_dir(session);
@@ -2709,7 +2720,7 @@ static bool save_options_settings(unsigned long flags)
     string status = (create ? "Creating " : "Saving ") + options + " in ";
 
     StatusDelay delay(status + quote(file));
-    
+
     // Write settings file
     string workfile = file + "#";
     if (config_write_file(workfile.chars()) != 0)
@@ -2758,8 +2769,8 @@ bool save_options(unsigned long flags)
         save_settings_state();
         options_file_has_changed(ACCESS, true);
     }
-    
-    return saved;    
+
+    return saved;
 }
 
 // ---------------------------------------------------------------------------
@@ -2789,11 +2800,11 @@ void DDDSaveOptionsCB(Widget w, XtPointer client_data, XtPointer call_data)
             DestroyWhenIdle(dialog);
 
         dialog = verify(XmCreateQuestionDialog(
-                            find_shell(w), 
+                            find_shell(w),
                             XMST("overwrite_options_dialog"),
                             0, 0));
         Delay::register_shell(dialog);
-        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB, 
+        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB,
                       XtPointer(flags));
         XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
 
@@ -2807,11 +2818,11 @@ void DDDSaveOptionsCB(Widget w, XtPointer client_data, XtPointer call_data)
             DestroyWhenIdle(dialog);
 
         dialog = verify(XmCreateQuestionDialog(
-                            find_shell(w), 
+                            find_shell(w),
                             XMST("kill_to_save_dialog"),
                             0, 0));
         Delay::register_shell(dialog);
-        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB, 
+        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB,
                       XtPointer(flags | MAY_KILL));
         XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
 
@@ -2825,11 +2836,11 @@ void DDDSaveOptionsCB(Widget w, XtPointer client_data, XtPointer call_data)
             DestroyWhenIdle(dialog);
 
         dialog = verify(XmCreateQuestionDialog(
-                            find_shell(w), 
+                            find_shell(w),
                             XMST("data_not_saved_dialog"),
                             0, 0));
         Delay::register_shell(dialog);
-        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB, 
+        XtAddCallback(dialog, XmNokCallback, DoSaveOptionsCB,
                       XtPointer(flags));
         XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
 

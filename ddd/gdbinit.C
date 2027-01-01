@@ -4,29 +4,29 @@
 // Copyright (C) 1996-1999 Technische Universitaet Braunschweig, Germany.
 // Copyright (C) 2003, 2005, 2009 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char gdbinit_rcsid[] = 
+char gdbinit_rcsid[] =
     "$Id$";
 
 #include "gdbinit.h"
@@ -46,7 +46,7 @@ char gdbinit_rcsid[] =
 #include "SourceView.h"
 #include "agent/TimeOut.h"
 
-static void InvokeGDBFromShellHP(Agent *source, void *client_data, 
+static void InvokeGDBFromShellHP(Agent *source, void *client_data,
 				 void *call_data);
 
 //-----------------------------------------------------------------------------
@@ -73,7 +73,7 @@ GDBAgent *new_gdb(DebuggerType type,
             assert(false);
 
 	case BASH:
-	    // Be sure to invoke the debugger.  `zshdb' is a debugger
+	    // Be sure to invoke the debugger.  `bashdb' is a debugger
 	    // already and does not know `--debugger'.
 	    if (shell_variant_name(app_data.debugger_command) == 0)
 		gdb_call += " --debugger";
@@ -96,16 +96,21 @@ GDBAgent *new_gdb(DebuggerType type,
 	    // Be sure to invoke the debugger.
 	    gdb_call += " -d";
 	    break;
+
+	case ZSH:
+	    gdb_call = "zshdb";
+	    break;
 	}
+
     }
 
-    for (int i = 1; i < argc; i++) 
+    for (int i = 1; i < argc; i++)
     {
 	string arg = argv[i];
 	gdb_call += " " + sh_quote(arg);
     }
 
-    if (argc <= 1) 
+    if (argc <= 1)
     {
 	if (type == PERL)
 	{
@@ -117,7 +122,7 @@ GDBAgent *new_gdb(DebuggerType type,
 	    gdb_call += " -c ': type \\\"debug *script-name*\\\" to start your script.'";
 	}
     }
-    
+
 
     GDBAgent *gdb;
     if (app_data.debugger_rhost == 0 || app_data.debugger_rhost[0] == '\0')
@@ -130,7 +135,7 @@ GDBAgent *new_gdb(DebuggerType type,
     {
 	// Use interactive ssh
 	gdb = GDBAgent::Create (app_context, sh_command(), type);
-	gdb_call = 
+	gdb_call =
 	    "exec " + _sh_command("exec " + gdb_call, true, true) + "\n";
 	gdb->addHandler(Input, InvokeGDBFromShellHP, (void *)&gdb_call);
     }
@@ -179,7 +184,7 @@ static void EchoTextCB(XtPointer client_data, XtIntervalId *)
 }
 
 // Invoke GDB upon rlogin
-static void InvokeGDBFromShellHP(Agent *source, void *client_data, 
+static void InvokeGDBFromShellHP(Agent *source, void *client_data,
 				 void *call_data)
 {
     DataLength *d = (DataLength *)call_data;
@@ -211,7 +216,7 @@ static void InvokeGDBFromShellHP(Agent *source, void *client_data,
 	if (!init_sent)
 	{
 	    // Send the initialization string.
-	    if (app_data.rhost_init_commands != 0 
+	    if (app_data.rhost_init_commands != 0
 		&& app_data.rhost_init_commands[0] != '\0')
 	    {
 		string init = string(app_data.rhost_init_commands) + "\n";
@@ -227,7 +232,7 @@ static void InvokeGDBFromShellHP(Agent *source, void *client_data,
 	    gdb->write(gdb_call.chars(), gdb_call.length());
 
 	    // Echoing should be disabled by now.  Echo call manually...
-	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 
+	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w),
 			    0, EchoTextCB, (XtPointer)client_data);
 
 	    // ... and don't get called again.
@@ -260,7 +265,7 @@ DebuggerInfo::DebuggerInfo(int argc, const char * const argv[])
     get_debugger_type(app_data.debugger, fallback);
 
     static bool have_bash   = (fallback == BASH || have_cmd("bash"));
-    static bool have_zshdb  = have_cmd("zshdb");
+    static bool have_zsh    = (fallback == ZSH  || have_cmd("zsh"));
     static bool have_perl   = (fallback == PERL || have_cmd("perl"));
 
     // 1. Check for Perl and Python scripts as given.
@@ -284,10 +289,10 @@ DebuggerInfo::DebuggerInfo(int argc, const char * const argv[])
 	// is_bash_file() also accepts `#! zsh'.
 	if (is_zsh_file(arg))
 	{
-	    if (have_zshdb)
+	  if (have_zsh && is_zsh_file(arg))
 	    {
-		type = BASH;
-		return;
+	      type = ZSH;
+	      return;
 	    }
 	    continue;
 	}
@@ -303,7 +308,7 @@ DebuggerInfo::DebuggerInfo(int argc, const char * const argv[])
     for (i = 1; i < argc; i++)
     {
 	arg = argv[i];
-	
+
 	if (is_make_file(arg))
         {
 	    type = MAKE;
@@ -424,7 +429,7 @@ static struct table {
 } debuggers[] =
 {
     { BASH, "bash" },
-    { BASH, "zshdb" },         // Zsh debugger, a Bash debugger variant
+    { ZSH,  "zsh" },           // Zsh debugger, a Bash debugger variant
     { GDB,  "gdb"  },
     { GDB,  "gdb-multiarch" }, // if plain gdb is not installed
     { MAKE, "make" },
@@ -542,4 +547,3 @@ const char *debugger_variant_name(const string& debugger)
 
     return variant;
 }
-

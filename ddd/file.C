@@ -5,29 +5,29 @@
 // Copyright (C) 2000-2001 Universitaet Passau, Germany.
 // Copyright (C) 2001, 2003, 2004, 2005 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char file_rcsid[] = 
+char file_rcsid[] =
     "$Id$";
 
 #include "file.h"
@@ -104,7 +104,7 @@ string open_file_reply;
 // Opening files
 //-----------------------------------------------------------------------------
 
-typedef void (*FileSearchProc)(Widget fs, 
+typedef void (*FileSearchProc)(Widget fs,
 			       XmFileSelectionBoxCallbackStruct *cbs);
 
 static WidgetArray file_filters;
@@ -126,7 +126,7 @@ static void SyncFiltersCB(Widget dialog, XtPointer, XtPointer)
 
     while (dialog != 0 && !XmIsFileSelectionBox(dialog))
 	dialog = XtParent(dialog);
-	
+
     // std::clog << "dialog = " << longName(dialog) << "\n";
 
     Widget text = XmFileSelectionBoxGetChild(dialog, XmDIALOG_FILTER_TEXT);
@@ -148,7 +148,7 @@ static void SyncFiltersCB(Widget dialog, XtPointer, XtPointer)
 
 // Make sure that every new filter call is performed in all other
 // dialogs as well
-static void FilterAllCB(Widget dialog, XtPointer client_data, 
+static void FilterAllCB(Widget dialog, XtPointer client_data,
 			XtPointer call_data)
 {
     SyncFiltersCB(dialog, client_data, call_data);
@@ -157,7 +157,7 @@ static void FilterAllCB(Widget dialog, XtPointer client_data,
 
     while (dialog != 0 && !XmIsFileSelectionBox(dialog))
 	dialog = XtParent(dialog);
-	
+
     // std::clog << "dialog = " << longName(dialog) << "\n";
 
     for (int i = 0; i < int(file_dialogs.size()); i++)
@@ -208,20 +208,20 @@ static Widget file_dialog(Widget w, const string& name,
     }
 
     if (!app_data.retro_style)
-    {     
+    {
         XtSetArg(args[arg], XmNpathMode, XmPATH_MODE_RELATIVE); arg++;
         XtSetArg(args[arg], XmNtextColumns, 60); arg++;           // wider
         XtSetArg(args[arg], XmNlistVisibleItemCount, 20); arg++;  // taller
     }
 
-    Widget dialog = 
+    Widget dialog =
 	verify(XmCreateFileSelectionDialog(w, XMST(name.chars()), args, arg));
     Delay::register_shell(dialog);
 
     if (ok_callback != 0)
 	XtAddCallback(dialog, XmNokCallback,     ok_callback, 0);
 
-    XtAddCallback(dialog, XmNcancelCallback, UnmanageThisCB, 
+    XtAddCallback(dialog, XmNcancelCallback, UnmanageThisCB,
 		  XtPointer(dialog));
     XtAddCallback(dialog, XmNhelpCallback,   ImmediateHelpCB, 0);
 
@@ -231,7 +231,7 @@ static Widget file_dialog(Widget w, const string& name,
 	XmTextSetString(filter, XMST(current_file_filter.chars()));
     XtAddCallback(filter, XmNvalueChangedCallback, SyncFiltersCB, 0);
 
-    Widget filter_button = 
+    Widget filter_button =
 	XmFileSelectionBoxGetChild(dialog, XmDIALOG_APPLY_BUTTON);
     XtAddCallback(filter_button, XmNactivateCallback, FilterAllCB, 0);
     XtAddCallback(dialog, XmNunmapCallback, ClearStatusCB, 0);
@@ -245,7 +245,7 @@ static Widget file_dialog(Widget w, const string& name,
 
         Widget dir_list = XmFileSelectionBoxGetChild(dialog, XmDIALOG_DIR_LIST);
         modernize_scrollbar(dir_list);
- 
+
         Widget ok        = XmFileSelectionBoxGetChild(dialog, XmDIALOG_OK_BUTTON);
         Widget apply     = XmFileSelectionBoxGetChild(dialog, XmDIALOG_APPLY_BUTTON);
         Widget cancel    = XmFileSelectionBoxGetChild(dialog, XmDIALOG_CANCEL_BUTTON);
@@ -265,14 +265,14 @@ static Widget create_file_dialog(Widget w, const _XtString name,
 				 FileSearchProc searchLocalFiles        = nullptr,
 				 FileSearchProc searchLocalDirectories  = nullptr,
 				 XtCallbackProc openDone = nullptr)
-{			     
+{
     if (remote_gdb())
 	return file_dialog(find_shell(w), name,
-			   searchRemoteFiles, searchRemoteDirectories, 
+			   searchRemoteFiles, searchRemoteDirectories,
 			   openDone);
     else if (app_data.filter_files)
 	return file_dialog(find_shell(w), name,
-			   searchLocalFiles, searchLocalDirectories, 
+			   searchLocalFiles, searchLocalDirectories,
 			   openDone);
     else
 	return file_dialog(find_shell(w), name, nullptr, nullptr, openDone);
@@ -525,7 +525,7 @@ static void searchLocal(Widget fs,
 	    ;
 	smart_sort(files, count);
 
-	XmStringTable items = 
+	XmStringTable items =
 	    XmStringTable(XtMalloc(count * sizeof(XmString)));
 
 	int nitems = 0;
@@ -569,7 +569,7 @@ static void searchLocal(Widget fs,
 	    return;
     }
 
-    // Error or nothing found 
+    // Error or nothing found
     XtVaSetValues(fs,
 		  XmNfileListItems,     0,
 		  XmNfileListItemCount, 0,
@@ -626,7 +626,7 @@ static void searchLocalSourceFiles(Widget fs,
 // Get the file name from the file selection box W
 string get_file(Widget w, XtPointer, XtPointer call_data)
 {
-    XmFileSelectionBoxCallbackStruct *cbs = 
+    XmFileSelectionBoxCallbackStruct *cbs =
 	(XmFileSelectionBoxCallbackStruct *)call_data;
 
     String s;
@@ -723,6 +723,7 @@ static void openCoreDone(Widget w, XtPointer client_data, XtPointer call_data)
 	case BASH:
 	case MAKE:
 	case PERL:
+	case ZSH:
         case DEBUGGER_INVALID:
 	    break;		// FIXME
 	}
@@ -730,7 +731,7 @@ static void openCoreDone(Widget w, XtPointer client_data, XtPointer call_data)
 }
 
 // OK pressed in `Open Source'
-static void openSourceDone(Widget w, XtPointer client_data, 
+static void openSourceDone(Widget w, XtPointer client_data,
 			   XtPointer call_data)
 {
     string filename = get_file(w, client_data, call_data);
@@ -843,6 +844,7 @@ ProgramInfo::ProgramInfo()
 	break;
 
     case BASH:
+    case ZSH:
 	// Use the program we were invoked with
 	file = gdb->program();
 	if (file.matches(rxint))
@@ -1086,7 +1088,7 @@ static void update_processes(Widget processes, bool keep_selection)
 	if (pids[i])
 	    kill += string(" ") + itostring(pids[i]);
     }
-#if defined(__sun) 
+#if defined(__sun)
     // bypass underlying debugger
     // Fix for Sun: use /usr/bin/kill
     string kill_result;
@@ -1179,7 +1181,7 @@ static void update_processes(Widget processes, bool keep_selection)
 	    for (i = 0; i < int(process_list.size()); i++)
 	    {
 		int occurrence = process_list[i].index(current_base);
-		if (occurrence >= 0 && occurrence < leftmost 
+		if (occurrence >= 0 && occurrence < leftmost
 		    && ps_pid(process_list[i]) > 0)
 		{
 		    leftmost = occurrence;
@@ -1209,7 +1211,7 @@ static void gdbUpdateProcessesCB(Widget, XtPointer client_data, XtPointer)
 }
 
 // Select a process
-static void SelectProcessCB(Widget w, XtPointer client_data, 
+static void SelectProcessCB(Widget w, XtPointer client_data,
 			    XtPointer call_data)
 {
     XmListCallbackStruct *cbs = (XmListCallbackStruct *)call_data;
@@ -1228,13 +1230,13 @@ static void SelectProcessCB(Widget w, XtPointer client_data,
 
 
 // OK pressed in `Open Process'
-static void openProcessDone(Widget w, XtPointer client_data, 
+static void openProcessDone(Widget w, XtPointer client_data,
 			    XtPointer call_data)
 {
     int pid = get_pid(w, client_data, call_data);
     if (pid <= 0)
     {
-	gdbUpdateProcessesCB(w, client_data, call_data);	
+	gdbUpdateProcessesCB(w, client_data, call_data);
 	return;
     }
 
@@ -1279,16 +1281,16 @@ static void warn_if_no_program(Widget popdown)
 
     if (info.file.empty())
     {
-	Widget warning = post_warning("Please open a program first.", 
+	Widget warning = post_warning("Please open a program first.",
 				      "no_program", popdown);
 
 	if (popdown != 0 && warning != 0)
 	{
 	    // Tie the warning to the dialog - if one is popped down,
 	    // so is the other.
-	    XtAddCallback(warning, XmNokCallback, 
+	    XtAddCallback(warning, XmNokCallback,
 			  UnmanageThisCB, XtPointer(popdown));
-	    XtAddCallback(warning, XmNcancelCallback, 
+	    XtAddCallback(warning, XmNcancelCallback,
 			  UnmanageThisCB, XtPointer(popdown));
 	    XtAddCallback(popdown, XmNdestroyCallback,
 			  RemoveCallbacksCB, XtPointer(warning));
@@ -1428,7 +1430,7 @@ static void uniq(std::vector<string>& a1, std::vector<string>& a2)
 	    b2.push_back(a2[i]);
 	}
     }
-    
+
     a1 = b1;
     a2 = b2;
 }
@@ -1523,11 +1525,11 @@ static void update_sources(Widget sources, Widget filter)
 
 // OK pressed in `Lookup Source'
 static void lookupSourceDone(Widget w,
-			     XtPointer client_data, 
+			     XtPointer client_data,
 			     XtPointer call_data)
 {
     Widget sources = Widget(client_data);
-    XmSelectionBoxCallbackStruct *cbs = 
+    XmSelectionBoxCallbackStruct *cbs =
 	(XmSelectionBoxCallbackStruct *)call_data;
 
     set_status("");
@@ -1558,8 +1560,8 @@ static void lookupSourceDone(Widget w,
     {
 	source_view->lookup(source + ":1");
 
-	if (cbs != 0 && 
-	    cbs->reason != XmCR_APPLY && 
+	if (cbs != 0 &&
+	    cbs->reason != XmCR_APPLY &&
 	    cbs->reason != XmCR_ACTIVATE)
 	{
 	    Widget scroll = XtParent(sources);
@@ -1583,9 +1585,9 @@ static void open_source_msg()
 
 void gdbOpenFileCB(Widget w, XtPointer, XtPointer)
 {
-    static Widget dialog = 
-	create_file_dialog(w, "exec_files", 
-			   searchRemoteExecFiles, 
+    static Widget dialog =
+	create_file_dialog(w, "exec_files",
+			   searchRemoteExecFiles,
 			   searchRemoteDirectories,
 			   searchLocalExecFiles, nullptr,
 			   openFileDone);
@@ -1652,8 +1654,8 @@ void gdbReloadExecCB(Widget, XtPointer, XtPointer)
 
 void gdbOpenCoreCB(Widget w, XtPointer, XtPointer)
 {
-    static Widget dialog = 
-	create_file_dialog(w, "core_files", 
+    static Widget dialog =
+	create_file_dialog(w, "core_files",
 			   searchRemoteCoreFiles, searchRemoteDirectories,
 			   searchLocalCoreFiles, nullptr,
 			   openCoreDone);
@@ -1663,8 +1665,8 @@ void gdbOpenCoreCB(Widget w, XtPointer, XtPointer)
 
 void gdbOpenSourceCB(Widget w, XtPointer, XtPointer)
 {
-    static Widget dialog = 
-	create_file_dialog(w, "source_files", 
+    static Widget dialog =
+	create_file_dialog(w, "source_files",
 			   searchRemoteSourceFiles, searchRemoteDirectories,
 			   searchLocalSourceFiles, nullptr,
 			   openSourceDone);
@@ -1684,17 +1686,17 @@ void gdbOpenProcessCB(Widget w, XtPointer, XtPointer)
     {
 	Arg args[10];
 	int arg = 0;
-    
+
 	XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-	dialog = verify(XmCreateSelectionDialog(find_shell(w), 
-						XMST("processes"), 
+	dialog = verify(XmCreateSelectionDialog(find_shell(w),
+						XMST("processes"),
 						args, arg));
 
         Delay::register_shell(dialog);
 
-	XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+	XtUnmanageChild(XmSelectionBoxGetChild(dialog,
 					       XmDIALOG_SELECTION_LABEL));
-	XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+	XtUnmanageChild(XmSelectionBoxGetChild(dialog,
 					       XmDIALOG_TEXT));
 
 	processes = XmSelectionBoxGetChild(dialog, XmDIALOG_LIST);
@@ -1702,7 +1704,7 @@ void gdbOpenProcessCB(Widget w, XtPointer, XtPointer)
 
         if (!app_data.retro_style)
              modernize_scrollbar(processes);
- 
+
 	XtAddCallback(processes, XmNsingleSelectionCallback,
 		      SelectProcessCB, XtPointer(processes));
 	XtAddCallback(processes, XmNmultipleSelectionCallback,
@@ -1712,11 +1714,11 @@ void gdbOpenProcessCB(Widget w, XtPointer, XtPointer)
 	XtAddCallback(processes, XmNbrowseSelectionCallback,
 		      SelectProcessCB, XtPointer(processes));
 
-	XtAddCallback(dialog, XmNokCallback, 
+	XtAddCallback(dialog, XmNokCallback,
 		      openProcessDone, XtPointer(processes));
-	XtAddCallback(dialog, XmNapplyCallback, 
+	XtAddCallback(dialog, XmNapplyCallback,
 		      gdbUpdateProcessesCB, XtPointer(processes));
-	XtAddCallback(dialog, XmNcancelCallback, 
+	XtAddCallback(dialog, XmNcancelCallback,
 		      UnmanageThisCB, XtPointer(dialog));
 	XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
     }
@@ -1743,7 +1745,7 @@ static void FilterSourcesCB(Widget, XtPointer, XtPointer)
 static void LoadSharedLibrariesCB(Widget, XtPointer, XtPointer)
 {
     StatusDelay delay("Loading shared object library symbols");
-    
+
     gdb_question("sharedlibrary");
     update_sources();
 }
@@ -1762,17 +1764,17 @@ void gdbLookupSourceCB(Widget w, XtPointer client_data, XtPointer call_data)
     {
 	Arg args[10];
 	int arg = 0;
-    
+
 	XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
 	XtSetArg(args[arg], XmNchildPlacement, XmPLACE_TOP); arg++;
-	dialog = verify(XmCreateSelectionDialog(find_shell(w), 
+	dialog = verify(XmCreateSelectionDialog(find_shell(w),
 						XMST("sources"), args, arg));
 
 	Delay::register_shell(dialog);
 
-	XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+	XtUnmanageChild(XmSelectionBoxGetChild(dialog,
 					       XmDIALOG_SELECTION_LABEL));
-	XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+	XtUnmanageChild(XmSelectionBoxGetChild(dialog,
 					       XmDIALOG_TEXT));
 
 	arg = 0;
@@ -1804,12 +1806,12 @@ void gdbLookupSourceCB(Widget w, XtPointer client_data, XtPointer call_data)
 	XtManageChild(source_filter);
 
 	arg = 0;
-        Widget sharedlibrary = 
+        Widget sharedlibrary =
 	    XmCreatePushButton(bigbox, XMST("sharedlibrary"), args, arg);
 	XtManageChild(sharedlibrary);
 
 	arg = 0;
-	Widget lookup = XmCreatePushButton(dialog, 
+	Widget lookup = XmCreatePushButton(dialog,
 					   XMST("lookup"), args, arg);
 	XtManageChild(lookup);
 
@@ -1828,20 +1830,20 @@ void gdbLookupSourceCB(Widget w, XtPointer client_data, XtPointer call_data)
 	XtAddCallback(source_list, XmNbrowseSelectionCallback,
 		      SelectSourceCB, XtPointer(source_list));
 
-	XtAddCallback(dialog, XmNokCallback, 
+	XtAddCallback(dialog, XmNokCallback,
 		      lookupSourceDone, XtPointer(source_list));
 	XtAddCallback(dialog, XmNapplyCallback, FilterSourcesCB, 0);
-	XtAddCallback(dialog, XmNcancelCallback, 
+	XtAddCallback(dialog, XmNcancelCallback,
 		      UnmanageThisCB, XtPointer(dialog));
 	XtAddCallback(dialog, XmNunmapCallback, ClearStatusCB, 0);
 	XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
 
-	XtAddCallback(source_filter, XmNactivateCallback, 
+	XtAddCallback(source_filter, XmNactivateCallback,
 		      FilterSourcesCB, 0);
-	XtAddCallback(sharedlibrary, XmNactivateCallback, 
+	XtAddCallback(sharedlibrary, XmNactivateCallback,
 		      LoadSharedLibrariesCB, 0);
 
-	XtAddCallback(lookup, XmNactivateCallback, 
+	XtAddCallback(lookup, XmNactivateCallback,
 		      lookupSourceDone, XtPointer(source_list));
     }
 

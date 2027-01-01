@@ -5,29 +5,29 @@
 // Copyright (C) 2001 Universitaet des Saarlandes, Germany.
 // Copyright (C) 2001-2004, 2005, 2026 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char show_rcsid[] = 
+char show_rcsid[] =
     "$Id$";
 
 #include "show.h"
@@ -200,6 +200,15 @@ void show_invocation(const string& gdb_command, std::ostream& os)
     }
     break;
 
+    case ZSH:
+    {
+	title = "ZSH";
+	base  = "the ZSH debugger.";
+	options.push_back("  [zsh options]     Pass option to Zsh.");
+	args = "program-file [args]";
+    }
+    break;
+
     case DEBUGGER_INVALID:
         break;
     }
@@ -207,7 +216,7 @@ void show_invocation(const string& gdb_command, std::ostream& os)
     show_version(os);
     os << gdb_version << "\n"
 	"This is " DDD_NAME ", the data display debugger, based on "
-	<< base << "\n\n" 
+	<< base << "\n\n"
 	"Usage:\n\n"
 	"    " ddd_NAME " [options...] " << args << "\n\n"
 	"Options (including " << title << " options):\n\n";
@@ -296,7 +305,7 @@ static void show_configuration(std::ostream& os, bool version_only)
 
 #elif defined(_MSC_VER)
 	"MS VC++ " stringize(_MSC_VER)
-  
+
 #elif defined(__BORLANDC__)
 	"Borland C++ " stringize(__BORLANDC__)
 
@@ -324,7 +333,7 @@ static void show_configuration(std::ostream& os, bool version_only)
     os << s;
 
     // X stuff
-    s = "@(#)Requires X" stringize(X_PROTOCOL) 
+    s = "@(#)Requires X" stringize(X_PROTOCOL)
 	"R" stringize(XlibSpecificationRelease)
 	", Xt" stringize(X_PROTOCOL) "R" stringize(XtSpecificationRelease)
 	", Motif " stringize(XmVERSION) "." stringize(XmREVISION)
@@ -343,7 +352,7 @@ static void show_configuration(std::ostream& os, bool version_only)
     // Optional stuff
     s = "@(#)Includes "
 #ifdef XpmFormat
-	"XPM " stringize(XpmFormat) "." stringize(XpmVersion) 
+	"XPM " stringize(XpmFormat) "." stringize(XpmVersion)
 	"." stringize(XpmRevision) ", "
 #endif
 #if WITH_BUILTIN_VSLLIB
@@ -366,7 +375,7 @@ static void show_configuration(std::ostream& os, bool version_only)
     s.gsub(sccs, string(""));
 
 #if WITH_READLINE
-    s = s.through("core") + ", Readline " + rl_library_version + 
+    s = s.through("core") + ", Readline " + rl_library_version +
 	s.after("core");
 #endif
     os << s;
@@ -378,7 +387,7 @@ void show_version(std::ostream& os)
 }
 
 void show_configuration(std::ostream& os)
-{    
+{
     show_configuration(os, false);
 }
 
@@ -429,7 +438,7 @@ void show(int (*formatter)(std::ostream& os))
 
 int ddd_license(std::ostream& os)
 {
-    const string s1 = resolvePath("doc/COPYING"); 
+    const string s1 = resolvePath("doc/COPYING");
     std::ifstream is(s1.chars());
     if (is.bad())
 	return 1;
@@ -453,7 +462,7 @@ void DDDLicenseCB(Widget w, XtPointer, XtPointer call_data)
     TextHelpCB(w, XtPointer(s.chars()), call_data);
 
     if (ret != 0 || !s.contains("GNU"))
-	post_error("The " DDD_NAME " license could not be found.", 
+	post_error("The " DDD_NAME " license could not be found.",
 		   "no_license_error", w);
 }
 
@@ -463,7 +472,7 @@ void DDDLicenseCB(Widget w, XtPointer, XtPointer call_data)
 
 int ddd_news(std::ostream& os)
 {
-    const string s1 = resolvePath("doc/NEWS"); 
+    const string s1 = resolvePath("doc/NEWS");
     std::ifstream is(s1.chars());
     if (is.bad())
 	return 1;
@@ -485,7 +494,7 @@ void DDDNewsCB(Widget w, XtPointer, XtPointer call_data)
     TextHelpCB(w, XtPointer(s.chars()), call_data);
 
     if (ret != 0 || !s.contains(DDD_NAME))
-	post_error("The " DDD_NAME " news could not be found.", 
+	post_error("The " DDD_NAME " news could not be found.",
 		   "no_news_error", w);
 }
 
@@ -497,7 +506,7 @@ void DDDNewsCB(Widget w, XtPointer, XtPointer call_data)
 
 int ddd_man(std::ostream& os)
 {
-    const string s1 = resolvePath("doc/ddd.info.txt"); 
+    const string s1 = resolvePath("doc/ddd.info.txt");
     std::ifstream is(s1.chars());
     if (is.bad())
 	return 1;
@@ -511,7 +520,7 @@ int ddd_man(std::ostream& os)
 void DDDManualCB(Widget w, XtPointer, XtPointer)
 {
     StatusMsg msg("Invoking " DDD_NAME " manual browser");
-    
+
     std::ostringstream man;
     int ret = ddd_man(man);
     string s(man);
@@ -520,7 +529,7 @@ void DDDManualCB(Widget w, XtPointer, XtPointer)
     ManualStringHelpCB(w, title, s);
 
     if (ret != 0 || !s.contains(DDD_NAME))
-     
+
 	post_error("The " DDD_NAME " manual could not be accessed.",
 		   "no_ddd_man_page_error", w);
 }

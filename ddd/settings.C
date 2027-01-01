@@ -5,29 +5,29 @@
 // Copyright (C) 2000-2001 Universitaet Passau, Germany.
 // Copyright (C) 2001, 2003, 2004, 2005, 2008 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char settings_rcsid[] = 
+char settings_rcsid[] =
     "$Id$";
 
 #include "settings.h"
@@ -218,7 +218,7 @@ static void SetOptionCB(Widget w, XtPointer client_data, XtPointer)
 // ToggleButton reply
 static void SetOnOffCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_set_command((const _XtString)client_data, cbs->set ? "on":"off");
@@ -227,7 +227,7 @@ static void SetOnOffCB(Widget, XtPointer client_data, XtPointer call_data)
 // ToggleButton reply
 static void SetTrueFalseCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_set_command((const _XtString)client_data, cbs->set ? "true":"false");
@@ -236,7 +236,7 @@ static void SetTrueFalseCB(Widget, XtPointer client_data, XtPointer call_data)
 // ToggleButton reply
 static void SetSensitiveCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_set_command((const _XtString)client_data,
@@ -246,7 +246,7 @@ static void SetSensitiveCB(Widget, XtPointer client_data, XtPointer call_data)
 // ToggleButton reply
 static void SetNumCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_set_command((const _XtString)client_data, cbs->set ? "1":"0");
@@ -255,7 +255,7 @@ static void SetNumCB(Widget, XtPointer client_data, XtPointer call_data)
 // ToggleButton reply
 static void SetNoNumCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_set_command((const _XtString)client_data, cbs->set ? "0":"1");
@@ -264,7 +264,7 @@ static void SetNoNumCB(Widget, XtPointer client_data, XtPointer call_data)
 // ToggleButton reply
 static void SetDisplayCB(Widget, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     if (cbs->set)
@@ -298,14 +298,14 @@ static string handle_command(Widget w, bool set)
 // ToggleButton reply
 static void SignalCB(Widget w, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     gdb_command(handle_command(w, cbs->set));
 }
 
 // Get help on signal - using `info' on `libc'
-static void HelpOnSignalCB(Widget w, XtPointer client_data, 
+static void HelpOnSignalCB(Widget w, XtPointer client_data,
 			   XtPointer call_data)
 {
     Widget label = Widget(client_data);
@@ -328,7 +328,7 @@ static void HelpOnSignalCB(Widget w, XtPointer client_data,
 
     const string cmd = "info -f libc -n 'Variable Index' " + sigindex + " -o -";
 
-    const string s1 = sh_command(cmd); 
+    const string s1 = sh_command(cmd);
     FILE *fp = popen(s1.chars(), "r");
     if (fp != 0)
     {
@@ -337,7 +337,7 @@ static void HelpOnSignalCB(Widget w, XtPointer client_data,
 	while ((c = getc(fp)) != EOF)
 	    info << char(c);
 	pclose(fp);
-	
+
 	s = info;
 	int start = s.index("- Macro: int " + sig);
 	start = s.index('\n', start);
@@ -571,7 +571,7 @@ static void UpdateSettingsButtonsNowCB(XtPointer, XtIntervalId *)
 }
 
 // TextField reply
-static void UpdateSettingsButtonsCB(Widget w, XtPointer client_data, 
+static void UpdateSettingsButtonsCB(Widget w, XtPointer client_data,
 				    XtPointer)
 {
     // The TextField value has not yet changed.  Call again later.
@@ -586,7 +586,7 @@ static void UpdateThemesButtonsNowCB(XtPointer, XtIntervalId *)
 }
 
 // TextField reply
-static void UpdateThemesButtonsCB(Widget w, XtPointer client_data, 
+static void UpdateThemesButtonsCB(Widget w, XtPointer client_data,
 				  XtPointer)
 {
     // The TextField value has not yet changed.  Call again later.
@@ -594,7 +594,7 @@ static void UpdateThemesButtonsCB(Widget w, XtPointer client_data,
 		    UpdateThemesButtonsNowCB, client_data);
 }
 
-static void HelpOnThemeCB(Widget w, XtPointer client_data, 
+static void HelpOnThemeCB(Widget w, XtPointer client_data,
 			  XtPointer call_data)
 {
     // Fetch text from file
@@ -630,7 +630,7 @@ static void ApplyThemesCB(Widget, XtPointer, XtPointer)
     update_themes_buttons();
 }
 
-static void ResetThemesCB(Widget w, XtPointer client_data, 
+static void ResetThemesCB(Widget w, XtPointer client_data,
 			  XtPointer call_data)
 {
     CommandGroup cg;
@@ -709,7 +709,7 @@ void process_show(const string& command, string value, bool init)
 	if (value.contains("assumed to be "))
 	    value = value.after("assumed to be ");
 
-	if (value.contains("\"auto;", 0) || 
+	if (value.contains("\"auto;", 0) ||
 	    value.contains("set automatically", 0) ||
 	    value.contains("auto-detected", 0) ||
             value.contains("auto -", 0) ||
@@ -792,7 +792,7 @@ void process_show(const string& command, string value, bool init)
     }
     else if (button != 0 && XmIsToggleButton(button))
     {
-	bool set = value != "off" && value != "0" && value != "unlimited" 
+	bool set = value != "off" && value != "0" && value != "unlimited"
 	    && value != "false" && value != "insensitive";
 
 	for (int i = 0; i < int(settings_entries.size()); i++)
@@ -810,7 +810,7 @@ void process_show(const string& command, string value, bool init)
     }
     else if (button != 0 && XmIsTextField(button))
     {
-	XtVaSetValues(button, 
+	XtVaSetValues(button,
 		      XmNvalue,                 value.chars(),
 		      XmNcursorPosition,        0,
 		      XmNcursorPositionVisible, True,
@@ -912,7 +912,7 @@ static bool is_verb(const string& doc)
 
 // Determine entry type
 static EntryType entry_type(DebuggerType type,
-			    const string& base, 
+			    const string& base,
 			    const string& doc,
 			    const string& value)
 {
@@ -935,7 +935,7 @@ static EntryType entry_type(DebuggerType type,
 	    return DisassemblyOptionMenuEntry;
 	if (base.contains("scheduler-locking", 0))
 	    return SchedulerOptionMenuEntry;
-	if (base.contains("language", 0) || 
+	if (base.contains("language", 0) ||
 	    base.contains("demangle", 0)
 #if GDB_ABI_OPTIONS
             || base.contains("cp-abi", 0)
@@ -951,6 +951,7 @@ static EntryType entry_type(DebuggerType type,
 	break;
 
     case BASH:
+    case ZSH:
     case MAKE:
       {
 	string field = value.after(" is ");
@@ -1039,7 +1040,7 @@ static Dimension preferred_width(Widget w)
 
     int left_offset  = 0;
     int right_offset = 0;
-    XtVaGetValues(w, XmNleftOffset, &left_offset, 
+    XtVaGetValues(w, XmNleftOffset, &left_offset,
 		  XmNrightOffset, &right_offset, XtPointer(0));
 
     return size.width + left_offset + right_offset;
@@ -1057,7 +1058,7 @@ static Dimension preferred_height(Widget w)
 }
 
 static void add_settings(Widget form, int& row, Dimension& max_width,
-			 DebuggerType type, EntryType entry_filter, 
+			 DebuggerType type, EntryType entry_filter,
 			 const string& gdb_class = "set");
 
 static Widget create_signal_button(Widget label,
@@ -1116,6 +1117,7 @@ string show_command(const string& cmd, DebuggerType type)
     switch (type)
     {
     case BASH:
+    case ZSH:
     case GDB:
     case MAKE:
 	show = "show ";
@@ -1151,7 +1153,7 @@ string show_command(const string& cmd, DebuggerType type)
 }
 
 // In Perl, make these options insensitive
-static const _XtString const perl_taboos[] = 
+static const _XtString const perl_taboos[] =
 {
     "TTY",
     "noTTY",
@@ -1200,10 +1202,11 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 	switch (type)
 	{
 	case BASH:
+	case ZSH:
 	case GDB:
 	case MAKE:
 	{
-	    if (!line.contains(" -- ") && 
+	    if (!line.contains(" -- ") &&
 		(entry_filter != SignalEntry || (!line.contains("SIG", 0) &&
 						 !line.contains("all", 0))))
 		return;			// No help line
@@ -1254,7 +1257,7 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 		// equivalent `show extension-language'.
 		if (base == "extension-language")
 		    return;
-                
+
 		// Resolve the DDD hang reported at
 		// https://stackoverflow.com/questions/2914003/ddd-hangs-on-start.
 		// GDB's default value is the string "not set" which hangs
@@ -1285,8 +1288,8 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 		    return;
 		}
 
-		if (is_set && 
-		    !value.contains(" is ") && 
+		if (is_set &&
+		    !value.contains(" is ") &&
 		    !value.contains(".\n", -1))
 		    return;
 
@@ -1507,10 +1510,10 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 	    options = options.after(rxalpha);
 
 	    arg = 0;
-	    Widget button = 
+	    Widget button =
 		verify(XmCreatePushButton(menu, XMST(option.chars()), args, arg));
 	    XtManageChild(button);
-	    XtAddCallback(button, XmNactivateCallback, SetOptionCB, 
+	    XtAddCallback(button, XmNactivateCallback, SetOptionCB,
 			  set_command_s);
 	}
 
@@ -1558,10 +1561,10 @@ static void add_button(Widget form, int& row, Dimension& max_width,
         // set cp-abi / set osabi /
 #endif
 	// set language / set demangle / set architecture / set endian /
-	// set follow-fork-mode / set disassembly-flavor / 
+	// set follow-fork-mode / set disassembly-flavor /
 	// set scheduler-locking
 	arg = 0;
-	Widget menu = verify(XmCreatePulldownMenu(form, 
+	Widget menu = verify(XmCreatePulldownMenu(form,
 						  XMST("menu"), args, arg));
 
 	string options;
@@ -1646,6 +1649,7 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 	case BASH:
 	case MAKE:
 	case PERL:
+	case ZSH:
         case DEBUGGER_INVALID:
 	    return;		// FIXME
 	}
@@ -1688,13 +1692,13 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 	    arg = 0;
 	    if (gdb->type() == GDB)
 	    {
-		XtSetArg(args[arg], XmNlabelString, 
+		XtSetArg(args[arg], XmNlabelString,
 			 xmlabel.xmstring()); arg++;
 	    }
-	    Widget button = 
+	    Widget button =
 		verify(XmCreatePushButton(menu, XMST(option.chars()), args, arg));
 	    XtManageChild(button);
-	    XtAddCallback(button, XmNactivateCallback, SetOptionCB, 
+	    XtAddCallback(button, XmNactivateCallback, SetOptionCB,
 			  set_command_s);
 	}
 
@@ -1746,10 +1750,10 @@ static void add_button(Widget form, int& row, Dimension& max_width,
 	XtManageChild(entry);
 
 	if (e_type == TextFieldEntry)
-	    XtAddCallback(entry, XmNvalueChangedCallback, 
+	    XtAddCallback(entry, XmNvalueChangedCallback,
 			  UpdateSettingsButtonsCB, XtPointer(0));
 	else // ThemeEntry
-	    XtAddCallback(entry, XmNvalueChangedCallback, 
+	    XtAddCallback(entry, XmNvalueChangedCallback,
 			  UpdateThemesButtonsCB, XtPointer(0));
     }
     }
@@ -1798,7 +1802,7 @@ static void add_button(Widget form, int& row, Dimension& max_width,
     XtSetArg(args[arg], XmNtopAttachment,    XmATTACH_OPPOSITE_WIDGET); arg++;
     XtSetArg(args[arg], XmNtopWidget,        label);             arg++;
     XtSetArg(args[arg], XmNtopOffset,        top_offset);        arg++;
-    Widget leader = verify(XmCreateSeparator(form, 
+    Widget leader = verify(XmCreateSeparator(form,
 					     XMST("leader"), args, arg));
     XtManageChild(leader);
 
@@ -1897,7 +1901,7 @@ static void add_separator(Widget form, int& row)
 }
 
 const char *infoRejectList[] = {" copying ", " display ", " extensions ", " files ", " functions ",
-    " guile ", " handle ", " macro ", " mem ", " os ", " pretty-printer ", " probes ", " proc ", "program", "record", "scope", 
+    " guile ", " handle ", " macro ", " mem ", " os ", " pretty-printer ", " probes ", " proc ", "program", "record", "scope",
     " set ", " sources ", " symbol ", " type-printers ", " unwinder ", " vtbl ", " warranty ", " xmethod ", ""};
 
 // Add buttons
@@ -1911,6 +1915,7 @@ static void add_settings(Widget form, int& row, Dimension& max_width,
     {
     case GDB:
     case BASH:
+    case ZSH:
     case MAKE:
 	if (entry_filter == SignalEntry)
 	    commands = cached_gdb_question("info handle");
@@ -2070,7 +2075,7 @@ static string get_help_line(const string& command, DebuggerType /*type*/)
 }
 
 // ClipWindow translation stuff
-static void ClipDo(Widget w, XEvent *event, 
+static void ClipDo(Widget w, XEvent *event,
 		   String *params, Cardinal *num_params)
 {
     Widget scroll = XtParent(w);
@@ -2098,7 +2103,7 @@ static void fix_clip_window_translations(Widget scroll)
 	    {XTARECSTR("clip-do"), ClipDo}
 	};
 
-	XtAppAddActions(XtWidgetToApplicationContext(scroll), 
+	XtAppAddActions(XtWidgetToApplicationContext(scroll),
 			clip_actions, XtNumber(clip_actions));
 	have_clip_actions = true;
     }
@@ -2140,7 +2145,7 @@ void get_themes(std::vector<string>& themes)
 	else if (files == (char **)-1)
 	{
 	    if (errno != 0)
-		post_warning(string(mask) + ": " + strerror(errno), 
+		post_warning(string(mask) + ": " + strerror(errno),
 			     "no_themes_warning");
 	}
 	else
@@ -2218,7 +2223,7 @@ static Widget create_panel(DebuggerType type, SettingsType stype)
     Arg args[10];
     int arg=0;
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    Widget panel = verify(XmCreatePromptDialog(find_shell(), 
+    Widget panel = verify(XmCreatePromptDialog(find_shell(),
 					       CONST_CAST(char*,dialog_name.chars()), args, arg));
     Delay::register_shell(panel);
 
@@ -2408,7 +2413,7 @@ static Widget create_panel(DebuggerType type, SettingsType stype)
 
     // Set sizes
     max_width += EXTRA_SPACE;
-    XtVaSetValues(form, 
+    XtVaSetValues(form,
 		  XmNwidth, max_width, XtPointer(0));
 
 #if XmVersion > 1001
@@ -2421,7 +2426,7 @@ static Widget create_panel(DebuggerType type, SettingsType stype)
 
     Widget vertical_scroll_bar = 0;
     Dimension spacing = 4;
-    XtVaGetValues(scroll, 
+    XtVaGetValues(scroll,
 		  XmNverticalScrollBar, &vertical_scroll_bar,
 		  XmNspacing, &spacing,
 		  XtPointer(0));
@@ -2432,7 +2437,7 @@ static Widget create_panel(DebuggerType type, SettingsType stype)
     Dimension recommended_height;
     XtVaGetValues(find_shell(), XmNheight, &recommended_height, XtPointer(0));
     recommended_height = recommended_height * 3 / 4;
-    
+
     if (height + spacing > recommended_height )
     {
 	// Form must be scrolled
@@ -2445,10 +2450,10 @@ static Widget create_panel(DebuggerType type, SettingsType stype)
 	    XtQueryGeometry(vertical_scroll_bar, (XtWidgetGeometry *)0, &size);
 	    scrollbar_width = size.width;
 	}
-	
+
 	XtVaSetValues(scroll,
 		      XmNheight, recommended_height,
-		      XmNwidth, max_width + 
+		      XmNwidth, max_width +
 		                spacing + scrollbar_width + EXTRA_WIDTH,
 		      XtPointer(0));
     }
@@ -2807,6 +2812,7 @@ static void get_setting(std::ostream& os, DebuggerType type,
     }
 
     case BASH:
+    case ZSH:
     case MAKE:
 	// Add setting
 	os << base << ' ' << value << '\n';
@@ -2814,7 +2820,7 @@ static void get_setting(std::ostream& os, DebuggerType type,
 
     case DEBUGGER_INVALID: break;
     }
-    
+
 }
 
 // Fetch GDB settings string
@@ -2899,7 +2905,7 @@ static bool update_define(const string& command, bool undo = false)
     if (undo)
     {
 	// Add `undoing' command
-	undo_buffer.add_command("define " + command + "\n" + 
+	undo_buffer.add_command("define " + command + "\n" +
 				defs[command] + "end");
     }
 
@@ -3102,7 +3108,7 @@ static void ToggleButtonCB(Widget, XtPointer client_data, XtPointer call_data)
     string name = current_name();
     ButtonTarget target = (ButtonTarget) (long) client_data;
 
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     const _XtString& str = target_string(target);
@@ -3139,7 +3145,7 @@ static void refresh_toggle(ButtonTarget t)
     Boolean old_state;
     XtVaGetValues(w, XmNset, &old_state, XtPointer(0));
 
-    Boolean new_state = 
+    Boolean new_state =
 	s.contains("\n" + name + "\n") || s.contains("\n" + name + " ()\n");
     if (old_state != new_state)
 	XtVaSetValues(w, XmNset, new_state, XtPointer(0));
@@ -3318,7 +3324,7 @@ static void EditCommandDefinitionCB(Widget, XtPointer, XtPointer)
     set_label(edit_w, label);
 }
 
-static void ToggleEditCommandDefinitionCB(Widget w, XtPointer client_data, 
+static void ToggleEditCommandDefinitionCB(Widget w, XtPointer client_data,
 					  XtPointer call_data)
 {
     if (XtIsManaged(XtParent(editor_w)))
@@ -3372,7 +3378,7 @@ static void set_arg()
 	    source_arg->set_string(arg0);
 
 	    reset_status_lock();
-	    MString msg = 
+	    MString msg =
 		rm("Using ") + bf("()") + rm(" as symbolic argument");
 	    set_status_mstring(msg);
 	}
@@ -3391,7 +3397,7 @@ static void set_arg()
 	    have_saved_arg = false;
 
 	    reset_status_lock();
-	    MString msg = 
+	    MString msg =
 		rm("Using ") + bf("()") + rm(" as literal argument");
 	    set_status_mstring(msg);
 	}
@@ -3405,24 +3411,24 @@ static void ToggleArgCB(Widget, XtPointer, XtPointer)
 
 static MMDesc commands_menu[] =
 {
-    { "record", MMPush, 
+    { "record", MMPush,
       { RecordCommandDefinitionCB, 0 }, 0, &record_w, 0, 0 },
-    { "end",    MMPush | MMInsensitive, 
+    { "end",    MMPush | MMInsensitive,
       { EndCommandDefinitionCB, 0 }, 0, &end_w, 0, 0},
-    { "edit",   MMPush, 
+    { "edit",   MMPush,
       { ToggleEditCommandDefinitionCB, 0 }, 0, &edit_w, 0, 0 },
     MMEnd
 };
 
 static MMDesc name_menu[] =
 {
-    { "name",     MMComboBox | MMUnmanagedLabel, 
+    { "name",     MMComboBox | MMUnmanagedLabel,
       { UpdateDefinePanelCB, 0 }, 0, &name_w, 0, 0 },
     { "arg",      MMToggle, { ToggleArgCB, 0 }, 0, &arg_w, 0, 0 },
     MMEnd
 };
 
-static MMDesc panel_menu[] = 
+static MMDesc panel_menu[] =
 {
     { "name",     MMButtonPanel, MMNoCB, name_menu, 0, 0, 0 },
     { "commands", MMButtonPanel, MMNoCB, commands_menu, 0, 0, 0 },
@@ -3448,7 +3454,7 @@ void dddDefineCommandCB(Widget w, XtPointer, XtPointer)
 	// Remove old prompt
 	Widget text = XmSelectionBoxGetChild(dialog, XmDIALOG_TEXT);
 	XtUnmanageChild(text);
-	Widget old_label = 
+	Widget old_label =
 	    XmSelectionBoxGetChild(dialog, XmDIALOG_SELECTION_LABEL);
 	XtUnmanageChild(old_label);
 
@@ -3483,16 +3489,16 @@ void dddDefineCommandCB(Widget w, XtPointer, XtPointer)
 
 	MMadjustPanel(panel_menu);
 
-	XtAddCallback(dialog, XmNokCallback, UnmanageThisCB, 
+	XtAddCallback(dialog, XmNokCallback, UnmanageThisCB,
 		      XtPointer(dialog));
-	XtAddCallback(dialog, XmNokCallback, DoneEditCommandDefinitionCB, 
+	XtAddCallback(dialog, XmNokCallback, DoneEditCommandDefinitionCB,
 		      XtPointer(0));
 
 	XtAddCallback(dialog, XmNapplyCallback,
 		      ApplyCB, XtPointer(0));
-	XtAddCallback(dialog, XmNcancelCallback, 
+	XtAddCallback(dialog, XmNcancelCallback,
 		      EndCommandDefinitionCB, XtPointer(0));
-	XtAddCallback(dialog, XmNcancelCallback, UnmanageThisCB, 
+	XtAddCallback(dialog, XmNcancelCallback, UnmanageThisCB,
 		      XtPointer(dialog));
 
 	XtAddCallback(dialog, XmNhelpCallback,

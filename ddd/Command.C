@@ -5,35 +5,35 @@
 // Copyright (C) 2000-2001 Universitaet Passau, Germany.
 // Copyright (C) 2001, 2003 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-// Whenever I think of DDD, I'm reminded of that song by Trio that was 
+// Whenever I think of DDD, I'm reminded of that song by Trio that was
 // featured in those Volkswagen commercials -- "Da Da Da".
-// 
+//
 // Tom "Dee Dee Dee" Harrington <tph@rmi.net> -- rec.humor.oracle.d
 
 
-char Command_rcsid[] = 
+char Command_rcsid[] =
     "$Id$";
 
 #ifndef LOG_COMMAND_QUEUE
@@ -144,6 +144,7 @@ void translate_command(string& command)
     case BASH:
     case GDB:
     case MAKE:
+    case ZSH:
     default:
 	break;
     }
@@ -380,8 +381,8 @@ static void do_gdb_command(Command& given_c, bool is_command = true)
 	    if (continuing)
 		XtRemoveTimeOut(continuing);
 
-	    continuing = 
-		XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 
+	    continuing =
+		XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w),
 				timeout, ClearContinuingCB, XtPointer(0));
 
 	    // std::clog << "Continuing...\n";
@@ -415,8 +416,8 @@ static void do_gdb_command(Command& given_c, bool is_command = true)
 	c.start_undo = false;
 	gdb_enqueue_command(c);
 
-	bool continue_after_command = 
-	    !is_running_cmd(c.command) && 
+	bool continue_after_command =
+	    !is_running_cmd(c.command) &&
 	    !starts_recording(c.command) &&
 	    !is_file_cmd(c.command, gdb) &&
 	    !is_define_cmd(c.command) &&
@@ -424,7 +425,7 @@ static void do_gdb_command(Command& given_c, bool is_command = true)
 
 	if (continue_after_command)
 	{
-	    // Enqueue 'continue' command.  
+	    // Enqueue 'continue' command.
 
 	    // Inherit properties of current command,
 	    // but verbosity from last `run' or `cont' command
@@ -532,7 +533,7 @@ string lastUserReply()
 
 static bool is_y_or_n(const string& command)
 {
-    return command == "yes" || command == "y" || 
+    return command == "yes" || command == "y" ||
 	command == "no" || command == "n";
 }
 
@@ -553,7 +554,7 @@ void gdb_command(const Command& c0)
 	return;
     }
 
-    bool control_command = 
+    bool control_command =
 	(c.command.length() == 1 && iscntrl(c.command[0]));
 
     if (control_command || yesno_command || c.priority == COMMAND_PRIORITY_NOW)
@@ -610,7 +611,7 @@ static void gdb_enqueue_command(const Command& c)
 
     // Enqueue before i
     commandQueue.insert(i, c);
- 
+
 #if LOG_COMMAND_QUEUE
     std::clog << "Command queue: " << commandQueue << "\n";
 #endif
@@ -618,8 +619,8 @@ static void gdb_enqueue_command(const Command& c)
     if (process_timeout == 0)
     {
 	// Be sure to process the new command queue
-	process_timeout = 
-	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 
+	process_timeout =
+	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w),
 			    200, processCommandQueue, XtPointer(0));
     }
 }
@@ -648,8 +649,8 @@ void processCommandQueue(XtPointer, XtIntervalId *id)
     if (process_timeout == 0)
     {
 	// Check again later...
-	process_timeout = 
-	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 
+	process_timeout =
+	    XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w),
 			    200, processCommandQueue, XtPointer(0));
     }
 }
@@ -659,8 +660,8 @@ void syncCommandQueue()
 {
     // Interrupt current command.
     // Note: there will be no automatic `continue' afterwards (FIXME).
-    if (app_data.stop_and_continue && 
-	gdb->running() && !gdb->isReadyWithPrompt() && 
+    if (app_data.stop_and_continue &&
+	gdb->running() && !gdb->isReadyWithPrompt() &&
 	is_cont_cmd(current_gdb_command.command))
     {
 	gdb_command('\003');

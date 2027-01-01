@@ -5,29 +5,29 @@
 // Copyright (C) 2001 Universitaet des Saarlandes, Germany.
 // Copyright (C) 2001-2025 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char session_rcsid[] = 
+char session_rcsid[] =
     "$Id$";
 
 #include "session.h"
@@ -218,7 +218,7 @@ static void copy(const string& from_name, const string& to_name, std::ostream& m
     if (from == 0)
 	return;			// Don't care
 
-    StreamAction action(msg, "Copying " + quote(from_name) 
+    StreamAction action(msg, "Copying " + quote(from_name)
 			+ " to " + quote(to_name));
 
     FILE *to = fopen(to_name.chars(), "w");
@@ -250,7 +250,7 @@ bool is_saved_session(const string& session)
 // True if SESSION is temporary
 bool is_temporary_session(const string& session)
 {
-    return is_saved_session(session) && 
+    return is_saved_session(session) &&
 	is_regular_file(session_tmp_flag(session));
 }
 
@@ -259,7 +259,7 @@ void set_temporary_session(const string& session, bool temporary)
 {
     if (temporary)
     {
-        const string s1 = session_tmp_flag(session); 
+        const string s1 = session_tmp_flag(session);
 	std::ofstream os(s1.chars());
 	os << "This session will be deleted unless saved explicitly.\n";
     }
@@ -274,10 +274,10 @@ void set_temporary_session(const string& session, bool temporary)
 static void create_session_state_dir(std::ostream& msg)
 {
     // Create or find state directory
-    if (!is_directory(session_state_dir()) && 
+    if (!is_directory(session_state_dir()) &&
 	makedir(session_state_dir(), msg, true) == 0)
     {
-	// Check for DDD 2.1 `~/.dddinit' and `~/.ddd_history' files; 
+	// Check for DDD 2.1 `~/.dddinit' and `~/.ddd_history' files;
 	// copy them to new location if needed
 	copy(string(gethome()) + "/.dddinit",
 	     session_state_file(DEFAULT_SESSION), msg);
@@ -301,18 +301,18 @@ void create_session_dir(const string& session, std::ostream& msg)
     create_session_state_dir(msg);
 
     // Create session directory
-    if (session != DEFAULT_SESSION 
+    if (session != DEFAULT_SESSION
 	&& is_directory(session_base_dir())
 	&& !is_directory(session_dir(session))
 	&& makedir(session_dir(session), msg) == 0)
     {
 	// Check for default session state, history, settings files;
 	// copy them to new location
-	copy(session_state_file(DEFAULT_SESSION), 
+	copy(session_state_file(DEFAULT_SESSION),
 	     session_state_file(session), msg);
-	copy(session_history_file(DEFAULT_SESSION), 
+	copy(session_history_file(DEFAULT_SESSION),
 	     session_history_file(session), msg);
-	copy(session_settings_file(DEFAULT_SESSION), 
+	copy(session_settings_file(DEFAULT_SESSION),
 	     session_settings_file(session), msg);
     }
 }
@@ -337,7 +337,7 @@ void create_session_dir(const string& session)
 // ---------------------------------------------------------------------------
 
 bool lock_session_dir(Display *display,
-		      const string& session, 
+		      const string& session,
 		      LockInfo& info)
 {
     info.pid = 0;
@@ -354,8 +354,8 @@ bool lock_session_dir(Display *display,
 	    {
 		// Lock already exists -- use contents as diagnostics
 		is >> info.hostname
-		   >> info.pid 
-		   >> info.display 
+		   >> info.pid
+		   >> info.display
 		   >> info.uid
 		   >> info.username;
 
@@ -406,7 +406,7 @@ bool unlock_session_dir(const string& session)
 	// There is a lock -- check whether it's ours
 	LockInfo info;
 	string version;
-	is >> version 
+	is >> version
 	   >> info.hostname
 	   >> info.pid;
 
@@ -442,7 +442,7 @@ static void get_sessions(std::vector<string>& arr)
     else if (files == (char **)-1)
     {
 	if (errno != 0)
-	    post_error(string(mask) + ": " + strerror(errno), 
+	    post_error(string(mask) + ": " + strerror(errno),
 		       "no_sessions_error");
     }
     else
@@ -504,13 +504,13 @@ static void update_sessions(Widget dialog)
     std::vector<string> session_list;
     session_list.push_back(NO_SESSION);
     get_sessions(session_list);
-	
+
     bool *selected = new bool[session_list.size()];
     int i;
     for (i = 0; i < int(session_list.size()); i++)
     {
 	selected[i] = (session_list[i] == app_data.session
-		       || (session_list[i] == NO_SESSION 
+		       || (session_list[i] == NO_SESSION
 			   && app_data.session == DEFAULT_SESSION));
     }
 
@@ -568,7 +568,7 @@ static Widget create_session_panel(Widget parent, const _XtString name,
     int arg = 0;
 
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    Widget dialog = 
+    Widget dialog =
 	verify(XmCreateSelectionDialog(find_shell(parent), XMST(name), args, arg));
 
     Delay::register_shell(dialog);
@@ -584,11 +584,11 @@ static Widget create_session_panel(Widget parent, const _XtString name,
     XtAddCallback(sessions, XmNbrowseSelectionCallback,
 		  SelectSessionCB, XtPointer(dialog));
 
-    XtAddCallback(dialog, XmNokCallback, 
+    XtAddCallback(dialog, XmNokCallback,
 		  ok, XtPointer(sessions));
-    XtAddCallback(dialog, XmNapplyCallback, 
+    XtAddCallback(dialog, XmNapplyCallback,
 		  apply, XtPointer(sessions));
-    XtAddCallback(dialog, XmNcancelCallback, 
+    XtAddCallback(dialog, XmNcancelCallback,
 		  UnmanageThisCB, XtPointer(dialog));
     XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 0);
 
@@ -633,10 +633,10 @@ void delete_session(const string& session, bool silent)
       unlink(s1.chars());
     }
 
-    const string s2 = session_dir(session); 
+    const string s2 = session_dir(session);
     if (rmdir(s2.chars()) && !silent)
     {
-	post_error("Could not delete " + quote(session_dir(session)) + ": " 
+	post_error("Could not delete " + quote(session_dir(session)) + ": "
 		   + strerror(errno), "delete_session_error");
 	delay.outcome = strerror(errno);
     }
@@ -749,7 +749,7 @@ static Widget gcore_methods_w = 0;
 
 static void SetGCoreSensitivityCB(Widget = 0, XtPointer = 0, XtPointer = 0)
 {
-    bool set = 
+    bool set =
 	XmToggleButtonGetState(dump_core_w) && XtIsSensitive(dump_core_w);
 
     set_sensitive(gcore_methods_w, set);
@@ -773,20 +773,20 @@ static void SetGCoreMethodCB(Widget, XtPointer client_data, XtPointer)
 
 static MMDesc gcore_methods[] =
 {
-    { "kill",   MMPush, 
+    { "kill",   MMPush,
       { SetGCoreMethodCB, XtPointer(0) }, 0, &may_kill_w, 0, 0 },
-    { "gcore",  MMPush, 
+    { "gcore",  MMPush,
       { SetGCoreMethodCB, XtPointer(MAY_GCORE) }, 0, &may_gcore_w, 0, 0 },
-    { "ptrace", MMPush, 
+    { "ptrace", MMPush,
       { SetGCoreMethodCB, XtPointer(MAY_PTRACE) }, 0, &may_ptrace_w, 0, 0 },
     MMEnd
 };
 
 static MMDesc gcore_items[] =
 {
-    { "dump",     MMToggle, 
+    { "dump",     MMToggle,
       { SetGCoreSensitivityCB, 0 }, 0, &dump_core_w, 0, 0 },
-    { "method",   MMOptionMenu, 
+    { "method",   MMOptionMenu,
       { SetGCoreSensitivityCB, 0 }, gcore_methods, &gcore_methods_w, 0, 0 },
     MMEnd
 };
@@ -814,7 +814,7 @@ static void SaveSessionCB(Widget w, XtPointer client_data, XtPointer call_data)
 // Save current session from a list of choices
 void SaveSessionAsCB(Widget w, XtPointer, XtPointer)
 {
-    static Widget dialog = 
+    static Widget dialog =
 	create_session_panel(w, "sessions_to_save",
 			     SaveSessionCB, DeleteSessionsCB);
 
@@ -822,7 +822,7 @@ void SaveSessionAsCB(Widget w, XtPointer, XtPointer)
     {
 	// Create panel
 	Widget panel = MMcreateButtonPanel(dialog, "panel", gcore_items);
-	XtVaSetValues(panel, 
+	XtVaSetValues(panel,
 		      XmNorientation, XmHORIZONTAL,
 		      XmNborderWidth,  0,
 		      XmNentryBorder,  0,
@@ -834,12 +834,12 @@ void SaveSessionAsCB(Widget w, XtPointer, XtPointer)
 	MMaddHelpCallback(gcore_items, ImmediateHelpCB);
 
 	// Initialize: use `kill debuggee' as default item
-	XtCallActionProc(may_kill_w, "ArmAndActivate", 
+	XtCallActionProc(may_kill_w, "ArmAndActivate",
 			 (XEvent *)0, (String *)0, 0);
     }
 
     ProgramInfo info;
-    bool have_data = 
+    bool have_data =
 	info.running || (info.core != NO_GDB_ANSWER && !info.core.empty());
     XmToggleButtonSetState(dump_core_w, have_data, True);
     set_sensitive(dump_core_w, info.running);
@@ -883,7 +883,7 @@ static string get_resource(XrmDatabase db, string name, string cls)
 
     char *rtype = 0;
     XrmValue value;
-    
+
     XrmGetResource(db, name.chars(), cls.chars(), &rtype, &value);
     if (value.addr != 0)
 	return string((char *)value.addr, value.size - 1);
@@ -923,7 +923,7 @@ static void open_session(const string& session)
 	return;
     }
 
-    StatusDelay *delay_ptr = 
+    StatusDelay *delay_ptr =
 	new StatusDelay("Opening session " + quote(session));
 
     // Don't leave any more commands in the list; they'd refer to
@@ -988,6 +988,7 @@ static void open_session(const string& session)
     switch (gdb->type())
     {
     case BASH: shortcuts = XtNbashDisplayShortcuts; break;
+    case ZSH: shortcuts = XtNbashDisplayShortcuts; break;
     case GDB:  shortcuts = XtNgdbDisplayShortcuts;  break;
     case MAKE: shortcuts = XtNmakeDisplayShortcuts; break;
     case PERL: shortcuts = XtNperlDisplayShortcuts; break;
@@ -1000,6 +1001,9 @@ static void open_session(const string& session)
     {
     case BASH:
 	app_data.bash_display_shortcuts = display_shortcuts.chars();
+	break;
+    case ZSH:
+	app_data.zsh_display_shortcuts  = display_shortcuts.chars();
 	break;
     case GDB:
 	app_data.gdb_display_shortcuts  = display_shortcuts.chars();
@@ -1041,6 +1045,10 @@ static void open_session(const string& session)
 
     case PERL:
     settings = string(config_get_string("perl.settings"));
+	break;
+
+    case ZSH:
+    settings = string(config_get_string("zsh.settings"));
 	break;
 
     case DEBUGGER_INVALID: break;
@@ -1090,6 +1098,10 @@ void RestartDebuggerCB(Widget, XtPointer, XtPointer)
 	GDBAgent_PERL_settings = (char *) settings.chars();
 	break;
 
+    case ZSH:
+	GDBAgent_ZSH_settings = (char *) settings.chars();
+	break;
+
     case DEBUGGER_INVALID: break;
     }
 
@@ -1108,7 +1120,7 @@ void RestartDebuggerCB(Widget, XtPointer, XtPointer)
 
 
 // OK pressed in `open session'
-static void OpenThisSessionCB(Widget w, XtPointer client_data, 
+static void OpenThisSessionCB(Widget w, XtPointer client_data,
 			      XtPointer call_data)
 {
     SetSessionCB(w, client_data, call_data);
@@ -1124,7 +1136,7 @@ static void OpenThisSessionCB(Widget w, XtPointer client_data,
 // Load session from a list of choices
 void OpenSessionCB(Widget w, XtPointer, XtPointer)
 {
-    static Widget dialog = 
+    static Widget dialog =
 	create_session_panel(w, "sessions_to_open",
 			     OpenThisSessionCB, DeleteSessionsCB);
 
@@ -1271,7 +1283,7 @@ static void AskSaveSmSessionCB(Widget w, XtPointer, XtPointer call_data)
 {
     XtCheckpointToken token = XtCheckpointToken(call_data);
 
-    ask("", "kill_to_save_dialog", token, w, 
+    ask("", "kill_to_save_dialog", token, w,
 	ConfirmSaveSmSessionCB, CancelSaveSmSessionCB);
 }
 
@@ -1280,7 +1292,7 @@ static void ConfirmSaveSmSessionCB(Widget, XtPointer client_data, XtPointer)
 {
     XtCheckpointToken token = XtCheckpointToken(client_data);
 
-    unsigned long flags = 
+    unsigned long flags =
 	SAVE_SESSION | SAVE_GEOMETRY | MAY_KILL | MAY_INTERACT;
 
     token->save_success = save_options(flags);
@@ -1323,7 +1335,7 @@ static void AskSmShutdownCB(Widget w, XtPointer, XtPointer call_data)
     {
 	// Debugger is still running; request confirmation
 	ask(gdb->title() + " is still busy.  Shutdown anyway (and kill it)?",
-	    "quit_dialog", token, w, ConfirmSmShutdownCB, 
+	    "quit_dialog", token, w, ConfirmSmShutdownCB,
 	    CancelSmShutdownCB);
 	return;
     }
@@ -1333,7 +1345,7 @@ static void AskSmShutdownCB(Widget w, XtPointer, XtPointer call_data)
     {
 	// Program is still running; request confirmation
 	ask("The program is running.  Shutdown anyway (and kill it)?",
-	    "shutdown_dialog", token, w, ConfirmSmShutdownCB, 
+	    "shutdown_dialog", token, w, ConfirmSmShutdownCB,
 	    CancelSmShutdownCB);
 	return;
     }

@@ -6,25 +6,25 @@
 // Copyright (C) 2001-2006, 2008 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -36,21 +36,21 @@ char ddd_rcsid[] =
 //
 // :bug: n.  An unwanted and unintended property of a program or
 // piece of hardware, esp. one that causes it to malfunction.
-// Antonym of {feature}.  Examples: "There's a bug in the editor: 
-// it writes things out backwards."  "The system crashed because of  
+// Antonym of {feature}.  Examples: "There's a bug in the editor:
+// it writes things out backwards."  "The system crashed because of
 // a hardware bug."  "Fred is a winner, but he has a few bugs"
 // (i.e., Fred is a good guy, but he has a few personality problems).
 //
-// Historical note: Admiral Grace Hopper (an early computing pioneer  
-// better known for inventing {COBOL}) liked to tell a story in  
+// Historical note: Admiral Grace Hopper (an early computing pioneer
+// better known for inventing {COBOL}) liked to tell a story in
 // which a technician solved a {glitch} in the Harvard Mark II
 // machine by pulling an actual insect out from between the contacts
 // of one of its relays, and she subsequently promulgated {bug} in
 // its hackish sense as a joke about the incident (though, as she was
 // careful to admit, she was not there when it happened).  For many
-// years the logbook associated with the incident and the actual bug 
+// years the logbook associated with the incident and the actual bug
 // in question (a moth) sat in a display case at the Naval Surface
-// Warfare Center (NSWC).  The entire story, with a picture of the 
+// Warfare Center (NSWC).  The entire story, with a picture of the
 // logbook and the moth taped into it, is recorded in the "Annals
 // of the History of Computing", Vol. 3, No. 3 (July 1981),
 // pp. 285--286.
@@ -62,17 +62,17 @@ char ddd_rcsid[] =
 // herself reports that the term `bug' was regularly applied to
 // problems in radar electronics during WWII.
 //
-// Indeed, the use of `bug' to mean an industrial defect was already  
+// Indeed, the use of `bug' to mean an industrial defect was already
 // established in Thomas Edison's time, and a more specific and rather
-// modern use can be found in an electrical handbook from 1896 
+// modern use can be found in an electrical handbook from 1896
 // ("Hawkin's New Catechism of Electricity", Theo. Audel & Co.)
 // which says: "The term `bug' is used to a limited extent to
-// designate any fault or trouble in the connections or working of 
-// electric apparatus."  It further notes that the term is "said to  
+// designate any fault or trouble in the connections or working of
+// electric apparatus."  It further notes that the term is "said to
 // have originated in quadruplex telegraphy and have been transferred
 // to all electric apparatus."
 //
-// The latter observation may explain a common folk etymology of the 
+// The latter observation may explain a common folk etymology of the
 // term; that it came from telephone company usage, in which "bugs in
 // a telephone cable" were blamed for noisy lines.  Though this
 // derivation seems to be mistaken, it may well be a distorted memory
@@ -81,10 +81,10 @@ char ddd_rcsid[] =
 //
 // Actually, use of `bug' in the general sense of a disruptive event
 // goes back to Shakespeare!  In the first edition of Samuel Johnson's
-// dictionary one meaning of `bug' is "A frightful object; a 
+// dictionary one meaning of `bug' is "A frightful object; a
 // walking spectre"; this is traced to `bugbear', a Welsh term for
 // a variety of mythological monster which (to complete the circle)
-// has recently been reintroduced into the popular lexicon through 
+// has recently been reintroduced into the popular lexicon through
 // fantasy role-playing games.
 //
 // In any case, in jargon the word almost never refers to insects.
@@ -97,18 +97,18 @@ char ddd_rcsid[] =
 // "That's the bug."
 //
 // A careful discussion of the etymological issues can be found in a
-// paper by Fred R. Shapiro, 1987, "Entomology of the Computer Bug: 
+// paper by Fred R. Shapiro, 1987, "Entomology of the Computer Bug:
 // History and Folklore", American Speech 62(4):376-378.
 //
 // [There has been a widespread myth that the original bug was moved
-// to the Smithsonian, and an earlier version of this entry so 
+// to the Smithsonian, and an earlier version of this entry so
 // asserted.  A correspondent who thought to check discovered that the
-// bug was not there.  While investigating this in late 1990, your 
-// editor discovered that the NSWC still had the bug, but had 
+// bug was not there.  While investigating this in late 1990, your
+// editor discovered that the NSWC still had the bug, but had
 // unsuccessfully tried to get the Smithsonian to accept it -- and
 // that the present curator of their History of American Technology
 // Museum didn't know this and agreed that it would make a worthwhile
-// exhibit.  It was moved to the Smithsonian in mid-1991, but due to 
+// exhibit.  It was moved to the Smithsonian in mid-1991, but due to
 // space and money constraints has not yet been exhibited.  Thus, the
 // process of investigating the original-computer-bug bug fixed it in
 // an entirely unexpected way, by making the myth true!  -- ESR]
@@ -408,7 +408,7 @@ static void PostHelpOnItem(Widget item);
 static void check_log(const string& logname, DebuggerType& type);
 
 // Add current selection as argument
-static void add_arg_from_selection(Widget toplevel, 
+static void add_arg_from_selection(Widget toplevel,
                                    int& argc, const char **&argv);
 
 #if XmVersion < 2000
@@ -445,22 +445,22 @@ static const char * OFF = "off";
 // Options
 // Note: we support both the GDB '--OPTION' and the X '-OPTION' convention.
 static XrmOptionDescRec options[] = {
-{ XRMOPTSTR("--session"),              XRMOPTSTR(XtNsession),              
+{ XRMOPTSTR("--session"),              XRMOPTSTR(XtNsession),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-session"),               XRMOPTSTR(XtNsession),              
-                                        XrmoptionSepArg, XPointer(0) },
-
-{ XRMOPTSTR("-xtsessionID"),           XRMOPTSTR(XtNsession),              
+{ XRMOPTSTR("-session"),               XRMOPTSTR(XtNsession),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--debugger"),             XRMOPTSTR(XtNdebuggerCommand),      
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-debugger"),              XRMOPTSTR(XtNdebuggerCommand),      
+{ XRMOPTSTR("-xtsessionID"),           XRMOPTSTR(XtNsession),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--automatic-debugger"),   XRMOPTSTR(XtNautoDebugger),         
+{ XRMOPTSTR("--debugger"),             XRMOPTSTR(XtNdebuggerCommand),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-debugger"),              XRMOPTSTR(XtNdebuggerCommand),
+                                        XrmoptionSepArg, XPointer(0) },
+
+{ XRMOPTSTR("--automatic-debugger"),   XRMOPTSTR(XtNautoDebugger),
                                         XrmoptionNoArg,  XPointer(ON) },
-{ XRMOPTSTR("-automatic-debugger"),    XRMOPTSTR(XtNautoDebugger),         
+{ XRMOPTSTR("-automatic-debugger"),    XRMOPTSTR(XtNautoDebugger),
                                         XrmoptionNoArg,  XPointer(ON) },
 
 { XRMOPTSTR("--bashdb"),                XRMOPTSTR(XtNdebugger),
@@ -514,260 +514,260 @@ static XrmOptionDescRec options[] = {
 { XRMOPTSTR("-make"),                   XRMOPTSTR(XtNdebugger),
                                         XrmoptionNoArg,  XPointer("make") },
 
-{ XRMOPTSTR("--trace"),                XRMOPTSTR(XtNtrace),                
+{ XRMOPTSTR("--trace"),                XRMOPTSTR(XtNtrace),
                                         XrmoptionNoArg,  XPointer(ON) },
-{ XRMOPTSTR("-trace"),                 XRMOPTSTR(XtNtrace),                
+{ XRMOPTSTR("-trace"),                 XRMOPTSTR(XtNtrace),
                                         XrmoptionNoArg,  XPointer(ON) },
 { XRMOPTSTR("--dlog"),                 XRMOPTSTR(XtNLog),
                                         XrmoptionNoArg, XPointer(ON) },
 { XRMOPTSTR("-dlog"),                  XRMOPTSTR(XtNLog),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("--play-log"),                   XRMOPTSTR(XtNplayLog),              
+{ XRMOPTSTR("--play-log"),                   XRMOPTSTR(XtNplayLog),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-play-log"),                   XRMOPTSTR(XtNplayLog),              
-                                        XrmoptionSepArg, XPointer(0) },
-
-{ XRMOPTSTR("--font"),                 XRMOPTSTR(XtNdefaultFont),          
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-font"),                  XRMOPTSTR(XtNdefaultFont),          
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-fn"),                    XRMOPTSTR(XtNdefaultFont),          
+{ XRMOPTSTR("-play-log"),                   XRMOPTSTR(XtNplayLog),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--fontsize"),             XRMOPTSTR(XtCFontSize),             
+{ XRMOPTSTR("--font"),                 XRMOPTSTR(XtNdefaultFont),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-fontsize"),              XRMOPTSTR(XtCFontSize),             
+{ XRMOPTSTR("-font"),                  XRMOPTSTR(XtNdefaultFont),
                                         XrmoptionSepArg, XPointer(0) },
-
-{ XRMOPTSTR("--vsl-library"),          XRMOPTSTR(XtNvslLibrary),           
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-vsl-library"),           XRMOPTSTR(XtNvslLibrary),           
+{ XRMOPTSTR("-fn"),                    XRMOPTSTR(XtNdefaultFont),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--vsl-path"),             XRMOPTSTR(XtNvslPath),              
+{ XRMOPTSTR("--fontsize"),             XRMOPTSTR(XtCFontSize),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-vsl-path"),              XRMOPTSTR(XtNvslPath),              
-                                        XrmoptionSepArg, XPointer(0) },
-
-{ XRMOPTSTR("--separate"),             XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-separate"),              XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("--separate-windows"),     XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-separate-windows"),      XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--separate-source-window"), XRMOPTSTR(XtNseparateSourceWindow), 
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-separate-source-window"),  XRMOPTSTR(XtNseparateSourceWindow), 
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--separate-data-window"), XRMOPTSTR(XtNseparateDataWindow),   
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-separate-data-window"),  XRMOPTSTR(XtNseparateDataWindow),   
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--attach"),               XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-attach"),                XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--attach-windows"),       XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-attach-windows"),        XRMOPTSTR(XtCSeparate),             
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--attach-source-window"), XRMOPTSTR(XtNseparateSourceWindow), 
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-attach-source-window"),  XRMOPTSTR(XtNseparateSourceWindow), 
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--attach-data-window"),   XRMOPTSTR(XtNseparateDataWindow),   
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-attach-data-window"),    XRMOPTSTR(XtNseparateDataWindow),   
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--exec-window"),          XRMOPTSTR(XtNseparateExecWindow),   
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-exec-window"),           XRMOPTSTR(XtNseparateExecWindow),   
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-exec-window"),       XRMOPTSTR(XtNseparateExecWindow),   
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-exec-window"),        XRMOPTSTR(XtNseparateExecWindow),   
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--source-window"),        XRMOPTSTR(XtNopenSourceWindow),     
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-source-window"),         XRMOPTSTR(XtNopenSourceWindow),     
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-source-window"),     XRMOPTSTR(XtNopenSourceWindow),     
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-source-window"),      XRMOPTSTR(XtNopenSourceWindow),     
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--data-window"),          XRMOPTSTR(XtNopenDataWindow),       
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-data-window"),           XRMOPTSTR(XtNopenDataWindow),       
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-data-window"),       XRMOPTSTR(XtNopenDataWindow),       
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-data-window"),        XRMOPTSTR(XtNopenDataWindow),       
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--debugger-console"),     XRMOPTSTR(XtNopenDebuggerConsole),  
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-debugger-console"),      XRMOPTSTR(XtNopenDebuggerConsole),  
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-debugger-console"),  XRMOPTSTR(XtNopenDebuggerConsole),  
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-debugger-console"),   XRMOPTSTR(XtNopenDebuggerConsole),  
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--button-tips"),          XRMOPTSTR(XtNbuttonTips),           
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-button-tips"),           XRMOPTSTR(XtNbuttonTips),           
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-button-tips"),       XRMOPTSTR(XtNbuttonTips),           
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-button-tips"),        XRMOPTSTR(XtNbuttonTips),           
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--value-tips"),           XRMOPTSTR(XtNvalueTips),            
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-value-tips"),            XRMOPTSTR(XtNvalueTips),            
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-value-tips"),        XRMOPTSTR(XtNvalueTips),            
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-value-tips"),         XRMOPTSTR(XtNvalueTips),            
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--sync-debugger"),        XRMOPTSTR(XtNsynchronousDebugger),  
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-sync-debugger"),         XRMOPTSTR(XtNsynchronousDebugger),  
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--disassemble"),          XRMOPTSTR(XtNdisassemble),          
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-disassemble"),           XRMOPTSTR(XtNdisassemble),          
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--no-disassemble"),       XRMOPTSTR(XtNdisassemble),          
-                                        XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-disassemble"),        XRMOPTSTR(XtNdisassemble),          
-                                        XrmoptionNoArg, XPointer(OFF) },
-
-{ XRMOPTSTR("--host"),                 XRMOPTSTR(XtNdebuggerHost),         
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-host"),                  XRMOPTSTR(XtNdebuggerHost),         
+{ XRMOPTSTR("-fontsize"),              XRMOPTSTR(XtCFontSize),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--rhost"),                XRMOPTSTR(XtNdebuggerRHost),        
+{ XRMOPTSTR("--vsl-library"),          XRMOPTSTR(XtNvslLibrary),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-rhost"),                 XRMOPTSTR(XtNdebuggerRHost),        
-                                        XrmoptionSepArg, XPointer(0) },
-
-{ XRMOPTSTR("--login"),                XRMOPTSTR(XtNdebuggerHostLogin),    
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-login"),                 XRMOPTSTR(XtNdebuggerHostLogin),    
-                                        XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-l"),                     XRMOPTSTR(XtNdebuggerHostLogin),    
+{ XRMOPTSTR("-vsl-library"),           XRMOPTSTR(XtNvslLibrary),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--tty"),                  XRMOPTSTR(XtNttyMode),              
+{ XRMOPTSTR("--vsl-path"),             XRMOPTSTR(XtNvslPath),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-vsl-path"),              XRMOPTSTR(XtNvslPath),
+                                        XrmoptionSepArg, XPointer(0) },
+
+{ XRMOPTSTR("--separate"),             XRMOPTSTR(XtCSeparate),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-tty"),                   XRMOPTSTR(XtNttyMode),              
+{ XRMOPTSTR("-separate"),              XRMOPTSTR(XtCSeparate),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-t"),                     XRMOPTSTR(XtNttyMode),              
+{ XRMOPTSTR("--separate-windows"),     XRMOPTSTR(XtCSeparate),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-separate-windows"),      XRMOPTSTR(XtCSeparate),
                                         XrmoptionNoArg, XPointer(ON) },
 
-{ XRMOPTSTR("--fullname"),             XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("--separate-source-window"), XRMOPTSTR(XtNseparateSourceWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-separate-source-window"),  XRMOPTSTR(XtNseparateSourceWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--separate-data-window"), XRMOPTSTR(XtNseparateDataWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-separate-data-window"),  XRMOPTSTR(XtNseparateDataWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--attach"),               XRMOPTSTR(XtCSeparate),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-attach"),                XRMOPTSTR(XtCSeparate),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--attach-windows"),       XRMOPTSTR(XtCSeparate),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-attach-windows"),        XRMOPTSTR(XtCSeparate),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--attach-source-window"), XRMOPTSTR(XtNseparateSourceWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-attach-source-window"),  XRMOPTSTR(XtNseparateSourceWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--attach-data-window"),   XRMOPTSTR(XtNseparateDataWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-attach-data-window"),    XRMOPTSTR(XtNseparateDataWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--exec-window"),          XRMOPTSTR(XtNseparateExecWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-exec-window"),           XRMOPTSTR(XtNseparateExecWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-exec-window"),       XRMOPTSTR(XtNseparateExecWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-exec-window"),        XRMOPTSTR(XtNseparateExecWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--source-window"),        XRMOPTSTR(XtNopenSourceWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-source-window"),         XRMOPTSTR(XtNopenSourceWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-source-window"),     XRMOPTSTR(XtNopenSourceWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-source-window"),      XRMOPTSTR(XtNopenSourceWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--data-window"),          XRMOPTSTR(XtNopenDataWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-data-window"),           XRMOPTSTR(XtNopenDataWindow),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-data-window"),       XRMOPTSTR(XtNopenDataWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-data-window"),        XRMOPTSTR(XtNopenDataWindow),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--debugger-console"),     XRMOPTSTR(XtNopenDebuggerConsole),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-debugger-console"),      XRMOPTSTR(XtNopenDebuggerConsole),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-debugger-console"),  XRMOPTSTR(XtNopenDebuggerConsole),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-debugger-console"),   XRMOPTSTR(XtNopenDebuggerConsole),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--button-tips"),          XRMOPTSTR(XtNbuttonTips),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-button-tips"),           XRMOPTSTR(XtNbuttonTips),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-button-tips"),       XRMOPTSTR(XtNbuttonTips),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-button-tips"),        XRMOPTSTR(XtNbuttonTips),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--value-tips"),           XRMOPTSTR(XtNvalueTips),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-value-tips"),            XRMOPTSTR(XtNvalueTips),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-value-tips"),        XRMOPTSTR(XtNvalueTips),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-value-tips"),         XRMOPTSTR(XtNvalueTips),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--sync-debugger"),        XRMOPTSTR(XtNsynchronousDebugger),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-sync-debugger"),         XRMOPTSTR(XtNsynchronousDebugger),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--disassemble"),          XRMOPTSTR(XtNdisassemble),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-disassemble"),           XRMOPTSTR(XtNdisassemble),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-disassemble"),       XRMOPTSTR(XtNdisassemble),
+                                        XrmoptionNoArg, XPointer(OFF) },
+{ XRMOPTSTR("-no-disassemble"),        XRMOPTSTR(XtNdisassemble),
+                                        XrmoptionNoArg, XPointer(OFF) },
+
+{ XRMOPTSTR("--host"),                 XRMOPTSTR(XtNdebuggerHost),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-host"),                  XRMOPTSTR(XtNdebuggerHost),
+                                        XrmoptionSepArg, XPointer(0) },
+
+{ XRMOPTSTR("--rhost"),                XRMOPTSTR(XtNdebuggerRHost),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-rhost"),                 XRMOPTSTR(XtNdebuggerRHost),
+                                        XrmoptionSepArg, XPointer(0) },
+
+{ XRMOPTSTR("--login"),                XRMOPTSTR(XtNdebuggerHostLogin),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-login"),                 XRMOPTSTR(XtNdebuggerHostLogin),
+                                        XrmoptionSepArg, XPointer(0) },
+{ XRMOPTSTR("-l"),                     XRMOPTSTR(XtNdebuggerHostLogin),
+                                        XrmoptionSepArg, XPointer(0) },
+
+{ XRMOPTSTR("--tty"),                  XRMOPTSTR(XtNttyMode),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-tty"),                   XRMOPTSTR(XtNttyMode),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-t"),                     XRMOPTSTR(XtNttyMode),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--fullname"),             XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("1") },
-{ XRMOPTSTR("-fullname"),              XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-fullname"),              XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("1") },
-{ XRMOPTSTR("-f"),                     XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-f"),                     XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("1") },
 
-{ XRMOPTSTR("--annotate"),             XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("--annotate"),             XRMOPTSTR(XtNannotate),
                                         XrmoptionSepArg, XPointer(0) },
-{ XRMOPTSTR("-annotate"),              XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-annotate"),              XRMOPTSTR(XtNannotate),
                                         XrmoptionSepArg, XPointer(0) },
 
-{ XRMOPTSTR("--annotate=0"),           XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("--annotate=0"),           XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("0") },
-{ XRMOPTSTR("-annotate=0"),            XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-annotate=0"),            XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("0") },
 
-{ XRMOPTSTR("--annotate=1"),           XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("--annotate=1"),           XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("1") },
-{ XRMOPTSTR("-annotate=1"),            XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-annotate=1"),            XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("1") },
 
-{ XRMOPTSTR("--annotate=2"),           XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("--annotate=2"),           XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("2") },
-{ XRMOPTSTR("-annotate=2"),            XRMOPTSTR(XtNannotate),             
+{ XRMOPTSTR("-annotate=2"),            XRMOPTSTR(XtNannotate),
                                         XrmoptionNoArg, XPointer("2") },
 
-{ XRMOPTSTR("--version"),              XRMOPTSTR(XtNshowVersion),          
+{ XRMOPTSTR("--version"),              XRMOPTSTR(XtNshowVersion),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-version"),               XRMOPTSTR(XtNshowVersion),          
+{ XRMOPTSTR("-version"),               XRMOPTSTR(XtNshowVersion),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-v"),                     XRMOPTSTR(XtNshowVersion),          
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--configuration"),        XRMOPTSTR(XtNshowConfiguration),    
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-configuration"),         XRMOPTSTR(XtNshowConfiguration),    
+{ XRMOPTSTR("-v"),                     XRMOPTSTR(XtNshowVersion),
                                         XrmoptionNoArg, XPointer(ON) },
 
-{ XRMOPTSTR("--manual"),               XRMOPTSTR(XtNshowManual),           
+{ XRMOPTSTR("--configuration"),        XRMOPTSTR(XtNshowConfiguration),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-manual"),                XRMOPTSTR(XtNshowManual),           
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--maintenance"),          XRMOPTSTR(XtNmaintenance),          
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-maintenance"),           XRMOPTSTR(XtNmaintenance),          
+{ XRMOPTSTR("-configuration"),         XRMOPTSTR(XtNshowConfiguration),
                                         XrmoptionNoArg, XPointer(ON) },
 
-{ XRMOPTSTR("--no-maintenance"),       XRMOPTSTR(XtNmaintenance),          
+{ XRMOPTSTR("--manual"),               XRMOPTSTR(XtNshowManual),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-manual"),                XRMOPTSTR(XtNshowManual),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--maintenance"),          XRMOPTSTR(XtNmaintenance),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-maintenance"),           XRMOPTSTR(XtNmaintenance),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--no-maintenance"),       XRMOPTSTR(XtNmaintenance),
                                         XrmoptionNoArg, XPointer(OFF) },
-{ XRMOPTSTR("-no-maintenance"),        XRMOPTSTR(XtNmaintenance),          
+{ XRMOPTSTR("-no-maintenance"),        XRMOPTSTR(XtNmaintenance),
                                         XrmoptionNoArg, XPointer(OFF) },
 
-{ XRMOPTSTR("--license"),              XRMOPTSTR(XtNshowLicense),          
+{ XRMOPTSTR("--license"),              XRMOPTSTR(XtNshowLicense),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-license"),               XRMOPTSTR(XtNshowLicense),          
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--news"),                 XRMOPTSTR(XtNshowNews),             
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-news"),                  XRMOPTSTR(XtNshowNews),             
+{ XRMOPTSTR("-license"),               XRMOPTSTR(XtNshowLicense),
                                         XrmoptionNoArg, XPointer(ON) },
 
-{ XRMOPTSTR("--fonts"),                XRMOPTSTR(XtNshowFonts),            
+{ XRMOPTSTR("--news"),                 XRMOPTSTR(XtNshowNews),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-fonts"),                 XRMOPTSTR(XtNshowFonts),            
-                                        XrmoptionNoArg, XPointer(ON) },
-
-{ XRMOPTSTR("--check-configuration"),  XRMOPTSTR(XtNcheckConfiguration),   
-                                        XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-check-configuration"),   XRMOPTSTR(XtNcheckConfiguration),   
+{ XRMOPTSTR("-news"),                  XRMOPTSTR(XtNshowNews),
                                         XrmoptionNoArg, XPointer(ON) },
 
-{ XRMOPTSTR("--help"),                 XRMOPTSTR(XtNshowInvocation),       
+{ XRMOPTSTR("--fonts"),                XRMOPTSTR(XtNshowFonts),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-help"),                  XRMOPTSTR(XtNshowInvocation),       
+{ XRMOPTSTR("-fonts"),                 XRMOPTSTR(XtNshowFonts),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("-h"),                     XRMOPTSTR(XtNshowInvocation),       
+
+{ XRMOPTSTR("--check-configuration"),  XRMOPTSTR(XtNcheckConfiguration),
                                         XrmoptionNoArg, XPointer(ON) },
-{ XRMOPTSTR("--?"),                    XRMOPTSTR(XtNshowInvocation),       
+{ XRMOPTSTR("-check-configuration"),   XRMOPTSTR(XtNcheckConfiguration),
+                                        XrmoptionNoArg, XPointer(ON) },
+
+{ XRMOPTSTR("--help"),                 XRMOPTSTR(XtNshowInvocation),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-help"),                  XRMOPTSTR(XtNshowInvocation),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("-h"),                     XRMOPTSTR(XtNshowInvocation),
+                                        XrmoptionNoArg, XPointer(ON) },
+{ XRMOPTSTR("--?"),                    XRMOPTSTR(XtNshowInvocation),
                                         XrmoptionNoArg, XPointer(ON) },
 { XRMOPTSTR("-?"),                     XRMOPTSTR(XtNshowInvocation),
                                         XrmoptionNoArg, XPointer(ON) },
@@ -939,12 +939,12 @@ static MMDesc data_program_menu[]
     = PROGRAM_MENU(data_separate_exec_window_w);
 
 enum DDDWindow { OtherWindow = -1,
-                 ToolWindow  = 0, 
-                 ExecWindow, 
+                 ToolWindow  = 0,
+                 ExecWindow,
                  Sep,
-                 GDBWindow, 
+                 GDBWindow,
                  SourceWindow,
-                 DataWindow, 
+                 DataWindow,
                  CodeWindow,
                  CommonWindow };
 
@@ -965,7 +965,7 @@ static MMDesc command_view_menu[] = VIEW_MENU;
 static MMDesc source_view_menu[]  = VIEW_MENU;
 static MMDesc data_view_menu[]    = VIEW_MENU;
 
-static MMDesc views_menu[] = 
+static MMDesc views_menu[] =
 {
     { "tool",    MMPush,   { gdbOpenToolWindowCB, 0 }, 0, 0, 0, 0},
     { "exec",    MMPush,   { gdbOpenExecWindowCB, 0 }, 0, 0, 0, 0},
@@ -978,9 +978,9 @@ static MMDesc views_menu[] =
 };
 
 struct EditItems {
-    enum EditItem { 
+    enum EditItem {
         Undo, Redo, Sep1,
-        Cut, Copy, Paste, ClearAll, Delete, Sep2, 
+        Cut, Copy, Paste, ClearAll, Delete, Sep2,
         SelectAll, Sep3,
         Preferences, Settings, Sep4,
         SaveOptions
@@ -1023,7 +1023,7 @@ static Widget command_save_options_w;
 static Widget source_save_options_w;
 static Widget data_save_options_w;
 
-static MMDesc command_edit_menu[] = EDIT_MENU(GDBWindow, 
+static MMDesc command_edit_menu[] = EDIT_MENU(GDBWindow,
                                               command_save_options_w);
 static MMDesc source_edit_menu[]  = EDIT_MENU(SourceWindow,
                                               source_save_options_w);
@@ -1047,7 +1047,7 @@ static MMDesc command_menu[] =
     { "isearch_next", MMPush, { gdbISearchNextCB, 0 }, 0, 0, 0, 0},
     { "isearch_exit", MMPush, { gdbISearchExitCB, 0 }, 0, 0, 0, 0},
     MMSep,
-    { "complete", MMPush, { WhenReady, XtPointer(&WR_gdbCompleteCB) }, 
+    { "complete", MMPush, { WhenReady, XtPointer(&WR_gdbCompleteCB) },
       0, &complete_w, 0, 0 },
     { "apply",    MMPush, { WhenReady, XtPointer(&WR_gdbApplyCB) }, 0, 0, 0, 0},
     MMSep,
@@ -1070,10 +1070,10 @@ static WhenReadyProc_t WR_ViewThreadsCB = { SourceView::ViewThreadsCB };
 DECL_WR(dddPopupSignalsCB);
 static MMDesc stack_menu[] =
 {
-    { "stack",      MMPush,  { WhenReady, 
+    { "stack",      MMPush,  { WhenReady,
                                XtPointer(&WR_ViewStackFramesCB) },
       0, &stack_w, 0, 0 },
-    { "registers",  MMPush,  { WhenReady, 
+    { "registers",  MMPush,  { WhenReady,
                                XtPointer(&WR_ViewRegistersCB) },
       0, &registers_w, 0, 0 },
     { "threads",    MMPush,  { WhenReady,
@@ -1116,9 +1116,9 @@ static MMDesc source_menu[] =
     { "disassemble",         MMMenuToggle,  { gdbToggleCodeWindowCB, 0 },
       0, &disassemble_w, 0, 0 },
     MMSep,
-    { "edit",       MMPush,  
+    { "edit",       MMPush,
       { gdbEditSourceCB, 0 }, 0, &edit_source_w, 0, 0 },
-    { "reload",     MMPush,  
+    { "reload",     MMPush,
       { gdbReloadSourceCB, 0 }, 0, &reload_source_w, 0, 0},
     MMEnd
 };
@@ -1130,7 +1130,7 @@ static MMDesc source_menu[] =
 
 static Widget button_tips_w;
 static Widget button_docs_w;
-static MMDesc button_menu [] = 
+static MMDesc button_menu [] =
 {
     { "tips",  MMToggle, { dddToggleButtonTipsCB, 0 }, 0, &button_tips_w, 0,0},
     { "docs",  MMToggle, { dddToggleButtonDocsCB, 0 }, 0, &button_docs_w, 0,0},
@@ -1139,7 +1139,7 @@ static MMDesc button_menu [] =
 
 static Widget value_tips_w;
 static Widget value_docs_w;
-static MMDesc value_menu [] = 
+static MMDesc value_menu [] =
 {
     { "tips",  MMToggle, { dddToggleValueTipsCB, 0 }, 0, &value_tips_w, 0, 0 },
     { "docs",  MMToggle, { dddToggleValueDocsCB, 0 }, 0, &value_docs_w, 0, 0 },
@@ -1148,10 +1148,10 @@ static MMDesc value_menu [] =
 
 static Widget set_global_completion_w;
 static Widget set_console_completion_w;
-static MMDesc completion_menu [] = 
+static MMDesc completion_menu [] =
 {
-    { "inAllWindows", MMToggle, 
-      { dddSetGlobalTabCompletionCB, XtPointer(True) }, 
+    { "inAllWindows", MMToggle,
+      { dddSetGlobalTabCompletionCB, XtPointer(True) },
       0, &set_global_completion_w, 0, 0 },
     { "inConsole", MMToggle, { dddSetGlobalTabCompletionCB, XtPointer(False) },
       0, &set_console_completion_w, 0, 0 },
@@ -1161,7 +1161,7 @@ static MMDesc completion_menu [] =
 static Widget max_undo_size_w;
 static MMDesc undo_menu [] =
 {
-    { "size", MMTextField | MMUnmanagedLabel, { dddSetUndoBufferSizeCB, 0 }, 
+    { "size", MMTextField | MMUnmanagedLabel, { dddSetUndoBufferSizeCB, 0 },
       0, &max_undo_size_w, 0, 0 },
     { "kbytes", MMLabel, MMNoCB, 0, 0, 0, 0 },
     { "clear", MMPush, { dddClearUndoBufferCB, 0 }, 0, 0, 0, 0 },
@@ -1174,7 +1174,7 @@ static Widget suppress_warnings_w;
 static Widget warn_if_locked_w;
 static Widget check_grabs_w;
 
-static MMDesc general_preferences_menu[] = 
+static MMDesc general_preferences_menu[] =
 {
     { "buttonHints",         MMButtonPanel, MMNoCB, button_menu, 0, 0, 0 },
     { "valueHints",          MMButtonPanel, MMNoCB, value_menu, 0, 0, 0 },
@@ -1185,7 +1185,7 @@ static MMDesc general_preferences_menu[] =
       0, &raise_when_ready_w, 0, 0 },
     { "suppressWarnings",    MMToggle, { dddToggleSuppressWarningsCB, 0 },
       0, &suppress_warnings_w, 0, 0 },
-    { "warnIfLocked",        MMToggle, { dddToggleWarnIfLockedCB, 0 }, 
+    { "warnIfLocked",        MMToggle, { dddToggleWarnIfLockedCB, 0 },
       0, &warn_if_locked_w, 0, 0 },
     { "checkGrabs",          MMToggle, { dddToggleCheckGrabsCB, 0 },
       0, &check_grabs_w, 0, 0 },
@@ -1197,7 +1197,7 @@ static MMDesc general_preferences_menu[] =
 // Source preferences
 static Widget set_tool_buttons_in_toolbar_w;
 static Widget set_tool_buttons_in_command_tool_w;
-static MMDesc tool_buttons_menu [] = 
+static MMDesc tool_buttons_menu [] =
 {
     { "commandTool",  MMToggle, { dddSetToolBarCB, XtPointer(False) },
       0, &set_tool_buttons_in_command_tool_w, 0, 0 },
@@ -1221,9 +1221,9 @@ static Widget words_only_w;
 static Widget case_sensitive_w;
 static MMDesc find_preferences_menu[] =
 {
-    { "wordsOnly", MMToggle, { sourceToggleFindWordsOnlyCB, 0 }, 
+    { "wordsOnly", MMToggle, { sourceToggleFindWordsOnlyCB, 0 },
       0, &words_only_w, 0, 0 },
-    { "caseSensitive", MMToggle, { sourceToggleFindCaseSensitiveCB, 0 }, 
+    { "caseSensitive", MMToggle, { sourceToggleFindCaseSensitiveCB, 0 },
       0, &case_sensitive_w, 0, 0 },
     MMEnd
 };
@@ -1232,9 +1232,9 @@ static Widget cache_source_files_w;
 static Widget cache_machine_code_w;
 static MMDesc cache_menu[] =
 {
-    { "cacheSource", MMToggle, { sourceToggleCacheSourceFilesCB, 0 }, 
+    { "cacheSource", MMToggle, { sourceToggleCacheSourceFilesCB, 0 },
       0, &cache_source_files_w, 0, 0 },
-    { "cacheCode", MMToggle, { sourceToggleCacheMachineCodeCB, 0 }, 
+    { "cacheCode", MMToggle, { sourceToggleCacheMachineCodeCB, 0 },
       0, &cache_machine_code_w, 0, 0 },
     MMEnd
 };
@@ -1269,7 +1269,7 @@ static Widget graph_show_hints_w;
 static Widget graph_show_annotations_w;
 static Widget graph_show_dependent_titles_w;
 
-static MMDesc show_menu[] = 
+static MMDesc show_menu[] =
 {
     { "hints", MMToggle, { graphToggleShowHintsCB, 0 },
       0, &graph_show_hints_w, 0, 0 },
@@ -1297,10 +1297,10 @@ static Widget graph_left_to_right_w;
 
 static MMDesc direction_menu[] =
 {
-    { "topToBottom",    MMToggle,  { graphSetDisplayPlacementCB, 
+    { "topToBottom",    MMToggle,  { graphSetDisplayPlacementCB,
                                          XtPointer(XmVERTICAL) },
       0, &graph_top_to_bottom_w, 0, 0 },
-    { "leftToRight",    MMToggle,  { graphSetDisplayPlacementCB, 
+    { "leftToRight",    MMToggle,  { graphSetDisplayPlacementCB,
                                          XtPointer(XmHORIZONTAL) },
       0, &graph_left_to_right_w, 0, 0 },
     MMEnd
@@ -1334,7 +1334,7 @@ static MMDesc graph_overview_menu [] =
 
 static Widget graph_snap_to_grid_w;
 
-static MMDesc themes_menu[] = 
+static MMDesc themes_menu[] =
 {
     { "snapToGrid",    MMToggle,  { graphToggleSnapToGridCB, 0 },
       0, &graph_snap_to_grid_w, 0, 0 },
@@ -1355,7 +1355,7 @@ static Widget graph_detect_aliases_w;
 static Widget graph_align_2d_arrays_w;
 static Widget graph_auto_close_w;
 
-static MMDesc data_preferences_menu[] = 
+static MMDesc data_preferences_menu[] =
 {
     { "show",          MMPanel, MMNoCB, show_menu, 0, 0, 0 },
     { "placement",     MMPanel, MMNoCB, placement_menu, 0, 0, 0 },
@@ -1368,7 +1368,7 @@ static MMDesc data_preferences_menu[] =
       0, &graph_align_2d_arrays_w, 0, 0 },
     { "autoClose",     MMMenuToggle,  { graphToggleAutoCloseCB, 0 },
       0, &graph_auto_close_w, 0, 0 },
-    { "themes",    MMPanel | MMUnmanagedLabel, 
+    { "themes",    MMPanel | MMUnmanagedLabel,
           MMNoCB, themes_menu, 0, 0, 0 },
     { "grid",    MMPanel | MMUnmanagedLabel, MMNoCB, grid_menu, 0, 0, 0 },
     MMEnd
@@ -1392,12 +1392,12 @@ static MMDesc window_mode_menu [] =
 
 static Widget set_focus_pointer_w;
 static Widget set_focus_explicit_w;
-static MMDesc keyboard_focus_menu [] = 
+static MMDesc keyboard_focus_menu [] =
 {
-    { "pointer",  MMToggle, { dddSetKeyboardFocusPolicyCB, 
+    { "pointer",  MMToggle, { dddSetKeyboardFocusPolicyCB,
                             XtPointer(XmPOINTER) },
       0, &set_focus_pointer_w, 0, 0 },
-    { "explicit", MMToggle, { dddSetKeyboardFocusPolicyCB, 
+    { "explicit", MMToggle, { dddSetKeyboardFocusPolicyCB,
                             XtPointer(XmEXPLICIT) },
       0, &set_focus_explicit_w, 0, 0 },
     MMEnd
@@ -1461,9 +1461,9 @@ static Widget splash_screen_w;
 
 static MMDesc startup_menu [] =
 {
-    { "splashScreen", MMToggle, { SetSplashScreenCB, 0 }, 
+    { "splashScreen", MMToggle, { SetSplashScreenCB, 0 },
       0, &splash_screen_w, 0, 0 },
-    { "startupTips",  MMToggle, { SetStartupTipsCB, 0 },  
+    { "startupTips",  MMToggle, { SetStartupTipsCB, 0 },
       0, &startup_tips_w, 0, 0 },
     MMEnd
 };
@@ -1473,10 +1473,10 @@ static Widget cut_copy_paste_motif_w;
 
 static MMDesc cut_copy_paste_menu [] =
 {
-    { "kde",    MMToggle, { dddSetCutCopyPasteBindingsCB, 
-                            XtPointer(KDEBindings) }, 
+    { "kde",    MMToggle, { dddSetCutCopyPasteBindingsCB,
+                            XtPointer(KDEBindings) },
       0, &cut_copy_paste_kde_w, 0, 0 },
-    { "motif",  MMToggle, { dddSetCutCopyPasteBindingsCB, 
+    { "motif",  MMToggle, { dddSetCutCopyPasteBindingsCB,
                             XtPointer(MotifBindings) },
       0, &cut_copy_paste_motif_w, 0, 0 },
     MMEnd
@@ -1487,10 +1487,10 @@ static Widget select_all_motif_w;
 
 static MMDesc select_all_menu [] =
 {
-    { "kde",    MMToggle, { dddSetSelectAllBindingsCB, 
-                            XtPointer(KDEBindings) }, 
+    { "kde",    MMToggle, { dddSetSelectAllBindingsCB,
+                            XtPointer(KDEBindings) },
       0, &select_all_kde_w, 0, 0 },
-    { "motif",  MMToggle, { dddSetSelectAllBindingsCB, 
+    { "motif",  MMToggle, { dddSetSelectAllBindingsCB,
                             XtPointer(MotifBindings) },
       0, &select_all_motif_w, 0, 0 },
     MMEnd
@@ -1584,15 +1584,15 @@ static Widget plot_command_w;
 
 static MMDesc helpers_preferences_menu [] =
 {
-    { "edit",       MMTextField, { dddSetEditCommandCB, 0 }, 
+    { "edit",       MMTextField, { dddSetEditCommandCB, 0 },
       0, &edit_command_w, 0, 0},
-    { "get_core",   MMTextField, { dddSetGetCoreCommandCB, 0 }, 
+    { "get_core",   MMTextField, { dddSetGetCoreCommandCB, 0 },
       0, &get_core_command_w, 0, 0},
     { "ps",         MMTextField, { dddSetPSCommandCB, 0 },
       0, &ps_command_w, 0, 0},
     { "term",       MMTextField, { dddSetTermCommandCB, 0 },
       0, &term_command_w, 0, 0},
-    { "plot",       MMTextField, { dddSetPlotCommandCB, 0 }, 
+    { "plot",       MMTextField, { dddSetPlotCommandCB, 0 },
       0, &plot_command_w, 0, 0},
     MMEnd
 };
@@ -1610,15 +1610,15 @@ static Widget align_w            = 0;
 static Widget edit_watchpoints_w = 0;
 
 DECL_WR(dddPopupInfosCB);
-static MMDesc data_menu[] = 
+static MMDesc data_menu[] =
 {
     { "displays",    MMPush,    { DataDisp::EditDisplaysCB, 0 }, 0, 0, 0, 0},
     { "themes",      MMPush,    { dddPopupThemesCB, 0 }, 0, 0, 0, 0},
-    { "watchpoints", MMPush,   { SourceView::EditBreakpointsCB, 0 }, 
+    { "watchpoints", MMPush,   { SourceView::EditBreakpointsCB, 0 },
                                  0, &edit_watchpoints_w, 0, 0 },
     { "examine",     MMPush,  { gdbExamineCB, 0 }, 0, &examine_w, 0, 0},
     MMSep,
-    { "print",       MMPush,  
+    { "print",       MMPush,
         { gdbPrintCB, XtPointer(False) }, 0, &print_w, 0, 0 },
     { "display",     MMPush,  { gdbDisplayCB, 0 }, 0, &display_w, 0, 0 },
     MMSep,
@@ -1629,7 +1629,7 @@ static MMDesc data_menu[] =
       0, &locals_w, 0, 0 },
     { "info args",   MMMenuToggle,  { graphToggleArgsCB, 0 },
       0, &args_w, 0, 0 },
-    { "infos",       MMPush,    { WhenReady, XtPointer(&WR_dddPopupInfosCB) }, 
+    { "infos",       MMPush,    { WhenReady, XtPointer(&WR_dddPopupInfosCB) },
       0, &infos_w, 0, 0 },
     MMSep,
     { "align",      MMPush,    { graphAlignCB, 0  }, 0, &align_w, 0, 0 },
@@ -1646,7 +1646,7 @@ static Widget crash_debug_w     = 0;
 static Widget crash_dump_core_w = 0;
 static Widget crash_nothing_w   = 0;
 
-static MMDesc crash_menu[] = 
+static MMDesc crash_menu[] =
 {
     { "debug",         MMToggle, { dddSetCrashCB, XtPointer(2) }, 0,
       &crash_debug_w, 0, 0 },
@@ -1661,7 +1661,7 @@ static Widget debug_ddd_w       = 0;
 static Widget dump_core_w       = 0;
 static Widget valgrindLeakCheck_w = 0;
 
-static MMDesc maintenance_menu[] = 
+static MMDesc maintenance_menu[] =
 {
     { "debug",         MMPush, { DDDDebugCB, 0 }, 0, &debug_ddd_w, 0, 0 },
     { "dumpCore",      MMPush, { DDDDumpCoreCB, 0 }, 0, &dump_core_w, 0, 0 },
@@ -1679,26 +1679,26 @@ static MMDesc maintenance_menu[] =
 static Widget maintenance_w = 0;
 
 // Menu Bar for DDD command window
-static MMDesc command_menubar[] = 
+static MMDesc command_menubar[] =
 {
-    { "file",     MMMenu,          { gdbUpdateFileCB, command_file_menu }, 
+    { "file",     MMMenu,          { gdbUpdateFileCB, command_file_menu },
                                    command_file_menu, 0, 0, 0 },
-    { "edit",     MMMenu,          { gdbUpdateEditCB, XtPointer(GDBWindow) }, 
+    { "edit",     MMMenu,          { gdbUpdateEditCB, XtPointer(GDBWindow) },
                                    command_edit_menu, 0, 0, 0 },
-    { "view",    MMMenu,          { gdbUpdateViewCB, command_view_menu }, 
+    { "view",    MMMenu,          { gdbUpdateViewCB, command_view_menu },
                                          command_view_menu, 0, 0, 0 },
     { "program",  MMMenu,          MMNoCB, command_program_menu, 0, 0, 0 },
     { "commands", MMMenu,          MMNoCB, command_menu, 0, 0, 0  },
-    { "maintenance", MMMenu | MMUnmanaged, MMNoCB, maintenance_menu, 
+    { "maintenance", MMMenu | MMUnmanaged, MMNoCB, maintenance_menu,
       &maintenance_w, 0, 0  },
     { "help",     MMMenu | MMHelp, MMNoCB, simple_help_menu, 0, 0, 0  },
     MMEnd
 };
 
 // Menu Bar for DDD source view
-static MMDesc source_menubar[] = 
+static MMDesc source_menubar[] =
 {
-    { "file",    MMMenu,          { gdbUpdateFileCB, source_file_menu }, 
+    { "file",    MMMenu,          { gdbUpdateFileCB, source_file_menu },
                                   source_file_menu, 0, 0, 0  },
     { "edit",    MMMenu,          { gdbUpdateEditCB, XtPointer(SourceWindow) },
                                   source_edit_menu, 0, 0, 0  },
@@ -1712,13 +1712,13 @@ static MMDesc source_menubar[] =
 };
 
 // Menu Bar for DDD data window
-static MMDesc data_menubar[] = 
+static MMDesc data_menubar[] =
 {
-    { "file",    MMMenu,          { gdbUpdateFileCB, data_file_menu }, 
+    { "file",    MMMenu,          { gdbUpdateFileCB, data_file_menu },
                                   data_file_menu, 0, 0, 0  },
     { "edit",    MMMenu,          { gdbUpdateEditCB, XtPointer(DataWindow) },
                                   data_edit_menu, 0, 0, 0  },
-    { "view",    MMMenu,          { gdbUpdateViewCB, data_view_menu }, 
+    { "view",    MMMenu,          { gdbUpdateViewCB, data_view_menu },
                                         data_view_menu, 0, 0, 0  },
     { "program", MMMenu,          MMNoCB, data_program_menu, 0, 0, 0  },
     { "data",    MMMenu,          MMNoCB, data_menu, 0, 0, 0  },
@@ -1727,20 +1727,20 @@ static MMDesc data_menubar[] =
 };
 
 // Menu Bar for common DDD data/command window
-static MMDesc common_menubar[] = 
+static MMDesc common_menubar[] =
 {
-    { "file",       MMMenu,       { gdbUpdateFileCB, command_file_menu }, 
+    { "file",       MMMenu,       { gdbUpdateFileCB, command_file_menu },
                                   command_file_menu, 0, 0, 0  },
     { "edit",       MMMenu,       { gdbUpdateEditCB, XtPointer(CommonWindow) },
                                   command_edit_menu, 0, 0, 0  },
-    { "views",      MMMenu,       { gdbUpdateViewsCB, views_menu }, 
+    { "views",      MMMenu,       { gdbUpdateViewsCB, views_menu },
                                   views_menu, 0, 0, 0  },
     { "program",    MMMenu,       MMNoCB, command_program_menu, 0, 0, 0  },
     { "commands",   MMMenu,       MMNoCB, command_menu, 0, 0, 0  },
     { "stack",      MMMenu,       MMNoCB, stack_menu, 0, 0, 0  },
     { "source",     MMMenu,       MMNoCB, source_menu, 0, 0, 0  },
     { "data",       MMMenu,       MMNoCB, data_menu, 0, 0, 0  },
-    { "maintenance", MMMenu | MMUnmanaged, MMNoCB, maintenance_menu, 
+    { "maintenance", MMMenu | MMUnmanaged, MMNoCB, maintenance_menu,
       &maintenance_w, 0, 0  },
     { "help", MMMenu | MMHelp,    MMNoCB, simple_help_menu, 0, 0, 0  },
     MMEnd
@@ -1758,9 +1758,9 @@ static MMDesc print_menu[] =
 {
     { "printRef",        MMPush,
         { gdbPrintRefCB, XtPointer(False) }, 0, &print_ref_w, 0, 0 },
-    { "whatis",          MMPush, 
+    { "whatis",          MMPush,
         { gdbWhatisCB, 0 }, 0, &print_whatis_w, 0, 0 },
-    { "examine",         MMPush, 
+    { "examine",         MMPush,
         { gdbExamineCB, 0 }, 0, &print_examine_w, 0, 0 },
     MMEnd
 };
@@ -1783,22 +1783,22 @@ struct WatchItems {
 
 static MMDesc watch_menu[] =
 {
-    { "watchProperties",  MMPush, 
+    { "watchProperties",  MMPush,
       { gdbEditWatchpointPropertiesCB, 0 }, 0, 0, 0, 0},
-    { "enableWatch",      MMPush, 
+    { "enableWatch",      MMPush,
       { gdbToggleEnableWatchpointCB, 0 }, 0, 0, 0, 0},
     MMSep,
-    { "cwatch",       MMPush, 
+    { "cwatch",       MMPush,
       { gdbWatchCB, XtPointer(WATCH_CHANGE) }, 0, 0, 0, 0 },
-    { "rwatch",       MMPush, 
+    { "rwatch",       MMPush,
       { gdbWatchCB, XtPointer(WATCH_READ)   }, 0, 0, 0, 0 },
-    { "awatch",       MMPush, 
+    { "awatch",       MMPush,
       { gdbWatchCB, XtPointer(WATCH_ACCESS) }, 0, 0, 0, 0 },
 
     // It would be nice to have an `unwatch' command here, for
     // recording commands.  Unfortunately, GDB needs a watchpoint
     // number for deleting watchpoints.
-#if 0        
+#if 0
     MMSep,
     { "unwatch",      MMPush, { gdbUnwatchCB, 0 }, 0, 0, 0, 0},
 #endif
@@ -1810,13 +1810,13 @@ struct BreakItems {
                   ContUntil, SetPC, Sep2, ClearAt2 };
 };
 
-static MMDesc break_menu[] = 
+static MMDesc break_menu[] =
 {
     { "tempBreakAt",     MMPush, { gdbTempBreakAtCB, 0 }, 0, 0, 0, 0},
     { "regexBreakAt",    MMPush, { gdbRegexBreakAtCB, 0 }, 0, 0, 0, 0},
-    { "breakProperties", MMPush, 
+    { "breakProperties", MMPush,
       { gdbEditBreakpointPropertiesCB, 0 }, 0, 0, 0, 0},
-    { "enableBreak",     MMPush, 
+    { "enableBreak",     MMPush,
       { gdbToggleEnableBreakpointCB, 0 }, 0, 0, 0, 0},
     MMSep,
     { "contUntil",       MMPush, { gdbContUntilCB, 0 }, 0, 0, 0, 0},
@@ -1830,11 +1830,11 @@ struct FindItems {
     enum ArgCmd { FindForward, FindBackward };
 };
 
-static MMDesc find_menu[] = 
+static MMDesc find_menu[] =
 {
-    { "findForward",  MMPush, 
+    { "findForward",  MMPush,
       { gdbFindCB, XtPointer(SourceView::forward) }, 0, 0, 0, 0},
-    { "findBackward", MMPush, 
+    { "findBackward", MMPush,
       { gdbFindCB, XtPointer(SourceView::backward) }, 0, 0, 0, 0},
     MMEnd
 };
@@ -1843,16 +1843,16 @@ struct ArgItems {
     enum ArgCmd { Lookup, Find, Break, Watch, Print, Display };
 };
 
-static MMDesc arg_cmd_area[] = 
+static MMDesc arg_cmd_area[] =
 {
-    {"lookup",        MMPush,  
+    {"lookup",        MMPush,
      { gdbLookupCB, 0 }, 0, 0, 0, 0},
-    {"find",          MMPush | MMInsensitive, 
+    {"find",          MMPush | MMInsensitive,
      { gdbFindAgainCB, 0 }, find_menu, 0, 0, 0 },
     {"breakAt",       MMPush,  { gdbToggleBreakCB, 0 }, break_menu, 0, 0, 0 },
-    {"watch",         MMPush,  
+    {"watch",         MMPush,
         { gdbToggleWatchCB, XtPointer(WATCH_CHANGE) }, watch_menu, 0, 0, 0 },
-    {"print",         MMPush,  
+    {"print",         MMPush,
         { gdbPrintCB, XtPointer(False) }, print_menu, 0, 0, 0 },
     {"display",       MMPush,  { gdbDisplayCB, 0 }, display_menu, 0, 0, 0 },
     MMEnd
@@ -2017,7 +2017,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         XrmMergeDatabases(dddtips, &dddinit);
 
     // Let command-line arguments override ~/.ddd/init
-    XrmParseCommand(&dddinit, options, XtNumber(options), 
+    XrmParseCommand(&dddinit, options, XtNumber(options),
                     DDD_CLASS_NAME, &argc, (char**)argv);
 
     const _XtString session_id = 0;
@@ -2039,7 +2039,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         {
             if (session_value.addr != 0)
             {
-                static string id(REINTERPRET_CAST(char *, session_value.addr), 
+                static string id(REINTERPRET_CAST(char *, session_value.addr),
                                  session_value.size);
                 session_id = id.chars();
             }
@@ -2057,11 +2057,11 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
                     int j = 0;
                     while ((argv[i][j] = argv[i][j + 1]))
                         j++;
-                        
+
                     session_id = basename(argv[i]);
                     session_value.addr = CONST_CAST(char*,session_id);
                     session_value.size = strlen(session_id) + 1;
-                    XrmPutResource(&dddinit, Nsession.chars(), XtRString, 
+                    XrmPutResource(&dddinit, Nsession.chars(), XtRString,
                                    &session_value);
                 }
             }
@@ -2128,7 +2128,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     // Register string -> OnOff converter; this must be done before
     // reading application defaults.
     XtSetTypeConverter(XmRString, XtROnOff, CvtStringToOnOff,
-                       XtConvertArgList(0), 0, XtCacheAll, 
+                       XtConvertArgList(0), 0, XtCacheAll,
                        XtDestructor(0));
 
     // Get application resources into APP_DATA
@@ -2144,7 +2144,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     {
         if (app_data.app_defaults_version != 0)
         {
-            messages << "Ignoring app-defaults file for " 
+            messages << "Ignoring app-defaults file for "
                      << DDD_NAME " " << app_data.app_defaults_version << "\n";
         }
 
@@ -2170,7 +2170,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     int res;
     res = config_set_app_data(session_settings_file(DEFAULT_SESSION).chars());
     if (res == ERR_CONFIG_INCORRECT_VERSION)
-	messages << "Ignoring configuration settings file for " 
+	messages << "Ignoring configuration settings file for "
 		 << DDD_NAME " " << session_settings_file(DEFAULT_SESSION).chars() << "\n";
 
 #if XtSpecificationRelease >= 6
@@ -2190,7 +2190,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         app_data.session = s.chars();
     }
     session_id = app_data.session;
-    
+
     // activate at least one window
     if (!app_data.data_window && !app_data.source_window && !app_data.debugger_console)
         app_data.debugger_console = True;
@@ -2234,7 +2234,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     XtSetMultiClickTime(XtDisplay(toplevel), 400);
 
     if (!app_data.retro_style)
-    {     
+    {
         XrmDatabase db2 = XtDatabase(XtDisplay(toplevel));
         XrmPutLineResource(&db2, "Ddd*XmMessageBox*XmPushButton.shadowThickness: 1");
         XrmPutLineResource(&db2, "Ddd*XmMessageBox*XmPushButton.highlightThickness: 1");
@@ -2347,7 +2347,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         }
         else if (!app_data.auto_debugger
                  && ((debugger_type == GDB && gdb_variant_name(app_data.debugger) != 0)
-                     || (debugger_type == BASH && shell_variant_name(app_data.debugger) != 0)))
+                     || (((debugger_type == BASH) || (debugger_type == ZSH)) && (shell_variant_name(app_data.debugger) != 0))))
         {
             // A debugger variant chosen in the preferences, such as
             // `cuda-gdb' or `zshdb'
@@ -2395,7 +2395,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     }
 
     // Likewise, use `zshdb' for Zsh scripts
-    if (default_debugger_command && debugger_type == BASH && gdb_host.empty() && app_data.play_log == 0)
+    if (default_debugger_command && (debugger_type == BASH || debugger_type == ZSH) && gdb_host.empty() && app_data.play_log == 0)
     {
         const char *variant = shell_variant(info.arg);
         if (variant != 0)
@@ -2418,7 +2418,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         app_data.trace = true;
     }
 
-    // Create a `~/.ddd/log' file for this session; 
+    // Create a `~/.ddd/log' file for this session;
     // log invocation and configuration
     if (app_data.log)
     {
@@ -2539,7 +2539,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         XtSetArg(args[arg], XmNgeometry, toplevel_geometry); arg++;
     }
 
-    // Make command shell a popup shell.  
+    // Make command shell a popup shell.
     // The toplevel window is never realized.
     command_shell = verify(XtCreatePopupShell("command_shell",
                                               applicationShellWidgetClass,
@@ -2578,7 +2578,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     {
         XtSetArg(args[arg], XmNorientation, XmHORIZONTAL); arg++;
     }
-    Widget paned_work_w = 
+    Widget paned_work_w =
         verify(XmCreatePanedWindow(main_window,
                                    XMST("paned_work_w"),
                                    args, arg));
@@ -2633,11 +2633,11 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         if (command_toolbar_w == 0)
         {
             command_toolbar_w = make_buttons(left_paned_work_w,
-                                             "command_toolbar", 
+                                             "command_toolbar",
                                              app_data.tool_buttons);
         }
     }
-    
+
     // Install icons if not already done
     install_icons(command_shell,
                   app_data.button_color_key,
@@ -2659,14 +2659,14 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         AddDeleteWindowCallback(data_disp_shell, DDDCloseCB);
 
         arg = 0;
-        data_main_window_w = 
-            XmCreateMainWindow(data_disp_shell, 
+        data_main_window_w =
+            XmCreateMainWindow(data_disp_shell,
                                XMST("data_main_window"),
                                args, arg);
         XtManageChild(data_main_window_w);
 
         // Add menu bar
-        data_menubar_w = 
+        data_menubar_w =
             MMcreateMenuBar (data_main_window_w, "menubar", data_menubar);
         MMaddCallbacks(data_menubar);
         MMaddHelpCallback(data_menubar, ImmediateHelpCB);
@@ -2677,7 +2677,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         XtSetArg(args[arg], XmNborderWidth,     0); arg++;
         XtSetArg(args[arg], XmNmarginWidth,     0); arg++;
         XtSetArg(args[arg], XmNshadowThickness, 0); arg++;
-        data_disp_parent = 
+        data_disp_parent =
             verify(XmCreatePanedWindow(data_main_window_w,
                                        XMST("data_paned_work_w"),
                                        args, arg));
@@ -2697,7 +2697,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     }
 
     if (data_buttons_w == 0)
-        data_buttons_w = make_buttons(data_disp_parent, "data_buttons", 
+        data_buttons_w = make_buttons(data_disp_parent, "data_buttons",
                                       app_data.data_buttons);
 
     // Source window
@@ -2708,21 +2708,21 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     {
         arg = 0;
         XtSetArg(args[arg], XmNdeleteResponse, XmDO_NOTHING); arg++;
-        source_view_shell = 
+        source_view_shell =
             verify(XtCreatePopupShell("source_view_shell",
                                       topLevelShellWidgetClass,
                                       toplevel, args, arg));
         AddDeleteWindowCallback(source_view_shell, DDDCloseCB);
 
         arg = 0;
-        source_main_window_w = 
+        source_main_window_w =
             XmCreateMainWindow(source_view_shell,
                                XMST("source_main_window"),
                                args, arg);
         XtManageChild(source_main_window_w);
 
         // Add menu bar
-        source_menubar_w = 
+        source_menubar_w =
             MMcreateMenuBar (source_main_window_w, "menubar", source_menubar);
         MMaddCallbacks(source_menubar);
         MMaddHelpCallback(source_menubar, ImmediateHelpCB);
@@ -2734,9 +2734,9 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         XtSetArg(args[arg], XmNborderWidth,     0); arg++;
         XtSetArg(args[arg], XmNmarginWidth,     0); arg++;
         XtSetArg(args[arg], XmNshadowThickness, 0); arg++;
-        source_view_parent = 
-            verify(XmCreatePanedWindow(source_main_window_w, 
-                                       XMST("source_paned_work_w"), 
+        source_view_parent =
+            verify(XmCreatePanedWindow(source_main_window_w,
+                                       XMST("source_paned_work_w"),
                                        args, arg));
         XtManageChild(source_view_parent);
 
@@ -2753,15 +2753,15 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
 
     if (command_toolbar_w == 0)
     {
-        command_toolbar_w = make_buttons(source_view_parent, 
-                                         "command_toolbar", 
+        command_toolbar_w = make_buttons(source_view_parent,
+                                         "command_toolbar",
                                          app_data.tool_buttons);
     }
 
     if (source_buttons_w == 0)
     {
-        source_buttons_w = make_buttons(source_view_parent, 
-                                        "source_buttons", 
+        source_buttons_w = make_buttons(source_view_parent,
+                                        "source_buttons",
                                         app_data.source_buttons);
     }
 
@@ -2777,24 +2777,24 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
                        XtPointer(0));
     }
 
-    XtAddCallback(arg_label, XmNactivateCallback, 
+    XtAddCallback(arg_label, XmNactivateCallback,
                   ClearTextFieldCB, source_arg->text());
 
     if (DataDisp::graph_cmd_w == arg_cmd_w)
     {
         // Common toolbar
-        XtAddCallback(arg_label, XmNactivateCallback, 
+        XtAddCallback(arg_label, XmNactivateCallback,
                       DataDisp::SelectionLostCB, XtPointer(0));
     }
 
-    XtAddCallback(source_arg->text(), XmNactivateCallback, 
-                  ActivateCB, 
+    XtAddCallback(source_arg->text(), XmNactivateCallback,
+                  ActivateCB,
                   XtPointer(arg_cmd_area[ArgItems::Lookup].widget));
     sync_args(source_arg, data_disp->graph_arg);
 
     if (data_disp->graph_arg != 0)
-        XtAddCallback(data_disp->graph_arg->text(), XmNactivateCallback, 
-                      ActivateCB, 
+        XtAddCallback(data_disp->graph_arg->text(), XmNactivateCallback,
+                      ActivateCB,
                       XtPointer(data_disp->graph_cmd_area[0].widget));
 
     if (command_toolbar_w != 0)
@@ -2879,14 +2879,14 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
 
     // Setup theme manager
     setup_theme_manager();
-    
+
     // Load history for current session
     load_history(session_history_file(app_data.session));
 
     // Tie arg fields to history
     tie_combo_box_to_history(source_arg->text(), arg_history_filter);
     if (data_disp->graph_arg != 0)
-        tie_combo_box_to_history(data_disp->graph_arg->text(), 
+        tie_combo_box_to_history(data_disp->graph_arg->text(),
                                  arg_history_filter);
 
     // Tie `recent files' to history
@@ -2922,14 +2922,14 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         app_data.tty_mode = True;
 
     // Close windows explicitly requested
-    if (!app_data.separate_data_window && 
+    if (!app_data.separate_data_window &&
         !app_data.data_window && !app_data.annotate)
     {
         // We don't want the data window.
         gdbCloseDataWindowCB(gdb_w, 0, 0);
     }
 
-    if (!app_data.separate_source_window && 
+    if (!app_data.separate_source_window &&
         (!app_data.source_window || app_data.annotate))
     {
         // We don't need the source window, since we're invoked by Emacs.
@@ -2945,7 +2945,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
         gdbCloseCodeWindowCB(gdb_w, 0, 0);
     }
 
-    if (((!app_data.separate_source_window && have_source_window()) || 
+    if (((!app_data.separate_source_window && have_source_window()) ||
          (!app_data.separate_data_window && have_data_window())) &&
         (!app_data.debugger_console || app_data.tty_mode))
     {
@@ -2991,7 +2991,7 @@ ddd_exit_t pre_main_loop(int argc, char *argv[])
     }
     else
     {
-        init_delay = new StatusDelay("Opening session " 
+        init_delay = new StatusDelay("Opening session "
                                      + quote(app_data.session));
     }
 
@@ -3262,10 +3262,10 @@ static void ddd_check_version()
         Arg args[10];
         int arg = 0;
 
-        XtSetArg(args[arg], XmNmessageString, 
+        XtSetArg(args[arg], XmNmessageString,
                  version_warnings.xmstring()); arg++;
-        Widget warning = 
-            verify(XmCreateWarningDialog(command_shell, 
+        Widget warning =
+            verify(XmCreateWarningDialog(command_shell,
                                          XMST("bad_version_warning"),
                                          args, arg));
         if (!app_data.retro_style)
@@ -3444,6 +3444,7 @@ static void set_shortcut_menu(DataDisp *data_disp)
         case GDB:  display_shortcuts = app_data.gdb_display_shortcuts;  break;
         case MAKE: display_shortcuts = app_data.make_display_shortcuts; break;
         case PERL: display_shortcuts = app_data.perl_display_shortcuts; break;
+        case ZSH: display_shortcuts = app_data.zsh_display_shortcuts; break;
     }
     set_shortcut_menu(data_disp, display_shortcuts);
 }
@@ -3475,7 +3476,7 @@ static void TryLock(XtPointer client_data, XtIntervalId *)
         return;
     }
 
-    XtAppAddTimeOut(XtWidgetToApplicationContext(w), 500, 
+    XtAppAddTimeOut(XtWidgetToApplicationContext(w), 500,
                     TryLock, client_data);
 }
 
@@ -3508,21 +3509,21 @@ static bool lock_ddd(Widget parent, LockInfo& info)
     bool on_local_host = (info.hostname == hostname());
 
     string lock_file = session_lock_file(DEFAULT_SESSION);
-    
-    MString msg = rm(DDD_NAME " has detected a ") 
+
+    MString msg = rm(DDD_NAME " has detected a ")
         + tt(lock_file) + rm(" file.") + cr()
         + cr()
         + rm("This may indicate that another user is running "
              DDD_NAME) + cr()
         + rm("using your ")
         + tt(session_state_dir() + "/") + rm(" files.") + cr()
-        + rm(DDD_NAME " appears to be running under process ID ") 
+        + rm(DDD_NAME " appears to be running under process ID ")
         + tt(itostring(info.pid));
 
     if (!on_local_host)
         msg += cr() + rm("on host ") + tt(info.hostname);
 
-    msg += rm(".") 
+    msg += rm(".")
         + cr()
         + rm("You may continue to use " DDD_NAME ", but your "
              "saved " DDD_NAME " state may be") + cr()
@@ -3546,15 +3547,15 @@ static bool lock_ddd(Widget parent, LockInfo& info)
             + rm("click on ") + bf("Kill") + rm(".") + cr();
 #endif
 
-    msg += rm("To exit this " DDD_NAME " instance, click on ") 
+    msg += rm("To exit this " DDD_NAME " instance, click on ")
         + bf("Exit") + rm(".");
-        
+
     Arg args[10];
     int arg = 0;
-        
+
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
     XtSetArg(args[arg], XmNmessageString, msg.xmstring()); arg++;
-    XtSetArg(args[arg], XmNdialogStyle, 
+    XtSetArg(args[arg], XmNdialogStyle,
              XmDIALOG_FULL_APPLICATION_MODAL); arg++;
 
     string geometry;
@@ -3569,12 +3570,12 @@ static bool lock_ddd(Widget parent, LockInfo& info)
     }
 
     Widget lock_dialog =
-        verify(XmCreateQuestionDialog(parent, XMST("lock_dialog"), 
+        verify(XmCreateQuestionDialog(parent, XMST("lock_dialog"),
                                       args, arg));
     Delay::register_shell(lock_dialog);
 
 #if XmVersion >= 1002
-    Widget kill = verify(XmCreatePushButton(lock_dialog, XMST("kill"), 
+    Widget kill = verify(XmCreatePushButton(lock_dialog, XMST("kill"),
                                             0, 0));
     XtManageChild(kill);
     XtAddCallback(kill, XmNactivateCallback,
@@ -3586,7 +3587,7 @@ static bool lock_ddd(Widget parent, LockInfo& info)
                   ImmediateHelpCB, XtPointer(0));
     XtAddCallback(lock_dialog, XmNokCallback,
                   ContinueDespiteLockCB, XtPointer(0));
-    XtAddCallback(lock_dialog, XmNcancelCallback, ExitCB, 
+    XtAddCallback(lock_dialog, XmNcancelCallback, ExitCB,
                   XtPointer(EXIT_FAILURE));
 
     if (!geometry.empty())
@@ -3628,7 +3629,7 @@ static Boolean session_setup_done(XtPointer)
         init_delay = nullptr;
 
         // Say hello
-        set_status_mstring(rm("Welcome to " DDD_NAME " " DDD_VERSION 
+        set_status_mstring(rm("Welcome to " DDD_NAME " " DDD_VERSION
                               " \"" DDD_NICKNAME "\""
                               " (" DDD_HOST ")"));
 
@@ -3703,7 +3704,7 @@ Boolean ddd_setup_done(XtPointer)
 static void ActivateCB(Widget, XtPointer client_data, XtPointer call_data)
 {
     XmAnyCallbackStruct *cbs = (XmAnyCallbackStruct *)call_data;
-    
+
     Widget button = Widget(client_data);
     XtCallActionProc(button, "ArmAndActivate", cbs->event, (String *)0, 0);
 }
@@ -3718,7 +3719,7 @@ static StatusMsg *context_help_msg = 0;
 static void PreHelpOnContext(Widget w, XtPointer, XtPointer)
 {
     delete context_help_msg;
-    context_help_msg = 
+    context_help_msg =
         new StatusMsg("Please click on the item you want information for");
 
     XFlush(XtDisplay(w));
@@ -3800,7 +3801,7 @@ void update_options()
 
     set_toggle(disassemble_w, app_data.disassemble);
 
-    bool separate_exec_window = 
+    bool separate_exec_window =
         app_data.separate_exec_window && gdb->has_redirection();
     set_toggle(command_separate_exec_window_w, separate_exec_window);
     set_toggle(source_separate_exec_window_w,  separate_exec_window);
@@ -3810,10 +3811,10 @@ void update_options()
     set_toggle(source_save_options_w,    app_data.save_options_on_exit);
     set_toggle(data_save_options_w,      app_data.save_options_on_exit);
 
-    set_toggle(button_tips_w,            app_data.button_tips); 
-    set_toggle(value_tips_w,             app_data.value_tips); 
-    set_toggle(button_docs_w,            app_data.button_docs); 
-    set_toggle(value_docs_w,             app_data.value_docs); 
+    set_toggle(button_tips_w,            app_data.button_tips);
+    set_toggle(value_tips_w,             app_data.value_tips);
+    set_toggle(button_docs_w,            app_data.button_docs);
+    set_toggle(value_docs_w,             app_data.value_docs);
     set_toggle(set_global_completion_w,  app_data.global_tab_completion);
     set_toggle(set_console_completion_w, !app_data.global_tab_completion);
     set_toggle(group_iconify_w,          app_data.group_iconify);
@@ -3838,7 +3839,7 @@ void update_options()
     LayoutMode layout_mode;
     Dimension grid_width, grid_height;
 
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                    XtNshowGrid,   &show_grid,
                    XtNsnapToGrid, &snap_to_grid,
                   XtNshowHints,  &show_hints,
@@ -3859,15 +3860,15 @@ void update_options()
         if (!show_grid && XtIsSensitive(graph_snap_to_grid_w))
         {
             // Grid has been disabled - disable `snap to grid' as well
-            XtVaSetValues(data_disp->graph_edit, XtNsnapToGrid, False, 
+            XtVaSetValues(data_disp->graph_edit, XtNsnapToGrid, False,
                           XtPointer(0));
         }
         else if (show_grid && !XtIsSensitive(graph_snap_to_grid_w))
         {
             // Grid has been re-enabled - restore `snap to grid' setting
-            XtVaSetValues(data_disp->graph_edit, 
-                          XtNsnapToGrid, 
-                          XmToggleButtonGetState(graph_snap_to_grid_w), 
+            XtVaSetValues(data_disp->graph_edit,
+                          XtNsnapToGrid,
+                          XmToggleButtonGetState(graph_snap_to_grid_w),
                           XtPointer(0));
         }
         else
@@ -3882,7 +3883,7 @@ void update_options()
     set_sensitive(graph_left_to_right_w, !app_data.cluster_displays);
     set_sensitive(graph_top_to_bottom_w, !app_data.cluster_displays);
 
-    set_toggle(graph_left_to_right_w, 
+    set_toggle(graph_left_to_right_w,
                app_data.display_placement == XmHORIZONTAL);
     set_toggle(graph_top_to_bottom_w,
                app_data.display_placement == XmVERTICAL);
@@ -3900,17 +3901,17 @@ void update_options()
                app_data.show_dependent_display_titles);
 
     if (graph_grid_size_w != 0)
-        XtVaSetValues(graph_grid_size_w, XmNvalue, show_grid ? grid_width : 0, 
+        XtVaSetValues(graph_grid_size_w, XmNvalue, show_grid ? grid_width : 0,
                       XtPointer(0));
 
 
     unsigned char policy = '\0';
-    XtVaGetValues(command_shell, XmNkeyboardFocusPolicy, &policy, 
+    XtVaGetValues(command_shell, XmNkeyboardFocusPolicy, &policy,
                   XtPointer(0));
     set_toggle(set_focus_pointer_w,        policy == XmPOINTER);
     set_toggle(set_focus_explicit_w,       policy == XmEXPLICIT);
 
-    Boolean separate = 
+    Boolean separate =
         app_data.separate_data_window || app_data.separate_source_window;
 
     set_toggle(set_tool_buttons_in_toolbar_w,      app_data.command_toolbar);
@@ -3980,20 +3981,20 @@ void update_options()
     case XmVERTICAL:
         XtVaSetValues(data_disp->graph_edit, XtNrotation, 0, XtPointer(0));
         break;
-            
+
     case XmHORIZONTAL:
         XtVaSetValues(data_disp->graph_edit, XtNrotation, 90, XtPointer(0));
         break;
     }
 
-    if (app_data.command_toolbar && 
+    if (app_data.command_toolbar &&
         command_toolbar_w != 0 && !XtIsManaged(command_toolbar_w))
     {
         if (app_data.source_window)
             XtManageChild(command_toolbar_w);
         gdbCloseToolWindowCB(command_shell, 0, 0);
     }
-    else if (!app_data.command_toolbar && 
+    else if (!app_data.command_toolbar &&
              command_toolbar_w != 0 && XtIsManaged(command_toolbar_w))
     {
         XtUnmanageChild(command_toolbar_w);
@@ -4021,7 +4022,7 @@ void update_options()
         find_label_ref = find_menu[FindItems::FindForward].widget;
         icon = FIND_FORWARD_ICON;
         break;
-        
+
     case SourceView::backward:
         find_label_ref = find_menu[FindItems::FindBackward].widget;
         icon = FIND_BACKWARD_ICON;
@@ -4067,7 +4068,7 @@ void update_options()
 
     set_toggle(crash_debug_w,
                app_data.dump_core && app_data.debug_core_dumps);
-    set_toggle(crash_dump_core_w, 
+    set_toggle(crash_dump_core_w,
                app_data.dump_core && !app_data.debug_core_dumps);
     set_toggle(crash_nothing_w, !app_data.dump_core);
 
@@ -4101,7 +4102,7 @@ static void set_settings_title(Widget w)
     if (w != 0)
     {
         MString settings_title(gdb->title() + " Settings...");
-        XtVaSetValues(w, XmNlabelString, settings_title.xmstring(), 
+        XtVaSetValues(w, XmNlabelString, settings_title.xmstring(),
                       XtPointer(0));
     }
 }
@@ -4172,12 +4173,12 @@ void save_option_state()
     initial_app_data.data_font = data_font.chars();
 
     // Fetch data display resources
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                   XtNshowGrid,        &initial_show_grid,
                   XtNshowAnnotations, &initial_show_annotations,
                   XtNshowHints,       &initial_show_hints,
                   XtNsnapToGrid,      &initial_snap_to_grid,
-                  XtNlayoutMode,      &initial_layout_mode, 
+                  XtNlayoutMode,      &initial_layout_mode,
                   XtNautoLayout,      &initial_auto_layout,
                   XtNgridWidth,       &initial_grid_width,
                   XtNgridHeight,      &initial_grid_height,
@@ -4199,20 +4200,20 @@ static void ResetGeneralPreferencesCB(Widget, XtPointer, XtPointer)
     notify_set_toggle(button_docs_w, initial_app_data.button_docs);
     notify_set_toggle(value_tips_w,  initial_app_data.value_tips);
     notify_set_toggle(value_docs_w,  initial_app_data.value_docs);
-    notify_set_toggle(set_global_completion_w, 
+    notify_set_toggle(set_global_completion_w,
                initial_app_data.global_tab_completion);
 
     set_string_int(max_undo_size_w, initial_app_data.max_undo_size / 1000);
     app_data.max_undo_size = initial_app_data.max_undo_size;
 
-    notify_set_toggle(set_console_completion_w, 
+    notify_set_toggle(set_console_completion_w,
                !initial_app_data.global_tab_completion);
     notify_set_toggle(group_iconify_w, initial_app_data.group_iconify);
     notify_set_toggle(raise_when_ready_w,
                       initial_app_data.raise_when_ready);
     notify_set_toggle(suppress_warnings_w, initial_app_data.suppress_warnings);
     notify_set_toggle(warn_if_locked_w, initial_app_data.warn_if_locked);
-    notify_set_toggle(check_grabs_w, 
+    notify_set_toggle(check_grabs_w,
                       initial_app_data.check_grabs);
 }
 
@@ -4233,7 +4234,7 @@ static bool general_preferences_changed()
     if (app_data.max_undo_size != initial_app_data.max_undo_size)
         return true;
 
-    if (app_data.global_tab_completion != 
+    if (app_data.global_tab_completion !=
         initial_app_data.global_tab_completion)
         return true;
 
@@ -4257,9 +4258,9 @@ static bool general_preferences_changed()
 
 static void ResetSourcePreferencesCB(Widget, XtPointer, XtPointer)
 {
-    notify_set_toggle(set_tool_buttons_in_toolbar_w, 
+    notify_set_toggle(set_tool_buttons_in_toolbar_w,
                       initial_app_data.command_toolbar);
-    notify_set_toggle(set_tool_buttons_in_command_tool_w, 
+    notify_set_toggle(set_tool_buttons_in_command_tool_w,
                       !initial_app_data.command_toolbar);
 
     notify_set_toggle(set_refer_path_w, initial_app_data.use_source_path);
@@ -4326,17 +4327,17 @@ static void ResetDataPreferencesCB(Widget, XtPointer, XtPointer)
 
     notify_set_toggle(graph_cluster_displays_w,
                       initial_app_data.cluster_displays);
-    notify_set_toggle(graph_align_2d_arrays_w, 
+    notify_set_toggle(graph_align_2d_arrays_w,
                       initial_app_data.align_2d_arrays);
     notify_set_toggle(graph_show_hints_w, initial_show_hints);
-    notify_set_toggle(graph_show_dependent_titles_w, 
+    notify_set_toggle(graph_show_dependent_titles_w,
                       initial_app_data.show_dependent_display_titles);
     notify_set_toggle(graph_auto_close_w,
                       initial_app_data.auto_close_data_window);
 
     Boolean show_hints, show_annotations;
 
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                   XtNshowHints,       &show_hints,
                   XtNshowAnnotations, &show_annotations,
                   XtPointer(0));
@@ -4348,24 +4349,24 @@ static void ResetDataPreferencesCB(Widget, XtPointer, XtPointer)
                       XtNshowHints,       initial_show_hints,
                       XtNshowAnnotations, initial_show_annotations,
                       XtPointer(0));
-                      
+
         update_options();
     }
 
-    notify_set_toggle(graph_compact_layout_w, 
+    notify_set_toggle(graph_compact_layout_w,
                initial_layout_mode == CompactLayoutMode);
     notify_set_toggle(graph_auto_layout_w, initial_auto_layout);
     notify_set_toggle(graph_snap_to_grid_w, initial_snap_to_grid);
 
     Dimension grid_width, grid_height;
     Boolean show_grid;
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                   XtNgridWidth,  &grid_width,
                   XtNgridHeight, &grid_height,
                   XtNshowGrid,   &show_grid,
                   XtPointer(0));
 
-    if (grid_width  != initial_grid_width || 
+    if (grid_width  != initial_grid_width ||
         grid_height != initial_grid_height ||
         show_grid   != initial_show_grid)
     {
@@ -4374,7 +4375,7 @@ static void ResetDataPreferencesCB(Widget, XtPointer, XtPointer)
                       XtNgridHeight, initial_grid_height,
                       XtNshowGrid,   initial_show_grid,
                       XtPointer(0));
-                      
+
         update_options();
     }
 }
@@ -4382,7 +4383,7 @@ static void ResetDataPreferencesCB(Widget, XtPointer, XtPointer)
 static bool data_preferences_changed()
 {
     Boolean show_hints, show_annotations;
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                   XtNshowHints,       &show_hints,
                   XtNshowAnnotations, &show_annotations,
                   XtPointer(0));
@@ -4402,7 +4403,7 @@ static bool data_preferences_changed()
     if (app_data.align_2d_arrays != initial_app_data.align_2d_arrays)
         return true;
 
-    if (app_data.auto_close_data_window != 
+    if (app_data.auto_close_data_window !=
         initial_app_data.auto_close_data_window)
         return true;
 
@@ -4412,17 +4413,17 @@ static bool data_preferences_changed()
     if (show_annotations != initial_show_annotations)
         return true;
 
-    if (app_data.show_dependent_display_titles != 
+    if (app_data.show_dependent_display_titles !=
         initial_app_data.show_dependent_display_titles)
         return true;
     Boolean show_grid, snap_to_grid, auto_layout;
     LayoutMode layout_mode;
     Dimension grid_width, grid_height;
 
-    XtVaGetValues(data_disp->graph_edit, 
+    XtVaGetValues(data_disp->graph_edit,
                   XtNshowGrid,   &show_grid,
                   XtNsnapToGrid, &snap_to_grid,
-                  XtNlayoutMode, &layout_mode, 
+                  XtNlayoutMode, &layout_mode,
                   XtNautoLayout, &auto_layout,
                   XtNgridWidth,  &grid_width,
                   XtNgridHeight, &grid_height,
@@ -4451,13 +4452,13 @@ static bool data_preferences_changed()
 
 static void ResetStartupPreferencesCB(Widget, XtPointer, XtPointer)
 {
-    Boolean separate = initial_app_data.separate_data_window 
+    Boolean separate = initial_app_data.separate_data_window
         || initial_app_data.separate_source_window;
 
     notify_set_toggle(set_separate_windows_w, separate);
     notify_set_toggle(set_attached_windows_w, !separate);
 
-    notify_set_toggle(set_focus_pointer_w, 
+    notify_set_toggle(set_focus_pointer_w,
                       initial_focus_policy == XmPOINTER);
     notify_set_toggle(set_focus_explicit_w,
                       initial_focus_policy == XmEXPLICIT);
@@ -4481,18 +4482,18 @@ static void ResetStartupPreferencesCB(Widget, XtPointer, XtPointer)
     notify_set_toggle(auto_debugger_w,
                       !type_ok || initial_app_data.auto_debugger);
 
-    BindingStyle cut_copy_paste_style = 
+    BindingStyle cut_copy_paste_style =
         initial_app_data.cut_copy_paste_bindings;
-    notify_set_toggle(cut_copy_paste_kde_w,   
+    notify_set_toggle(cut_copy_paste_kde_w,
                       cut_copy_paste_style == KDEBindings);
-    notify_set_toggle(cut_copy_paste_motif_w, 
+    notify_set_toggle(cut_copy_paste_motif_w,
                       cut_copy_paste_style == MotifBindings);
 
-    BindingStyle select_all_style = 
+    BindingStyle select_all_style =
         initial_app_data.select_all_bindings;
-    notify_set_toggle(select_all_kde_w,   
+    notify_set_toggle(select_all_kde_w,
                       select_all_style == KDEBindings);
-    notify_set_toggle(select_all_motif_w, 
+    notify_set_toggle(select_all_motif_w,
                       select_all_style == MotifBindings);
 
     notify_set_toggle(splash_screen_w, initial_app_data.splash_screen);
@@ -4520,7 +4521,7 @@ static bool startup_preferences_changed()
 
     Boolean initial_separate = (initial_app_data.separate_data_window ||
                                 initial_app_data.separate_source_window);
-    Boolean separate = (app_data.separate_data_window || 
+    Boolean separate = (app_data.separate_data_window ||
                         app_data.separate_source_window);
     if (separate != initial_separate)
         return true;
@@ -4552,7 +4553,7 @@ static bool startup_preferences_changed()
         return true;
 
     unsigned char focus_policy;
-    XtVaGetValues(command_shell, XmNkeyboardFocusPolicy, &focus_policy, 
+    XtVaGetValues(command_shell, XmNkeyboardFocusPolicy, &focus_policy,
                   XtPointer(0));
     if (focus_policy != initial_focus_policy)
         return true;
@@ -4573,13 +4574,13 @@ static void ResetFontPreferencesCB(Widget, XtPointer, XtPointer)
     set_font(FixedWidthDDDFont,    initial_app_data.fixed_width_font);
     set_font(DataDDDFont,          initial_app_data.data_font);
 
-    app_data.default_font_size = 
+    app_data.default_font_size =
         initial_app_data.default_font_size;
-    app_data.variable_width_font_size = 
+    app_data.variable_width_font_size =
         initial_app_data.variable_width_font_size;
-    app_data.fixed_width_font_size = 
+    app_data.fixed_width_font_size =
         initial_app_data.fixed_width_font_size;
-    app_data.data_font_size = 
+    app_data.data_font_size =
         initial_app_data.data_font_size;
 
     update_options();
@@ -4591,30 +4592,30 @@ static bool font_preferences_changed()
     if (string(app_data.default_font) != string(initial_app_data.default_font))
         return true;
 
-    if (string(app_data.variable_width_font) != 
+    if (string(app_data.variable_width_font) !=
         string(initial_app_data.variable_width_font))
         return true;
 
-    if (string(app_data.fixed_width_font) != 
+    if (string(app_data.fixed_width_font) !=
         string(initial_app_data.fixed_width_font))
         return true;
 
-    if (string(app_data.data_font) != 
+    if (string(app_data.data_font) !=
         string(initial_app_data.data_font))
         return true;
 
     if (app_data.default_font_size != initial_app_data.default_font_size)
         return true;
 
-    if (app_data.variable_width_font_size != 
+    if (app_data.variable_width_font_size !=
         initial_app_data.variable_width_font_size)
         return true;
 
-    if (app_data.fixed_width_font_size != 
+    if (app_data.fixed_width_font_size !=
         initial_app_data.fixed_width_font_size)
         return true;
 
-    if (app_data.data_font_size != 
+    if (app_data.data_font_size !=
         initial_app_data.data_font_size)
         return true;
 
@@ -4639,7 +4640,7 @@ static bool helpers_preferences_changed()
     if (string(app_data.plot_command) != string(initial_app_data.plot_command))
         return true;
 
-    if (string(app_data.get_core_command) != 
+    if (string(app_data.get_core_command) !=
         string(initial_app_data.get_core_command))
         return true;
 
@@ -4653,7 +4654,7 @@ static bool helpers_preferences_changed()
 }
 
 
-static void ResetPreferencesCB(Widget w, XtPointer client_data, 
+static void ResetPreferencesCB(Widget w, XtPointer client_data,
                                  XtPointer call_data)
 {
     Widget panel = (Widget)client_data;
@@ -4704,7 +4705,7 @@ void update_reset_preferences()
 static void ChangePanelCB(Widget, XtPointer client_data, XtPointer call_data)
 {
     Widget panel = (Widget)client_data;
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (cbs->set)
@@ -4722,7 +4723,7 @@ static void ChangePanelCB(Widget, XtPointer client_data, XtPointer call_data)
         // Unmanage all other children
         WidgetList children;
         Cardinal num_children;
-        XtVaGetValues(XtParent(panel), 
+        XtVaGetValues(XtParent(panel),
                       XmNchildren, &children,
                       XmNnumChildren, &num_children,
                       XtPointer(0));
@@ -4742,7 +4743,7 @@ static void ChangePanelCB(Widget, XtPointer client_data, XtPointer call_data)
     }
 }
 
-static Widget add_panel(Widget parent, Widget buttons, 
+static Widget add_panel(Widget parent, Widget buttons,
                         const _XtString name, MMDesc items[],
                         Dimension& max_width, Dimension& max_height,
                         bool set = false)
@@ -4784,7 +4785,7 @@ static Widget add_panel(Widget parent, Widget buttons,
     Widget button = verify(XmCreateToggleButton(buttons, XMST(name), args, arg));
     XtManageChild(button);
 
-    XtAddCallback(button, XmNvalueChangedCallback, ChangePanelCB, 
+    XtAddCallback(button, XmNvalueChangedCallback, ChangePanelCB,
                   XtPointer(form));
 
     XmToggleButtonSetState(button, Boolean(set), False);
@@ -4806,8 +4807,8 @@ static void OfferRestartCB(Widget dialog, XtPointer, XtPointer)
         static Widget restart_dialog = 0;
         if (restart_dialog == 0)
         {
-            restart_dialog = 
-                verify(XmCreateQuestionDialog(find_shell(dialog), 
+            restart_dialog =
+                verify(XmCreateQuestionDialog(find_shell(dialog),
                                               XMST("restart_dialog"),
                                               0, 0));
             Delay::register_shell(restart_dialog);
@@ -4834,11 +4835,11 @@ static void make_preferences(Widget parent)
     int arg;
 
     arg = 0;
-    preferences_dialog = 
-        verify(XmCreatePromptDialog(parent, 
+    preferences_dialog =
+        verify(XmCreatePromptDialog(parent,
                                     XMST("preferences"), args, arg));
     Delay::register_shell(preferences_dialog);
-    XtVaSetValues(preferences_dialog, XmNdefaultButton, Widget(0), 
+    XtVaSetValues(preferences_dialog, XmNdefaultButton, Widget(0),
                   XtPointer(0));
     XtAddCallback(preferences_dialog, XmNunmapCallback, OfferRestartCB,
                   XtPointer(0));
@@ -4846,12 +4847,12 @@ static void make_preferences(Widget parent)
     // Remove old prompt
     Widget text = XmSelectionBoxGetChild(preferences_dialog, XmDIALOG_TEXT);
     XtUnmanageChild(text);
-    Widget old_label = 
+    Widget old_label =
         XmSelectionBoxGetChild(preferences_dialog, XmDIALOG_SELECTION_LABEL);
     XtUnmanageChild(old_label);
 
     // Use cancel button to reset settings
-    reset_preferences_w = 
+    reset_preferences_w =
         XmSelectionBoxGetChild(preferences_dialog, XmDIALOG_CANCEL_BUTTON);
     XtRemoveAllCallbacks(reset_preferences_w, XmNactivateCallback);
 
@@ -4860,7 +4861,7 @@ static void make_preferences(Widget parent)
     XtSetArg(args[arg], XmNmarginHeight, 0); arg++;
     XtSetArg(args[arg], XmNborderWidth,  0); arg++;
     Widget box =
-        verify(XmCreateRowColumn(preferences_dialog, XMST("box"), 
+        verify(XmCreateRowColumn(preferences_dialog, XMST("box"),
                                  args, arg));
     XtManageChild(box);
 
@@ -4885,13 +4886,13 @@ static void make_preferences(Widget parent)
     Dimension max_height = 0;
 
     Widget general_button =
-        add_panel(change, buttons, "general", general_preferences_menu, 
+        add_panel(change, buttons, "general", general_preferences_menu,
               max_width, max_height, false);
-    add_panel(change, buttons, "source",  source_preferences_menu, 
+    add_panel(change, buttons, "source",  source_preferences_menu,
               max_width, max_height, false);
-    add_panel(change, buttons, "data",    data_preferences_menu, 
+    add_panel(change, buttons, "data",    data_preferences_menu,
               max_width, max_height, false);
-    add_panel(change, buttons, "startup", startup_preferences_menu, 
+    add_panel(change, buttons, "startup", startup_preferences_menu,
               max_width, max_height, false);
     add_panel(change, buttons, "appearance", appearance_menu,
               max_width, max_height, false);
@@ -4907,7 +4908,7 @@ static void make_preferences(Widget parent)
     ComboBoxSetList(font_names[int(FixedWidthDDDFont)], fixedwidthlist);
     ComboBoxSetList(font_names[int(DataDDDFont)], combinedlist);
 
-    add_panel(change, buttons, "helpers", helpers_preferences_menu, 
+    add_panel(change, buttons, "helpers", helpers_preferences_menu,
               max_width, max_height, false);
 
     XtVaSetValues(change,
@@ -5019,25 +5020,25 @@ static void create_status(Widget parent)
     set_status("");
     //set_status_mstring(short_msg);
 
-    XtAddCallback(status_w, XmNarmCallback, 
+    XtAddCallback(status_w, XmNarmCallback,
                   PopupStatusHistoryCB, XtPointer(0));
-    XtAddCallback(status_w, XmNactivateCallback, 
+    XtAddCallback(status_w, XmNactivateCallback,
                   PopdownStatusHistoryCB, XtPointer(0));
-    XtAddCallback(status_w, XmNdisarmCallback, 
+    XtAddCallback(status_w, XmNdisarmCallback,
                   PopdownStatusHistoryCB, XtPointer(0));
 
-    XtAddCallback(arrow_w, XmNarmCallback, 
+    XtAddCallback(arrow_w, XmNarmCallback,
                   PopupStatusHistoryCB, XtPointer(0));
-    XtAddCallback(arrow_w, XmNactivateCallback, 
+    XtAddCallback(arrow_w, XmNactivateCallback,
                   PopdownStatusHistoryCB, XtPointer(0));
-    XtAddCallback(arrow_w, XmNdisarmCallback, 
+    XtAddCallback(arrow_w, XmNdisarmCallback,
                   PopdownStatusHistoryCB, XtPointer(0));
 
     // Using LessTif 0.88, you can release button 1 while outside the
     // status bar; no disarm callback is invoked.  Prevent against this.
     XtAddEventHandler(status_w, ButtonReleaseMask, False,
                       PopdownStatusHistoryEH, XtPointer(0));
-    XtAddEventHandler(arrow_w, ButtonReleaseMask, False, 
+    XtAddEventHandler(arrow_w, ButtonReleaseMask, False,
                       PopdownStatusHistoryEH, XtPointer(0));
 
     XtWidgetGeometry size;
@@ -5129,7 +5130,7 @@ static void DisableBlinkHP(Agent *, void *, void *)
 
 static void ToggleBlinkCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
     string debugger_status_indicator =
         "Debugger status indicator ";
@@ -5152,7 +5153,7 @@ static void ToggleBlinkCB(Widget, XtPointer, XtPointer call_data)
 const Dimension y_popup_offset = 5;
 
 static Widget history_shell = 0;
-static void PopupStatusHistoryCB(Widget w, XtPointer client_data, 
+static void PopupStatusHistoryCB(Widget w, XtPointer client_data,
                                  XtPointer call_data)
 {
     (void) call_data;                // Use it
@@ -5184,7 +5185,7 @@ static void PopdownStatusHistoryCB(Widget, XtPointer, XtPointer)
         XtPopdown(history_shell);
 }
 
-static void PopdownStatusHistoryEH(Widget w, XtPointer client_data, 
+static void PopdownStatusHistoryEH(Widget w, XtPointer client_data,
                                    XEvent *event, Boolean *)
 {
     PopdownStatusHistoryCB(w, client_data, (XtPointer)event);
@@ -5200,7 +5201,7 @@ void update_arg_buttons()
 {
     string arg = source_arg->get_string();
 
-    bool can_find = (!arg.empty()) && !is_file_pos(arg) && 
+    bool can_find = (!arg.empty()) && !is_file_pos(arg) &&
         source_view->have_source();
     set_sensitive(arg_cmd_area[ArgItems::Find].widget, can_find);
     set_sensitive(find_forward_w, can_find);
@@ -5225,8 +5226,8 @@ void update_arg_buttons()
     manage_child(watch_menu[WatchItems::Enable].widget,     have_watch);
     manage_child(watch_menu[WatchItems::Sep].widget,        have_watch);
 
-    set_sensitive(watch_menu[WatchItems::CWatch].widget, 
-                  can_watch && 
+    set_sensitive(watch_menu[WatchItems::CWatch].widget,
+                  can_watch &&
                   (gdb->has_watch_command() & WATCH_CHANGE) == WATCH_CHANGE);
     set_sensitive(watch_menu[WatchItems::RWatch].widget,
                   can_watch &&
@@ -5236,21 +5237,21 @@ void update_arg_buttons()
                   (gdb->has_watch_command() & WATCH_ACCESS) == WATCH_ACCESS);
     if (have_watch)
     {
-        set_label(arg_cmd_area[ArgItems::Watch].widget, 
+        set_label(arg_cmd_area[ArgItems::Watch].widget,
                   "Unwatch ()", UNWATCH_ICON);
     }
     else
     {
-        set_label(arg_cmd_area[ArgItems::Watch].widget, 
+        set_label(arg_cmd_area[ArgItems::Watch].widget,
                   "Watch ()", WATCH_ICON);
     }
 
     bool watch_enabled = have_enabled_watchpoint_at_arg();
     if (watch_enabled)
-        set_label(watch_menu[WatchItems::Enable].widget, 
+        set_label(watch_menu[WatchItems::Enable].widget,
                   "Disable Watchpoint on ()");
     else
-        set_label(watch_menu[WatchItems::Enable].widget, 
+        set_label(watch_menu[WatchItems::Enable].widget,
                   "Enable Watchpoint at ()");
 
 
@@ -5267,21 +5268,21 @@ void update_arg_buttons()
 
     if (have_break)
     {
-        set_label(arg_cmd_area[ArgItems::Break].widget, 
+        set_label(arg_cmd_area[ArgItems::Break].widget,
                   "Clear at ()", CLEAR_AT_ICON);
     }
     else
     {
-        set_label(arg_cmd_area[ArgItems::Break].widget, 
+        set_label(arg_cmd_area[ArgItems::Break].widget,
                   "Break at ()", BREAK_AT_ICON);
     }
 
     bool break_enabled = have_enabled_breakpoint_at_arg();
     if (break_enabled)
-        set_label(break_menu[BreakItems::Enable].widget, 
+        set_label(break_menu[BreakItems::Enable].widget,
                   "Disable Breakpoint at ()");
     else
-        set_label(break_menu[BreakItems::Enable].widget, 
+        set_label(break_menu[BreakItems::Enable].widget,
                   "Enable Breakpoint at ()");
 
     set_sensitive(break_menu[BreakItems::ClearAt2].widget,
@@ -5346,6 +5347,7 @@ static std::ostream& operator<< (std::ostream& os, ProgramLanguage lang)
     case LANGUAGE_PERL:    os << "Perl";          break;
     case LANGUAGE_PHP:     os << "PHP";           break;
     case LANGUAGE_PYTHON:  os << "Python";        break;
+    case LANGUAGE_ZSH:     os << "Zsh";           break;
     case LANGUAGE_OTHER:   os << "(unknown)";     break;
     }
 
@@ -5386,7 +5388,7 @@ static void gdb_readyHP(Agent *, void *, void *call_data)
 
         // Process next pending command as soon as we return
         if (!emptyCommandQueue())
-            XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 0, 
+            XtAppAddTimeOut(XtWidgetToApplicationContext(gdb_w), 0,
                             processCommandQueue, XtPointer(0));
 
         // Check for mouse pointer grabs
@@ -5489,7 +5491,7 @@ static void WhenReady(Widget w, XtPointer client_data, XtPointer call_data)
     if (action.contains("...", -1))
         action = action.before("...");
 
-    MString msg = rm(action + ": waiting until " + gdb->title() 
+    MString msg = rm(action + ": waiting until " + gdb->title()
                      + " gets ready...");
     WhenReadyInfo *info = new WhenReadyInfo(msg, proc, user_client_data, *cbs);
 
@@ -5553,7 +5555,7 @@ static void gdb_echo_detectedHP(Agent *, void *, void *call_data)
 
             // Attempt to disable echo mode explicitly via stty command.
             // Not for the Bash debugger family
-            if (gdb->type() != BASH)
+            if ((gdb->type() != BASH) && (gdb->type() != ZSH))
                 gdb_command(gdb->shell_command("stty -echo -onlcr"), 0, 0,
                             false, false, COMMAND_PRIORITY_AGAIN);
         }
@@ -5865,7 +5867,7 @@ static DDDWindow ddd_window(XtPointer client_data)
         return DDDWindow(long(client_data));
 }
 
-static void gdbCutSelectionCB(Widget w, XtPointer client_data, 
+static void gdbCutSelectionCB(Widget w, XtPointer client_data,
                               XtPointer call_data)
 {
     XmPushButtonCallbackStruct *cbs = (XmPushButtonCallbackStruct *)call_data;
@@ -5904,12 +5906,12 @@ static void gdbCutSelectionCB(Widget w, XtPointer client_data,
         gdbUnselectAllCB(w, client_data, call_data);
 }
 
-static void gdbCopySelectionCB(Widget w, XtPointer client_data, 
+static void gdbCopySelectionCB(Widget w, XtPointer client_data,
                                XtPointer call_data)
 {
     XmPushButtonCallbackStruct *cbs = (XmPushButtonCallbackStruct *)call_data;
     Time tm = time(cbs->event);
-    
+
     DDDWindow win = ddd_window(client_data);
     Boolean success = False;
     Widget dest = XmGetDestination(XtDisplay(w));
@@ -6016,7 +6018,7 @@ static void gdbClearAllCB(Widget w, XtPointer client_data, XtPointer call_data)
     gdbClearCB(w, client_data, call_data);
 }
 
-static void gdbSelectAllCB(Widget w, XtPointer client_data, 
+static void gdbSelectAllCB(Widget w, XtPointer client_data,
                            XtPointer call_data)
 {
     DDDWindow win = ddd_window(client_data);
@@ -6040,7 +6042,7 @@ static void gdbSelectAllCB(Widget w, XtPointer client_data,
         }
         if (!success && XmIsTextField(dest))
         {
-            TextFieldSetSelection(dest, 0, 
+            TextFieldSetSelection(dest, 0,
                                   XmTextFieldGetLastPosition(dest), tm);
             success = true;
         }
@@ -6073,7 +6075,7 @@ static void gdbSelectAllCB(Widget w, XtPointer client_data,
 }
 
 
-static void gdbDeleteSelectionCB(Widget w, XtPointer client_data, 
+static void gdbDeleteSelectionCB(Widget w, XtPointer client_data,
                                  XtPointer call_data)
 {
     DDDWindow win = ddd_window(client_data);
@@ -6236,7 +6238,7 @@ static void count_mapped_menus(Widget, XtPointer, XtPointer call_data)
     // std::clog << _mapped_menus << " mapped menus\n";
 }
 
-static void gdbUpdateEditCB(Widget w, XtPointer client_data, 
+static void gdbUpdateEditCB(Widget w, XtPointer client_data,
                             XtPointer call_data)
 {
     DDDWindow win = ddd_window(client_data);
@@ -6313,7 +6315,7 @@ static void gdbUpdateEditCB(Widget w, XtPointer client_data,
 
     // Try source arg
     if (!can_cut && (win == SourceWindow || win == CommonWindow))
-        can_cut = XmTextFieldGetSelectionPosition(source_arg->text(), 
+        can_cut = XmTextFieldGetSelectionPosition(source_arg->text(),
                                                   &start, &end);
 
     // Try data display
@@ -6340,7 +6342,7 @@ static void gdbUpdateEditCB(Widget w, XtPointer client_data,
     set_sensitive(menu[EditItems::Delete].widget, can_cut);
 }
 
-static void gdbUpdateFileCB(Widget w, XtPointer client_data, 
+static void gdbUpdateFileCB(Widget w, XtPointer client_data,
                             XtPointer call_data)
 {
     MMDesc *file_menu = (MMDesc *)client_data;
@@ -6361,13 +6363,13 @@ static void gdbUpdateFileCB(Widget w, XtPointer client_data,
 
 #if 0
     // If we have only one window, remove the `Close' item
-    Boolean one_window = 
+    Boolean one_window =
         !app_data.separate_source_window && !app_data.separate_data_window;
     manage_child(file_menu[FileItems::Close].widget, !one_window);
 #endif
 }
 
-static void gdbUpdateViewCB(Widget w, XtPointer client_data, 
+static void gdbUpdateViewCB(Widget w, XtPointer client_data,
                             XtPointer call_data)
 {
     MMDesc *view_menu = (MMDesc *)client_data;
@@ -6380,7 +6382,7 @@ static void gdbUpdateViewCB(Widget w, XtPointer client_data,
     set_sensitive(view_menu[ExecWindow].widget, gdb->has_redirection());
 }
 
-static void gdbUpdateViewsCB(Widget w, XtPointer client_data, 
+static void gdbUpdateViewsCB(Widget w, XtPointer client_data,
                              XtPointer call_data)
 {
     gdbUpdateViewCB(w, client_data, call_data);
@@ -6447,7 +6449,7 @@ static void setup_new_shell(Widget w)
 #if HAVE_X11_XMU_EDITRES_H
     // Make the shell handle EditRes messages
     XtRemoveEventHandler(shell, EventMask(0), True,
-                         XtEventHandler(_XEditResCheckMessages), 
+                         XtEventHandler(_XEditResCheckMessages),
                          XtPointer(0));
     XtAddEventHandler(shell, EventMask(0), True,
                       XtEventHandler(_XEditResCheckMessages),
@@ -6512,7 +6514,7 @@ static void popdown_splash_screen(XtPointer data, XtIntervalId *id)
         assert(*timer == *id);
         *timer = 0;
     }
-    
+
     if (splash_shell != 0)
     {
         if (splash_pixmap != None)
@@ -6545,7 +6547,7 @@ static void popup_splash_screen(Widget parent, const string& color_key)
     XtSetArg(args[arg], XmNmwmDecorations, MWM_DECOR_BORDER); arg++;
     XtSetArg(args[arg], XmNmwmFunctions,   MWM_FUNC_CLOSE); arg++;
     splash_shell = verify(
-        XmCreateDialogShell(parent, 
+        XmCreateDialogShell(parent,
                             XMST( "splash_shell"),
                             args, arg));
 
@@ -6553,7 +6555,7 @@ static void popup_splash_screen(Widget parent, const string& color_key)
     XtSetArg(args[arg], XmNborderWidth, 0);  arg++;
     XtSetArg(args[arg], XmNmarginWidth, 0);  arg++;
     XtSetArg(args[arg], XmNmarginHeight, 0); arg++;
-    Widget splash = 
+    Widget splash =
         verify(XmCreateDrawingArea(splash_shell, XMST("splash"), args, arg));
     XtManageChild(splash);
 
@@ -6593,7 +6595,7 @@ static void popup_splash_screen(Widget parent, const string& color_key)
 
 static void SetSplashScreenCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     app_data.splash_screen = info->set;
@@ -6617,8 +6619,8 @@ static void ReportStartHP(Agent *agent, void *, void *)
     if (running_msg != 0)
         delete running_msg;
 
-    running_msg = new StatusMsg("Running " + gdb->title() + 
-                                " (pid " + itostring(gdb->pid()) + 
+    running_msg = new StatusMsg("Running " + gdb->title() +
+                                " (pid " + itostring(gdb->pid()) +
                                 ", tty " + gdb->slave_tty() + ")");
     unlock_status();
 }
@@ -6653,15 +6655,15 @@ static void vsl_echo(const string& msg)
         Arg args[10];
         Cardinal arg = 0;
 
-        // We report only the first message.  
+        // We report only the first message.
         // Everything else only goes into the status line.
         MString message = rm("The VSL interpreter failed:") + cr() + tt(msg);
 
         XtSetArg(args[arg], XmNdeleteResponse, XmDESTROY);          arg++;
         XtSetArg(args[arg], XmNautoUnmanage,   False);              arg++;
         XtSetArg(args[arg], XmNmessageString,  message.xmstring()); arg++;
-        dialog = verify(XmCreateWarningDialog(find_shell(gdb_w), 
-                                              XMST("vsl_message"), 
+        dialog = verify(XmCreateWarningDialog(find_shell(gdb_w),
+                                              XMST("vsl_message"),
                                               args, arg));
         if (!app_data.retro_style)
         {
@@ -6835,7 +6837,7 @@ static void setup_show(XrmDatabase db, const char *app_name, const char *gdb_nam
     // command line).
 
     bool cont = true;
-    if (app_data.show_version || 
+    if (app_data.show_version ||
         have_set_resource(db, app_name, XtNshowVersion))
     {
         show_version(std::cout);
@@ -6899,7 +6901,7 @@ static void setup_version_info()
          helpOnVersionExtraText += cr();        // place e-mail on separate line
 #endif
         helpOnVersionExtraText += rm(cinfo.at(cinfo_lt, 1));
-        helpOnVersionExtraText += 
+        helpOnVersionExtraText +=
             tt(cinfo.at(cinfo_lt + 1, cinfo_gt - cinfo_lt - 1));
         helpOnVersionExtraText += rm(cinfo.from(cinfo_gt));
     }
@@ -6921,13 +6923,13 @@ static void setup_version_info()
         helpOnVersionExtraText += rm(expired_msg + ".") + cr();
     }
 
-    helpOnVersionExtraText += cr() 
+    helpOnVersionExtraText += cr()
         + rm(DDD_NAME " is ") + sl("free software")
         + rm(" and you are welcome to distribute copies of it") + cr()
         + rm("under certain conditions; select ")
         + bf("Help->")
         + bf(DDD_NAME " License") + rm(" to see the") + cr()
-        + rm("conditions.  There is ") + sl("absolutely no warranty") 
+        + rm("conditions.  There is ") + sl("absolutely no warranty")
         + rm(" for " DDD_NAME "; see the ") + cr()
         + rm(DDD_NAME " License for details.") + cr();
 
@@ -7065,6 +7067,7 @@ static void setup_environment()
         case BASH:
         case MAKE:
         case PERL:
+        case ZSH:
             // The debugger console has few capabilities.
             // When starting the execution TTY, we set the correct type.
             put_environment("TERM", "dumb");
@@ -7141,7 +7144,9 @@ static void setup_options(int& argc, const char *argv[],
         if (arg == "--bashdb"    || arg == "-bashdb"
             || arg == "--gdb"    || arg == "-gdb"
             || arg == "--remake" || arg == "-remake"
-            || arg == "--perl"   || arg == "-perl")
+            || arg == "--perl"   || arg == "-perl"
+	    || arg == "--zshdb"  || arg == "-zshdb")
+
         {
             // A debugger family.  DDD chooses the command, such as
             // `cuda-gdb' for a CUDA program or `zshdb' for a Zsh script.
@@ -7150,8 +7155,7 @@ static void setup_options(int& argc, const char *argv[],
         }
         else if (arg == "--gdb-multiarch" || arg == "-gdb-multiarch"
                  || arg == "--cuda-gdb"   || arg == "-cuda-gdb"
-                 || arg == "--rocgdb"     || arg == "-rocgdb"
-                 || arg == "--zshdb"      || arg == "-zshdb")
+                 || arg == "--rocgdb"     || arg == "-rocgdb")
         {
             // A specific debugger variant; like `--debugger NAME'
             const char *name = argv[i];
@@ -7222,7 +7226,7 @@ static void setup_command_tty()
         rl_initialize();
         rl_readline_name = DDD_NAME;
 #endif
-        
+
         // Initialize TTY
         init_command_tty();
 
@@ -7251,7 +7255,7 @@ static void setup_ddd_version_warnings()
     else if (string(app_data.app_defaults_version) != DDD_VERSION)
     {
         std::cerr << "Warning: using `" DDD_CLASS_NAME "' app-defaults file"
-             << " for " DDD_NAME " " << app_data.app_defaults_version 
+             << " for " DDD_NAME " " << app_data.app_defaults_version
              << " (this is " DDD_NAME " " DDD_VERSION ")\n"
              << "Continue at own risk.\n";
 
@@ -7265,7 +7269,7 @@ static void setup_ddd_version_warnings()
     }
 
     // Check for ~/.ddd/init
-    if (app_data.dddinit_version && 
+    if (app_data.dddinit_version &&
         string(app_data.dddinit_version) != DDD_VERSION)
     {
         std::cerr << "Warning: using "
@@ -7295,9 +7299,9 @@ static void setup_motif_version_warnings()
     if (xmUseVersion != XmVersion)
     {
         std::cerr << "Warning: This " DDD_NAME " requires a Motif "
-             << XmVersion / 1000 << "." << XmVersion % 1000 
+             << XmVersion / 1000 << "." << XmVersion % 1000
              << " library (using Motif "
-             << xmUseVersion / 1000 << "." << xmUseVersion % 1000 
+             << xmUseVersion / 1000 << "." << xmUseVersion % 1000
              << ")\n";
 
         risky = true;
@@ -7318,7 +7322,7 @@ static void setup_auto_command_prefix()
     {
         // No prefix or insufficient prefix -- generate a new one
         std::ostringstream key;
-        key << ddd_NAME << "-" << getpid() << "-" 
+        key << ddd_NAME << "-" << getpid() << "-"
             << (long)time((time_t *)0) << ": ";
         prefix = key;
     }
@@ -7378,7 +7382,7 @@ static void setup_options()
     set_sensitive(source_edit_menu[EditItems::Settings].widget, true);
     set_sensitive(data_edit_menu[EditItems::Settings].widget,   true);
 
-    set_sensitive(complete_w,  gdb->type() == BASH || gdb->type() == GDB);
+    set_sensitive(complete_w,  gdb->type() == BASH || gdb->type() == GDB || gdb->type() == ZSH);
     set_sensitive(define_w,    gdb->type() == GDB);
     set_sensitive(signals_w,   gdb->type() == GDB);
 

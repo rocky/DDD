@@ -5,28 +5,28 @@
 // Copyright (C) 2000 Universitaet Passau, Germany.
 // Copyright (C) 2001-2006, 2008 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>,
-//            Andreas Zeller <zeller@gnu.org>, 
+//            Andreas Zeller <zeller@gnu.org>,
 //            Michael Eager <eager@gnu.org, and
 //            Stefan Eickeler <eickeler@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -36,22 +36,22 @@ char SourceView_rcsid[] =
 
 // Fixing Some Bugs on a Sunday Evening
 // ------------------------------------
-// 
+//
 // Whose bugs these are I think I know,
 // But now he works at 3DO;
 // He will not see me working here
 // To fix his code and make it go.
-// 
+//
 // The saner folk must think it queer
 // To trace without the source code near
 // After a launch and frozen mouse
 // The weirdest stack crawl of the year.
-// 
+//
 // I give my nodding head a shake
 // To see if I can stay awake
 // The only other thing to do
 // Is find some more coffeine to take.
-// 
+//
 // This bug is pretty hard to nip,
 // But I have other ones to fix,
 // And tons to go before we ship,
@@ -60,7 +60,7 @@ char SourceView_rcsid[] =
 //
 // Written by David A. Lyons <dlyons@apple.com>, January 1994
 // (with apologies to Robert Frost)
-// 
+//
 // Hey, it's fiction.  Close to reality in spirit,
 // but does not refer to a specific project, bug, Sunday,
 // or brand of soft drink.
@@ -187,15 +187,15 @@ XtActionsRec SourceView::actions [] = {
 //-----------------------------------------------------------------------
 
 // Popup menus - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-struct LineItms { enum Itms {SetBP, SetTempBP, Sep1, TempNContBP, 
+struct LineItms { enum Itms {SetBP, SetTempBP, Sep1, TempNContBP,
                              Sep2, SetPC}; };
-MMDesc SourceView::line_popup[] = 
+MMDesc SourceView::line_popup[] =
 {
     {"set",         MMPush, {SourceView::line_popup_setCB, 0}, 0, 0, 0, 0},
-    {"set_temp",    MMPush, 
+    {"set_temp",    MMPush,
      {SourceView::line_popup_set_tempCB, 0}, 0, 0, 0, 0},
     MMSep,
-    {"temp_n_cont", MMPush, 
+    {"temp_n_cont", MMPush,
      {SourceView::line_popup_temp_n_contCB, 0}, 0, 0, 0, 0},
     MMSep,
     {"set_pc",      MMPush, {SourceView::line_popup_set_pcCB, 0}, 0, 0, 0, 0},
@@ -205,7 +205,7 @@ MMDesc SourceView::line_popup[] =
 struct BPItms { enum Itms {Properties, Disable, Delete, Sep, SetPC}; };
 MMDesc SourceView::bp_popup[] =
 {
-    {"properties",   MMPush, 
+    {"properties",   MMPush,
      {SourceView::EditBreakpointPropertiesCB, 0}, 0, 0, 0, 0},
     {"disable",      MMPush, {SourceView::bp_popup_disableCB, 0}, 0, 0, 0, 0},
     {"delete",       MMPush, {SourceView::bp_popup_deleteCB, 0}, 0, 0, 0, 0},
@@ -214,41 +214,41 @@ MMDesc SourceView::bp_popup[] =
     MMEnd
 };
 
-struct BPButtons { enum Itms {Properties, Lookup, NewBP, NewWP, Print, 
+struct BPButtons { enum Itms {Properties, Lookup, NewBP, NewWP, Print,
                               Enable, Disable, Delete}; };
 MMDesc SourceView::bp_area[] =
 {
-    {"properties",   MMPush,   
+    {"properties",   MMPush,
      {SourceView::EditBreakpointPropertiesCB, 0}, 0, 0, 0, 0},
-    {"lookup",       MMPush,   
+    {"lookup",       MMPush,
      {SourceView::LookupBreakpointCB, XtPointer(0) }, 0, 0, 0, 0},
     {"new_bp",       MMPush,   {SourceView::NewBreakpointCB, 0}, 0, 0, 0, 0},
     {"new_wp",       MMPush,   {SourceView::NewWatchpointCB, 0}, 0, 0, 0, 0},
-    {"print",        MMPush,   
+    {"print",        MMPush,
      {SourceView::PrintWatchpointCB, XtPointer(0) }, 0, 0, 0, 0},
-    {"enable",       MMPush,   
+    {"enable",       MMPush,
      {SourceView::BreakpointCmdCB, XtPointer("enable") }, 0, 0, 0, 0},
-    {"disable",      MMPush,   
+    {"disable",      MMPush,
      {SourceView::BreakpointCmdCB, XtPointer("disable") }, 0, 0, 0, 0},
-    {"delete",       MMPush | MMHelp,   
+    {"delete",       MMPush | MMHelp,
      {SourceView::BreakpointCmdCB, XtPointer("delete") }, 0, 0, 0, 0},
     MMEnd
 };
 
 
-struct TextItms { 
+struct TextItms {
     enum Itms {
-        Print, 
-        Disp, 
+        Print,
+        Disp,
         Watch,
-        Sep1, 
-        PrintRef, 
+        Sep1,
+        PrintRef,
         DispRef,
         WatchRef,
         Sep2,
         Whatis,
         Sep3,
-        Lookup, 
+        Lookup,
         Break,
         Clear
     };
@@ -256,12 +256,12 @@ struct TextItms {
 
 static const _XtString const text_cmd_labels[] =
 {
-    "Print ", 
-    "Display ", 
+    "Print ",
+    "Display ",
     "Watch ",
     "",
-    "Print ", 
-    "Display ", 
+    "Print ",
+    "Display ",
     "Watch ",
     "",
     "What is ",
@@ -275,14 +275,14 @@ MMDesc SourceView::text_popup[] =
 {
     {"print",      MMPush, {SourceView::text_popup_printCB, 0}, 0, 0, 0, 0},
     {"disp",       MMPush, {SourceView::text_popup_dispCB, 0}, 0, 0, 0, 0},
-    {"watch",      MMPush | MMUnmanaged, 
+    {"watch",      MMPush | MMUnmanaged,
      {SourceView::text_popup_watchCB, 0}, 0, 0, 0, 0},
     MMSep,
-    {"printRef",   MMPush, 
+    {"printRef",   MMPush,
      {SourceView::text_popup_print_refCB, 0}, 0, 0, 0, 0},
-    {"dispRef",    MMPush, 
+    {"dispRef",    MMPush,
      {SourceView::text_popup_disp_refCB, 0}, 0, 0, 0, 0},
-    {"watchRef",   MMPush | MMUnmanaged, 
+    {"watchRef",   MMPush | MMUnmanaged,
      {SourceView::text_popup_watch_refCB, 0}, 0, 0, 0, 0},
     MMSep,
     {"whatis",     MMPush, {SourceView::text_popup_whatisCB, 0}, 0, 0, 0, 0},
@@ -629,9 +629,10 @@ void SourceView::temp_n_cont(const string& a)
         gdb_command("until " + address, w);
         break;
 #endif
-    
-    case BASH: 
-    case MAKE: 
+
+    case BASH:
+    case ZSH:
+    case MAKE:
     {
         int old_max_breakpoint_number_seen = gdb->max_breakpoint_number_seen;
 
@@ -705,6 +706,7 @@ bool SourceView::move_pc(const string& a)
             break;
 
         case BASH:
+        case ZSH:
         case MAKE:
         case PERL:
         case DEBUGGER_INVALID:
@@ -816,7 +818,7 @@ void SourceView::bp_popup_disableCB (Widget,
 
 // ***************************************************************************
 //
-void SourceView::bp_popup_set_pcCB(Widget w, XtPointer client_data, 
+void SourceView::bp_popup_set_pcCB(Widget w, XtPointer client_data,
                                    XtPointer call_data)
 {
     int bp_nr = *((int *)client_data);
@@ -848,7 +850,7 @@ void SourceView::text_popup_breakCB (Widget,
 }
 
 void SourceView::text_popup_clearCB (Widget,
-                                     XtPointer client_data, 
+                                     XtPointer client_data,
                                      XtPointer)
 {
     const string* word_ptr = (const string*)client_data;
@@ -860,7 +862,7 @@ void SourceView::text_popup_clearCB (Widget,
 // ***************************************************************************
 //
 void SourceView::text_popup_printCB (Widget,
-                                     XtPointer client_data, 
+                                     XtPointer client_data,
                                      XtPointer)
 {
     const string* word_ptr = (const string*)client_data;
@@ -882,7 +884,7 @@ void SourceView::text_popup_print_refCB (Widget,
 // ***************************************************************************
 //
 void SourceView::text_popup_watchCB (Widget,
-                                     XtPointer client_data, 
+                                     XtPointer client_data,
                                      XtPointer)
 {
     const string* word_ptr = (const string*)client_data;
@@ -991,8 +993,8 @@ static bool selection_click = false;
 
 extern string last_info_output;
 
-void SourceView::set_source_argCB(Widget text_w, 
-                                  XtPointer client_data, 
+void SourceView::set_source_argCB(Widget text_w,
+                                  XtPointer client_data,
                                   XtPointer)
 {
     if (is_source_widget(text_w))
@@ -1208,7 +1210,7 @@ void SourceView::ShowPosition(Widget text_w, Utf8Pos pos, bool fromTop)
     //XmhColorTextViewShowPosition(text_w, pos);        // just to make sure
 }
 
-void SourceView::SetInsertionPosition(Widget text_w, 
+void SourceView::SetInsertionPosition(Widget text_w,
                                       Utf8Pos pos, bool fromTop)
 {
     ShowPosition(text_w, pos, fromTop);
@@ -1236,7 +1238,7 @@ void SourceView::reload()
 
     // Restore execution position
     if (!last_execution_file.empty())
-        show_execution_position(last_execution_file + ":" + 
+        show_execution_position(last_execution_file + ":" +
                                 itostring(last_execution_line),
                                 at_lowest_frame, signal_received);
 }
@@ -1815,7 +1817,7 @@ void SourceView::read_file(string file_name,
 
     set_status_mstring(msg);
 
-    XmhColorTextViewClearSelection(source_text_w, 
+    XmhColorTextViewClearSelection(source_text_w,
                          XtLastTimestampProcessed(XtDisplay(source_text_w)));
 
     update_glyphs(source_text_w);
@@ -1827,7 +1829,7 @@ void SourceView::read_file(string file_name,
         if (!popped_up)
         {
             // Make sure source is visible
-            Widget shell = (source_view_shell != 0) ? 
+            Widget shell = (source_view_shell != 0) ?
                 source_view_shell : command_shell;
 
             if (source_view_shell != 0 || app_data.tty_mode)
@@ -1854,7 +1856,7 @@ void SourceView::update_title()
     string title   = DDD_NAME ": " + sourcecode.get_filename();
     const _XtString title_s = title.chars();
 
-    string icon   = 
+    string icon   =
         DDD_NAME ": " + string(basename(sourcecode.get_filename().chars()));
     const _XtString icon_s = icon.chars();
 
@@ -2093,15 +2095,15 @@ void SourceView::find_word_bounds (Widget text_w,
     }
 
 
-    // We first check the special case in BASH and MAKE where we are 
-    // looking at a $ which often surrounds an identifier. 
-    // The exception to this is $$. 
-    // We also dispose of the special automatic variables of GNU make: 
+    // We first check the special case in BASH and MAKE where we are
+    // looking at a $ which often surrounds an identifier.
+    // The exception to this is $$.
+    // We also dispose of the special automatic variables of GNU make:
     // $@, $<, etc and special variables of BASH: $*, $@, $? $$, etc.
     if (endpos >= 0 && endpos < text_len && text[endpos] == '$' &&
         (endpos == 0 || text[endpos - 1] != '$'))
     {
-        if ( gdb->program_language() == LANGUAGE_BASH )
+        if ( gdb->program_language() == LANGUAGE_BASH || gdb->program_language() == LANGUAGE_ZSH)
         {
             if (endpos + 1 < text_len && text[endpos + 1] == '{')
             {
@@ -2149,7 +2151,7 @@ void SourceView::find_word_bounds (Widget text_w,
             endpos += lineoffset;
             return;
         }
-        else if ( gdb->program_language() == LANGUAGE_BASH &&
+        else if ( ((gdb->program_language() == LANGUAGE_BASH) || (gdb->program_language() == LANGUAGE_ZSH)) &&
             endpos < text_len && is_bash_special(text[endpos]) )
         {
             // Found a Bash special variable
@@ -2182,17 +2184,17 @@ void SourceView::find_word_bounds (Widget text_w,
             startpos -= 1;
             break;
         }
-        else if (gdb->program_language() == LANGUAGE_BASH &&
+        else if ((gdb->program_language() == LANGUAGE_BASH || gdb->program_language() == LANGUAGE_ZSH) &&
                  startpos > 2 && text[startpos - 1] == '{' &&
                  text[startpos - 2] == '$')
         {
           // Include ${...} rather than ...
           int brace_count=1;
           int new_endpos=startpos;
-          for (new_endpos=startpos+1; 
-               new_endpos < Utf8Pos(text.length()) 
-                 && new_endpos-startpos < 30; 
-               new_endpos++) 
+          for (new_endpos=startpos+1;
+               new_endpos < Utf8Pos(text.length())
+                 && new_endpos-startpos < 30;
+               new_endpos++)
             {
               if (text[new_endpos] == '{') brace_count++;
               if (text[new_endpos] == '}') {
@@ -2213,10 +2215,10 @@ void SourceView::find_word_bounds (Widget text_w,
           // Include $(...) rather than ...
           int brace_count=1;
           int new_endpos=startpos;
-          for (new_endpos=startpos+1; 
-               new_endpos < Utf8Pos(text.length()) 
-                 && new_endpos-startpos < 30; 
-               new_endpos++) 
+          for (new_endpos=startpos+1;
+               new_endpos < Utf8Pos(text.length())
+                 && new_endpos-startpos < 30;
+               new_endpos++)
             {
               if (text[new_endpos] == '(') brace_count++;
               if (text[new_endpos] == ')') {
@@ -2230,14 +2232,14 @@ void SourceView::find_word_bounds (Widget text_w,
             }
           break;
         }
-        else if (startpos > 2 && 
+        else if (startpos > 2 &&
             isid(text[startpos - 2]) &&
             text[startpos - 1] == '.')
         {
             // Select A.B as a whole
             startpos -= 1;
         }
-        else if (startpos > 3 && 
+        else if (startpos > 3 &&
                  isid(text[startpos - 3]) &&
                  text[startpos - 2] == '-' &&
                  text[startpos - 1] == '>')
@@ -2245,7 +2247,7 @@ void SourceView::find_word_bounds (Widget text_w,
             // Select A->B as a whole
             startpos -= 2;
         }
-        else if (startpos > 3 && 
+        else if (startpos > 3 &&
                  isid(text[startpos - 3]) &&
                  text[startpos - 2] == ':' &&
                  text[startpos - 1] == ':')
@@ -2304,7 +2306,7 @@ string SourceView::get_word_at_pos(Widget text_w,
 
         if (!XmhColorTextViewGetSelectionPosition(text_w, &startpos, &endpos)|| pos < startpos || pos > endpos)
             find_word_bounds(text_w, pos, startpos, endpos);
-        
+
         word = sourcecode.get_source_at(int(startpos), int(endpos - startpos));
     }
     else
@@ -2539,7 +2541,7 @@ void SourceView::create_shells()
     XtUnmanageChild(XmSelectionBoxGetChild(edit_breakpoints_dialog_w,
                                            XmDIALOG_LIST_LABEL));
 
-    breakpoint_list_w = 
+    breakpoint_list_w =
         XmSelectionBoxGetChild(edit_breakpoints_dialog_w, XmDIALOG_LIST);
 
     if (!app_data.retro_style)
@@ -2553,13 +2555,13 @@ void SourceView::create_shells()
         modernize_scrollbar(breakpoint_list_w);
     }
 
-    Widget buttons = verify(MMcreateWorkArea(edit_breakpoints_dialog_w, 
+    Widget buttons = verify(MMcreateWorkArea(edit_breakpoints_dialog_w,
                                              "buttons", bp_area));
     XtVaSetValues(buttons,
-                  XmNmarginWidth,     0, 
-                  XmNmarginHeight,    0, 
+                  XmNmarginWidth,     0,
+                  XmNmarginHeight,    0,
                   XmNborderWidth,     0,
-                  XmNshadowThickness, 0, 
+                  XmNshadowThickness, 0,
                   XmNspacing,         0,
                   XtPointer(0));
 
@@ -2609,13 +2611,13 @@ void SourceView::create_shells()
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
     XtSetArg(args[arg], XmNheight, 400); arg++;
     stack_dialog_w =
-        verify(createTopLevelSelectionDialog(parent, 
+        verify(createTopLevelSelectionDialog(parent,
                                              "stack_dialog", args, arg));
     Delay::register_shell(stack_dialog_w);
 
-    XtUnmanageChild(XmSelectionBoxGetChild(stack_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(stack_dialog_w,
                                            XmDIALOG_TEXT));
-    XtUnmanageChild(XmSelectionBoxGetChild(stack_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(stack_dialog_w,
                                            XmDIALOG_SELECTION_LABEL));
 
     up_w   = XmSelectionBoxGetChild(stack_dialog_w, XmDIALOG_OK_BUTTON);
@@ -2654,7 +2656,7 @@ void SourceView::create_shells()
     if (!app_data.retro_style)
         modernize_scrollbar(frame_list_w);
 
-    Widget cancel_w = XmSelectionBoxGetChild(stack_dialog_w, 
+    Widget cancel_w = XmSelectionBoxGetChild(stack_dialog_w,
                                              XmDIALOG_CANCEL_BUTTON);
 
     XtVaSetValues(stack_dialog_w, XmNdefaultButton, cancel_w, XtPointer(0));
@@ -2663,18 +2665,18 @@ void SourceView::create_shells()
     arg = 0;
     XtSetArg(args[arg], XmNheight, 600); arg++;
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    register_dialog_w = 
-        verify(createTopLevelSelectionDialog(parent, 
+    register_dialog_w =
+        verify(createTopLevelSelectionDialog(parent,
                                              "register_dialog", args, arg));
     Delay::register_shell(register_dialog_w);
 
-    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w,
                                            XmDIALOG_TEXT));
-    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w,
                                            XmDIALOG_SELECTION_LABEL));
-    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w,
                                            XmDIALOG_APPLY_BUTTON));
-    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(register_dialog_w,
                                            XmDIALOG_CANCEL_BUTTON));
 
     arg = 0;
@@ -2683,19 +2685,19 @@ void SourceView::create_shells()
 
     arg = 0;
     XtSetArg(args[arg], XmNset, !all_registers); arg++;
-    int_registers_w = 
+    int_registers_w =
         XmCreateToggleButton(box, XMST("int_registers"), args, arg);
     XtManageChild(int_registers_w);
 
     arg = 0;
     XtSetArg(args[arg], XmNset, all_registers); arg++;
-    all_registers_w = 
+    all_registers_w =
         XmCreateToggleButton(box, XMST("all_registers"), args, arg);
     XtManageChild(all_registers_w);
 
-    XtAddCallback(int_registers_w, XmNvalueChangedCallback, 
+    XtAddCallback(int_registers_w, XmNvalueChangedCallback,
                   sourceSetIntRegistersCB, XtPointer(0));
-    XtAddCallback(all_registers_w, XmNvalueChangedCallback, 
+    XtAddCallback(all_registers_w, XmNvalueChangedCallback,
                   sourceSetAllRegistersCB, XtPointer(0));
 
     arg = 0;
@@ -2727,14 +2729,14 @@ void SourceView::create_shells()
     // Create thread view
     arg = 0;
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    thread_dialog_w = 
-        verify(createTopLevelSelectionDialog(parent, 
+    thread_dialog_w =
+        verify(createTopLevelSelectionDialog(parent,
                                              "thread_dialog", args, arg));
     Delay::register_shell(thread_dialog_w);
 
-    XtUnmanageChild(XmSelectionBoxGetChild(thread_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(thread_dialog_w,
                                            XmDIALOG_TEXT));
-    XtUnmanageChild(XmSelectionBoxGetChild(thread_dialog_w, 
+    XtUnmanageChild(XmSelectionBoxGetChild(thread_dialog_w,
                                            XmDIALOG_SELECTION_LABEL));
 
     XtUnmanageChild(XmSelectionBoxGetChild(thread_dialog_w,
@@ -2897,7 +2899,7 @@ void SourceView::clear_execution_position()
 }
 
 
-void SourceView::_show_execution_position(const string& file, int line, 
+void SourceView::_show_execution_position(const string& file, int line,
                                           bool silent, bool stopped)
 {
     const bool execution_tab_changed = last_execution_file.empty() ||
@@ -2949,7 +2951,7 @@ void SourceView::show_position(string position, bool silent)
         if (line > 0 && line <= sourcecode.get_num_lines())
         {
             add_position_to_history(file_name, line, false);
-    
+
             Utf8Pos pos = sourcecode.getBytePosOfLine(line);
             int indent = sourcecode.calculate_indent(line);
             SetInsertionPosition(source_text_w, pos + indent, true);
@@ -2976,6 +2978,7 @@ void SourceView::process_info_bp (string& info_output,
     {
     case GDB:
     case BASH:
+    case ZSH:
     case MAKE:
         if (!info_output.contains("Num", 0) &&
             !info_output.contains("No breakpoints", 0))
@@ -3018,6 +3021,7 @@ void SourceView::process_info_line_main(string& info_output)
     switch (gdb->type())
     {
     case BASH:
+    case ZSH:
     case GDB:
     case MAKE:
     case PERL:
@@ -3061,10 +3065,10 @@ void SourceView::check_remainder(string& info_output)
     // Any remaining input is an informative GDB message.
     // Strip newlines around the message and post it.
 
-    while (info_output.length() > 0 && 
+    while (info_output.length() > 0 &&
            info_output[0] == '\n')
         info_output = info_output.after(0);
-    while (info_output.length() > 0 && 
+    while (info_output.length() > 0 &&
            info_output[info_output.length() - 1] == '\n')
         info_output = info_output.before(int(info_output.length() - 1));
 
@@ -3102,7 +3106,7 @@ void SourceView::lookup(string s, bool silent)
         if (!last_execution_file.empty())
         {
             // Show last execution position
-            _show_execution_position(last_execution_file, 
+            _show_execution_position(last_execution_file,
                                      last_execution_line,
                                      silent, false);
         }
@@ -3150,8 +3154,9 @@ void SourceView::lookup(string s, bool silent)
                 gdb_command(c);
                 break;
             }
-                
+
             case BASH:
+            case ZSH:
             case MAKE:
             case PERL:
                 show_position(full_path(sourcecode.get_filename())
@@ -3164,7 +3169,7 @@ void SourceView::lookup(string s, bool silent)
         else
         {
             if (!silent)
-                post_error("No line " 
+                post_error("No line "
                            + itostring(line) + " in current source.",
                            "no_such_line_error", source_text_w);
         }
@@ -3186,7 +3191,7 @@ void SourceView::lookup(string s, bool silent)
             }
 
             if (bp == 0 && !silent)
-                post_error("No breakpoint number " + itostring(nr) + ".", 
+                post_error("No breakpoint number " + itostring(nr) + ".",
                            "no_such_breakpoint_error", source_text_w);
         }
     }
@@ -3215,6 +3220,7 @@ void SourceView::lookup(string s, bool silent)
         }
 
         case BASH:
+        case ZSH:
         case PERL:
         {
             Command c("l " + s);
@@ -3226,7 +3232,7 @@ void SourceView::lookup(string s, bool silent)
         }
 
         case MAKE: break;  // Not implimented yet.
-          
+
         case DEBUGGER_INVALID:
             break;
         }
@@ -3251,21 +3257,21 @@ void SourceView::add_current_to_history()
 
     // Get position in source code
     pos = XmhColorTextViewGetInsertionPosition(source_text_w);
-    pos_found = get_line_of_pos(source_text_w, pos, line_nr, address, 
+    pos_found = get_line_of_pos(source_text_w, pos, line_nr, address,
                                 in_text, bp_nr);
     if (pos_found)
         add_position_to_history(sourcecode.current_source_name(), line_nr, false);
 
     // Get position in machine code
     pos = XmhColorTextViewGetInsertionPosition(code_text_w);
-    pos_found = get_line_of_pos(code_text_w, pos, line_nr, address, 
+    pos_found = get_line_of_pos(code_text_w, pos, line_nr, address,
                                 in_text, bp_nr);
     if (pos_found && !address.empty())
         undo_buffer.add_address(address, false);
 }
 
 // Add position to history
-void SourceView::add_position_to_history(const string& file_name, int line, 
+void SourceView::add_position_to_history(const string& file_name, int line,
                                          bool stopped)
 {
     string source_name = file_name;
@@ -3277,6 +3283,7 @@ void SourceView::add_position_to_history(const string& file_name, int line,
         break;
 
     case BASH:
+    case ZSH:
     case MAKE:
     case PERL:
     case DEBUGGER_INVALID:
@@ -3288,7 +3295,7 @@ void SourceView::add_position_to_history(const string& file_name, int line,
 }
 
 // Lookup entry from position history
-void SourceView::goto_entry(const string& file_name, int line, 
+void SourceView::goto_entry(const string& file_name, int line,
                             const string& address, bool exec_pos)
 {
 #if 0
@@ -3341,8 +3348,8 @@ void SourceView::goto_entry(const string& file_name, int line,
     if (!address.empty())
     {
         // Lookup address
-        show_pc(address, 
-                (exec_pos || address == last_execution_pc) ? 
+        show_pc(address,
+                (exec_pos || address == last_execution_pc) ?
                 XmHIGHLIGHT_SELECTED : XmHIGHLIGHT_NORMAL);
     }
 }
@@ -3374,6 +3381,7 @@ void SourceView::process_pwd(string& pwd_output)
         switch (gdb->type())
         {
         case BASH:              // 'Working directory PATH.'
+        case ZSH:              // 'Working directory PATH.'
         case GDB:
         case MAKE:
             if (pwd.contains("Working directory", 0))
@@ -3592,7 +3600,7 @@ void SourceView::setSelection(XtPointer client_data, XtIntervalId *)
     set_source_argCB(w, XtPointer(false), 0);
 }
 
-void SourceView::startSelectWordAct (Widget text_w, XEvent* e, 
+void SourceView::startSelectWordAct (Widget text_w, XEvent* e,
                                      String *params, Cardinal *num_params)
 {
     XtCallActionProc(text_w, "grab-focus", e, params, *num_params);
@@ -3611,11 +3619,11 @@ void SourceView::startSelectWordAct (Widget text_w, XEvent* e,
     selection_endpos   = endpos;
     selection_time     = time(e);
 
-    XtAppAddTimeOut(XtWidgetToApplicationContext(text_w), 0, setSelection, 
+    XtAppAddTimeOut(XtWidgetToApplicationContext(text_w), 0, setSelection,
                     (XtPointer)text_w);
 }
 
-void SourceView::endSelectWordAct (Widget text_w, XEvent* e, 
+void SourceView::endSelectWordAct (Widget text_w, XEvent* e,
                                    String *params, Cardinal *num_params)
 {
     selection_click = false;
@@ -3657,8 +3665,8 @@ void SourceView::translate_glyph_pos(Widget glyph, Widget text, int& x, int& y)
 {
     int dest_x, dest_y;
     Window child;
-    XTranslateCoordinates(XtDisplay(glyph), 
-                          XtWindow(glyph), XtWindow(XtParent(text)), 
+    XTranslateCoordinates(XtDisplay(glyph),
+                          XtWindow(glyph), XtWindow(XtParent(text)),
                           x, y, &dest_x, &dest_y, &child);
 
     x = dest_x;
@@ -3769,8 +3777,8 @@ void SourceView::srcpopupAct (Widget w, XEvent* e, String *, Cardinal *)
         XmMenuPosition(bp_popup_w, event);
         XtManageChild(bp_popup_w);
     }
-    else if (pos_found 
-             && (line_nr > 0 || !address.empty()) 
+    else if (pos_found
+             && (line_nr > 0 || !address.empty())
              && (!in_text || right_of_text))
     {
         // Create popup menu for selected line
@@ -3782,10 +3790,10 @@ void SourceView::srcpopupAct (Widget w, XEvent* e, String *, Cardinal *)
             MMaddHelpCallback(line_popup, ImmediateHelpCB);
             InstallButtonTips(line_popup_w);
 
-            set_sensitive(line_popup[LineItms::SetTempBP].widget, 
+            set_sensitive(line_popup[LineItms::SetTempBP].widget,
                            gdb->has_temporary_breakpoints());
             set_sensitive(line_popup[LineItms::SetPC].widget,
-                           gdb->has_jump_command() || 
+                           gdb->has_jump_command() ||
                            gdb->has_assign_command());
         }
 
@@ -3812,7 +3820,7 @@ void SourceView::srcpopupAct (Widget w, XEvent* e, String *, Cardinal *)
         shorten(current_arg, max_popup_expr_length);
         string current_ref_arg = deref(current_arg);
 
-        Widget text_popup_w = 
+        Widget text_popup_w =
             MMcreatePopupMenu(text_w, "text_popup", text_popup);
         MMaddCallbacks(text_popup, XtPointer(&word));
         MMaddHelpCallback(text_popup, ImmediateHelpCB);
@@ -3856,7 +3864,7 @@ void SourceView::srcpopupAct (Widget w, XEvent* e, String *, Cardinal *)
 }
 
 
-void SourceView::doubleClickAct(Widget w, XEvent *e, String *params, 
+void SourceView::doubleClickAct(Widget w, XEvent *e, String *params,
                                 Cardinal *num_params)
 {
     if (e->type != ButtonPress && e->type != ButtonRelease)
@@ -3888,9 +3896,9 @@ void SourceView::doubleClickAct(Widget w, XEvent *e, String *params,
         Time selection_time = time(e);
         static Time last_selection_time = 0;
 
-        bool double_click = 
+        bool double_click =
             last_selection_time != 0 &&
-            (Time(selection_time - last_selection_time) <= 
+            (Time(selection_time - last_selection_time) <=
              Time(XtGetMultiClickTime(XtDisplay(text_w))));
 
         if (double_click)
@@ -4041,7 +4049,7 @@ void SourceView::NewBreakpointCB(Widget w, XtPointer, XtPointer)
                                              args, arg));
         Delay::register_shell(dialog);
 
-        XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+        XtUnmanageChild(XmSelectionBoxGetChild(dialog,
                                                XmDIALOG_SELECTION_LABEL));
         XtUnmanageChild(XmSelectionBoxGetChild(dialog, XmDIALOG_TEXT));
 
@@ -4059,9 +4067,9 @@ void SourceView::NewBreakpointCB(Widget w, XtPointer, XtPointer)
         Widget text = CreateComboBox(box, "text", args, arg);
         tie_combo_box_to_history(text, break_history_filter);
 
-        XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 
+        XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB,
                       XtPointer(0));
-        XtAddCallback(dialog, XmNokCallback, NewBreakpointDCB, 
+        XtAddCallback(dialog, XmNokCallback, NewBreakpointDCB,
                       XtPointer(text));
     }
 
@@ -4070,10 +4078,10 @@ void SourceView::NewBreakpointCB(Widget w, XtPointer, XtPointer)
 
 WatchMode SourceView::selected_watch_mode = WATCH_CHANGE;
 
-void SourceView::SetWatchModeCB(Widget, XtPointer client_data, 
+void SourceView::SetWatchModeCB(Widget, XtPointer client_data,
                                 XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *info = 
+    XmToggleButtonCallbackStruct *info =
         (XmToggleButtonCallbackStruct *)call_data;
 
     if (info->set)
@@ -4103,16 +4111,16 @@ void SourceView::NewWatchpointCB(Widget w, XtPointer, XtPointer)
 
         static MMDesc wp_modes[] =
         {
-            { "cwatch",  MMPush, { SetWatchModeCB, XtPointer(WATCH_CHANGE) }, 
+            { "cwatch",  MMPush, { SetWatchModeCB, XtPointer(WATCH_CHANGE) },
               0, &cwatch_w, 0, 0 },
-            { "rwatch",  MMPush, { SetWatchModeCB, XtPointer(WATCH_READ) }, 
+            { "rwatch",  MMPush, { SetWatchModeCB, XtPointer(WATCH_READ) },
               0, &rwatch_w, 0, 0 },
             { "awatch", MMPush, { SetWatchModeCB, XtPointer(WATCH_ACCESS)},
               0, &awatch_w, 0, 0 },
             MMEnd
         };
 
-        static MMDesc wp_menu[] = 
+        static MMDesc wp_menu[] =
         {
             { "set",      MMLabel, MMNoCB, 0, 0, 0, 0 },
             { "method",   MMOptionMenu, MMNoCB, wp_modes, 0, 0, 0 },
@@ -4127,7 +4135,7 @@ void SourceView::NewWatchpointCB(Widget w, XtPointer, XtPointer)
                                              args, arg));
         Delay::register_shell(dialog);
 
-        XtUnmanageChild(XmSelectionBoxGetChild(dialog, 
+        XtUnmanageChild(XmSelectionBoxGetChild(dialog,
                                                XmDIALOG_SELECTION_LABEL));
         XtUnmanageChild(XmSelectionBoxGetChild(dialog, XmDIALOG_TEXT));
 
@@ -4150,24 +4158,24 @@ void SourceView::NewWatchpointCB(Widget w, XtPointer, XtPointer)
         MMaddCallbacks(wp_menu);
         MMaddHelpCallback(wp_menu, ImmediateHelpCB);
 
-        set_sensitive(cwatch_w, (gdb->has_watch_command() & WATCH_CHANGE) 
+        set_sensitive(cwatch_w, (gdb->has_watch_command() & WATCH_CHANGE)
                        == WATCH_CHANGE);
-        set_sensitive(rwatch_w, (gdb->has_watch_command() & WATCH_READ) 
+        set_sensitive(rwatch_w, (gdb->has_watch_command() & WATCH_READ)
                        == WATCH_READ);
-        set_sensitive(awatch_w, (gdb->has_watch_command() & WATCH_ACCESS) 
+        set_sensitive(awatch_w, (gdb->has_watch_command() & WATCH_ACCESS)
                        == WATCH_ACCESS);
 
         // Initialize: use CWATCH as default menu item
-        XtCallActionProc(cwatch_w, "ArmAndActivate", 
+        XtCallActionProc(cwatch_w, "ArmAndActivate",
                          (XEvent *)0, (String *)0, 0);
 
         arg = 0;
         Widget text = CreateComboBox(box, "text", args, arg);
         tie_combo_box_to_history(text, watch_history_filter);
 
-        XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB, 
+        XtAddCallback(dialog, XmNhelpCallback, ImmediateHelpCB,
                       XtPointer(0));
-        XtAddCallback(dialog, XmNokCallback, NewWatchpointDCB, 
+        XtAddCallback(dialog, XmNokCallback, NewWatchpointDCB,
                       XtPointer(text));
 
     }
@@ -4239,10 +4247,10 @@ private:
 
 BreakpointPropertiesInfo *BreakpointPropertiesInfo::all = 0;
 
-void SourceView::DeleteInfoCB(Widget, XtPointer client_data, 
+void SourceView::DeleteInfoCB(Widget, XtPointer client_data,
                               XtPointer call_data)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     gdb->removeHandler(Recording, RecordingHP, (void *)info);
@@ -4520,6 +4528,7 @@ static string cond_filter(const string& cmd)
         break;
 
     case BASH:
+    case ZSH:
     case MAKE:
     case PERL:
     {
@@ -4555,8 +4564,8 @@ void SourceView::getBreakpointNumbers(std::vector<int>& breakpoint_nrs)
 
 
 // Edit breakpoint properties
-void SourceView::EditBreakpointPropertiesCB(Widget, 
-                                            XtPointer client_data, 
+void SourceView::EditBreakpointPropertiesCB(Widget,
+                                            XtPointer client_data,
                                             XtPointer)
 {
     std::vector<int> breakpoint_nrs;
@@ -4591,7 +4600,7 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
     Arg args[10];
     int arg = 0;
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    info->dialog = 
+    info->dialog =
         verify(XmCreatePromptDialog(source_text_w,
                                     XMST("breakpoint_properties"),
                                     args, arg));
@@ -4605,7 +4614,7 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
     // Remove old prompt
     Widget text = XmSelectionBoxGetChild(info->dialog, XmDIALOG_TEXT);
     XtUnmanageChild(text);
-    Widget old_label = 
+    Widget old_label =
         XmSelectionBoxGetChild(info->dialog, XmDIALOG_SELECTION_LABEL);
     XtUnmanageChild(old_label);
 
@@ -4614,18 +4623,18 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
     MMDesc commands_menu[] =
     {
         { "record", MMPush,
-          { RecordBreakpointCommandsCB, XtPointer(info) }, 
+          { RecordBreakpointCommandsCB, XtPointer(info) },
           0, &info->record, 0, 0 },
         { "end",    MMPush | MMInsensitive,
-          { EndBreakpointCommandsCB, XtPointer(info) }, 
+          { EndBreakpointCommandsCB, XtPointer(info) },
           0, &info->end, 0, 0 },
         { "edit",   MMPush | MMInsensitive,
-          { EditBreakpointCommandsCB, XtPointer(info) }, 
+          { EditBreakpointCommandsCB, XtPointer(info) },
           0, &info->edit, 0, 0 },
         MMEnd
     };
 
-    MMDesc enabled_menu[] = 
+    MMDesc enabled_menu[] =
     {
         { "lookup",    MMFlatPush,
           { LookupBreakpointCB,    XtPointer(info) }, 0, &info->lookup, 0, 0 },
@@ -4643,14 +4652,14 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
     };
 
 
-    MMDesc panel_menu[] = 
+    MMDesc panel_menu[] =
     {
         { "title", MMButtonPanel, MMNoCB, enabled_menu, 0, 0, 0 },
         { "condition", MMComboBox,
-          { SetBreakpointConditionCB, XtPointer(info) }, 
+          { SetBreakpointConditionCB, XtPointer(info) },
           0, &info->condition, 0, 0 },
         { "ignore", MMSpinBox,
-          { SetBreakpointIgnoreCountCB, XtPointer(info) }, 
+          { SetBreakpointIgnoreCountCB, XtPointer(info) },
           0, &info->ignore, 0, 0 },
         { "commands", MMButtonPanel, MMNoCB, commands_menu, 0, 0, 0 },
         MMEnd
@@ -4670,10 +4679,10 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
 
     Widget buttons = XtParent(info->lookup);
     XtVaSetValues(buttons,
-                  XmNmarginWidth,     0, 
-                  XmNmarginHeight,    0, 
+                  XmNmarginWidth,     0,
+                  XmNmarginHeight,    0,
                   XmNborderWidth,     0,
-                  XmNshadowThickness, 0, 
+                  XmNshadowThickness, 0,
                   XmNspacing,         0,
                   XtPointer(0));
 
@@ -4703,7 +4712,7 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
     XtAddCallback(info->dialog, XmNcancelCallback,
                   UnmanageThisCB, XtPointer(info->dialog));
 
-    XtAddCallback(info->dialog, XmNhelpCallback,    
+    XtAddCallback(info->dialog, XmNhelpCallback,
                   ImmediateHelpCB, XtPointer(0));
 
     XtAddCallback(info->dialog, XmNunmapCallback,
@@ -4719,7 +4728,7 @@ void SourceView::edit_bps(std::vector<int>& breakpoint_nrs)
 
 // Set breakpoint condition
 void SourceView::SetBreakpointConditionCB(Widget,
-                                          XtPointer client_data, 
+                                          XtPointer client_data,
                                           XtPointer call_data)
 {
     XmAnyCallbackStruct *cbs = (XmAnyCallbackStruct *)call_data;
@@ -4741,7 +4750,7 @@ void SourceView::SetBreakpointConditionCB(Widget,
         return;                        // Value changed
     }
 
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     String cond = XmTextFieldGetString(info->condition);
@@ -4751,10 +4760,10 @@ void SourceView::SetBreakpointConditionCB(Widget,
 
 // Apply all property changes
 void SourceView::ApplyBreakpointPropertiesCB(Widget w,
-                                            XtPointer client_data, 
+                                            XtPointer client_data,
                                             XtPointer call_data)
-{ 
-    BreakpointPropertiesInfo *info = 
+{
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     // End recording
@@ -4775,11 +4784,11 @@ void SourceView::ApplyBreakpointPropertiesCB(Widget w,
 
 // Set breakpoint ignore count
 void SourceView::SetBreakpointIgnoreCountCB(Widget w,
-                                            XtPointer client_data, 
+                                            XtPointer client_data,
                                             XtPointer call_data)
 {
     XmAnyCallbackStruct *cbs = (XmAnyCallbackStruct *)call_data;
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     if (info->spin_locked)
@@ -4797,16 +4806,16 @@ void SourceView::SetBreakpointIgnoreCountCB(Widget w,
 
     info->timer = XtAppAddTimeOut(XtWidgetToApplicationContext(w),
                                   delay,
-                                  SetBreakpointIgnoreCountNowCB, 
+                                  SetBreakpointIgnoreCountNowCB,
                                   client_data);
 }
 
-void SourceView::SetBreakpointIgnoreCountNowCB(XtPointer client_data, 
+void SourceView::SetBreakpointIgnoreCountNowCB(XtPointer client_data,
                                                XtIntervalId *id)
 {
     CommandGroup cg;
 
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     assert (info->timer == *id);
@@ -4841,10 +4850,10 @@ void SourceView::SetBreakpointIgnoreCountNowCB(XtPointer client_data,
 
 
 // Make breakpoint temporary
-void SourceView::MakeBreakpointsTempCB(Widget, XtPointer client_data, 
+void SourceView::MakeBreakpointsTempCB(Widget, XtPointer client_data,
                                        XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     gdb_command("enable delete " + BP::numbers(info->nrs));
@@ -4855,7 +4864,7 @@ void SourceView::MakeBreakpointsTempCB(Widget, XtPointer client_data,
 void SourceView::DeleteBreakpointsCB(Widget, XtPointer client_data,
                                      XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     BP::remove(info->nrs);
@@ -4865,7 +4874,7 @@ void SourceView::DeleteBreakpointsCB(Widget, XtPointer client_data,
 void SourceView::EnableBreakpointsCB(Widget, XtPointer client_data,
                                      XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     BP::enable(info->nrs);
@@ -4874,7 +4883,7 @@ void SourceView::EnableBreakpointsCB(Widget, XtPointer client_data,
 // Disable Breakpoints
 void SourceView::DisableBreakpointsCB(Widget, XtPointer client_data, XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     BP::disable(info->nrs);
@@ -4882,10 +4891,10 @@ void SourceView::DisableBreakpointsCB(Widget, XtPointer client_data, XtPointer)
 
 // Record breakpoint commands
 void SourceView::RecordBreakpointCommandsCB(Widget,
-                                            XtPointer client_data, 
+                                            XtPointer client_data,
                                             XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     gdb->removeHandler(Recording, RecordingHP, (void *)info);
@@ -4923,7 +4932,7 @@ void SourceView::RefreshBreakpointsHP(Agent *, void *, void *call_data)
 // Log recording state
 void SourceView::RecordingHP(Agent *, void *client_data, void *call_data)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
     bool recording = bool(call_data);
 
@@ -4952,10 +4961,10 @@ void SourceView::RecordingHP(Agent *, void *client_data, void *call_data)
 
 // Edit breakpoint commands
 void SourceView::EditBreakpointCommandsCB(Widget,
-                                          XtPointer client_data, 
+                                          XtPointer client_data,
                                           XtPointer)
 {
-    BreakpointPropertiesInfo *info = 
+    BreakpointPropertiesInfo *info =
         (BreakpointPropertiesInfo *)client_data;
 
     if (XtIsManaged(XtParent(info->editor)))
@@ -5044,7 +5053,7 @@ void SourceView::LookupBreakpointCB(Widget, XtPointer client_data, XtPointer)
     }
     else
     {
-        BreakpointPropertiesInfo *info = 
+        BreakpointPropertiesInfo *info =
             (BreakpointPropertiesInfo *)client_data;
         breakpoint_nrs = info->nrs;
     }
@@ -5082,7 +5091,7 @@ void SourceView::PrintWatchpointCB(Widget, XtPointer client_data, XtPointer)
     }
     else
     {
-        BreakpointPropertiesInfo *info = 
+        BreakpointPropertiesInfo *info =
             (BreakpointPropertiesInfo *)client_data;
         breakpoint_nrs = info->nrs;
     }
@@ -5130,7 +5139,7 @@ void SourceView::process_breakpoints(string& info_breakpoints_output)
     delete[] selected;
 }
 
-void SourceView::UpdateBreakpointButtonsCB(Widget, XtPointer, 
+void SourceView::UpdateBreakpointButtonsCB(Widget, XtPointer,
                                            XtPointer call_data)
 {
     (void) call_data;                // Use it
@@ -5165,7 +5174,7 @@ void SourceView::UpdateBreakpointButtonsCB(Widget, XtPointer,
     // Update buttons
     set_sensitive(bp_area[BPButtons::NewWP].widget, gdb->has_watch_command());
     set_sensitive(bp_area[BPButtons::Lookup].widget, selected == 1);
-    set_sensitive(bp_area[BPButtons::Print].widget, 
+    set_sensitive(bp_area[BPButtons::Print].widget,
                    selected == 1 && selected_bp->type() == WATCHPOINT);
     set_sensitive(bp_area[BPButtons::Enable].widget,
                    gdb->can_enable() && selected_disabled > 0);
@@ -5208,12 +5217,13 @@ void SourceView::SelectFrameCB (Widget w, XtPointer, XtPointer call_data)
     switch (gdb->type())
     {
     case BASH:
+    case ZSH:
     case GDB:
     case MAKE:
         // GDB frame output is caught by our routines.
         gdb_command(gdb->frame_command(count - cbs->item_position));
         break;
-    
+
     case PERL:
         if (gdb->has_frame_command())
         {
@@ -5350,7 +5360,7 @@ void SourceView::showing_earlier_state(bool set)
 // Process `frame' (or `up'/`down') output
 void SourceView::process_frame(string& frame_output)
 {
-    if (!frame_output.empty() 
+    if (!frame_output.empty()
         && (frame_output[0] == '#' || gdb->type() != GDB))
     {
         string frame_nr;
@@ -5362,6 +5372,7 @@ void SourceView::process_frame(string& frame_output)
             break;
 
         case BASH:
+        case ZSH:
         case MAKE:
             // `->1 in file ...': skip the frame marker
             frame_nr = frame_output.from(rxint);
@@ -5423,6 +5434,7 @@ void SourceView::process_frame(int frame)
         switch (gdb->type())
         {
         case BASH:
+        case ZSH:
         case GDB:
         case MAKE:
         case PERL:
@@ -5528,13 +5540,13 @@ bool SourceView::thread_required()   { return thread_dialog_popped_up; }
 
 bool SourceView::can_go_up()
 {
-    return !gdb->relative_frame_command(1).empty() && 
+    return !gdb->relative_frame_command(1).empty() &&
         (!where_required() || XtIsSensitive(up_w));
 }
 
 bool SourceView::can_go_down()
 {
-    return !gdb->relative_frame_command(-1).empty() && 
+    return !gdb->relative_frame_command(-1).empty() &&
         (!where_required() || XtIsSensitive(down_w));
 }
 
@@ -5629,7 +5641,7 @@ void SourceView::process_threads(string& threads_output)
 {
     bool valid_threads_output = true;
 
-    if (threads_output == NO_GDB_ANSWER 
+    if (threads_output == NO_GDB_ANSWER
         || threads_output.empty()
         || threads_output.contains("No ", 0)
         || threads_output.matches(rxwhite))
@@ -5666,6 +5678,7 @@ void SourceView::process_threads(string& threads_output)
     }
 
     case BASH:
+    case ZSH:
     case MAKE:
     case PERL:
     {
@@ -5695,6 +5708,7 @@ void SourceView::refresh_threads()
     }
 
     case BASH:
+    case ZSH:
     case MAKE:
     case PERL:
     case DEBUGGER_INVALID:
@@ -5956,7 +5970,7 @@ void SourceView::map_glyph(Widget& glyph, Position x, Position y)
     Dimension glyph_height        = 0;
     Dimension glyph_width         = 0;
     int old_x                     = 0;
-    int old_y                     = 0; 
+    int old_y                     = 0;
     XtVaGetValues(glyph,
                   XmNheight,             &glyph_height,
                   XmNwidth,              &glyph_width,
@@ -5974,7 +5988,7 @@ void SourceView::map_glyph(Widget& glyph, Position x, Position y)
     {
         if (change_glyphs)
         {
-            XtVaSetValues(glyph, XmNleftOffset, x, XmNtopOffset, y, 
+            XtVaSetValues(glyph, XmNleftOffset, x, XmNtopOffset, y,
                           XtPointer(0));
             log_glyph(glyph);
         }
@@ -6022,9 +6036,9 @@ void SourceView::update_glyphs(Widget glyph)
     // with a new call to UpdateGlyphsWorkProc scheduled. This problem
     // was solved by increasing the delay time for the first
     // scheduling to 50ms.
-    // Change 2025: put the glyph update at the end of the Xt event loop (0 ms timeout) 
+    // Change 2025: put the glyph update at the end of the Xt event loop (0 ms timeout)
 
-    update_glyph_id = 
+    update_glyph_id =
         XtAppAddTimeOut(XtWidgetToApplicationContext(source_text_w), 0,
                         UpdateGlyphsWorkProc, XtPointer(&update_glyph_id));
 }
@@ -6084,8 +6098,8 @@ Boolean SourceView::CreateGlyphsWorkProc(XtPointer)
 {
     // In a Form widget, later children are drawn on top of earlier ones.
     // Sign glyphs are added before arrow glyphs, so they appear underneath.
-    // With the newly developed transparent background, this layering produces 
-    // more pleasing visual results. 
+    // With the newly developed transparent background, this layering produces
+    // more pleasing visual results.
     for (int k = 0; k < 2; k++)
     {
         Widget form_w = k ? code_form_w : source_form_w;
@@ -6244,7 +6258,7 @@ bool SourceView::pos_to_xy(Widget text_w, Utf8Pos pos,
     Boolean pos_displayed = XmhColorTextViewPosToXY(text_w, pos, &x, &y);
     Dimension width, height;
     XtVaGetValues(text_w, XmNwidth, &width, XmNheight, &height, XtPointer(0));
-    
+
     if (pos_displayed && (x > width || y > height))
     {
         // Below last displayed position
@@ -6287,7 +6301,7 @@ Widget SourceView::map_stop_at(Widget text_w, Utf8Pos pos,
         else
         {
             // Max number of glyphs exceeded
-            const string msg = "Out of glyphs (used " + 
+            const string msg = "Out of glyphs (used " +
                 itostring(stops.size() - 1) + " of " +
                 itostring(stops.size() - 1) + ")";
 
@@ -6321,7 +6335,7 @@ Widget SourceView::map_arrow_at(Widget text_w, Utf8Pos pos)
     Widget& grey_arrow   = grey_arrows[k];
     Widget& past_arrow   = past_arrows[k];
 
-    while (signal_arrow == 0 || plain_arrow == 0 || 
+    while (signal_arrow == 0 || plain_arrow == 0 ||
            grey_arrow == 0 || past_arrow == 0)
     {
         if (CreateGlyphsWorkProc(0))
@@ -6390,11 +6404,11 @@ Widget SourceView::map_drag_stop_at(Widget text_w, Utf8Pos pos,
         bool cond = (origin != 0 && string(XtName(origin)).contains("cond"));
         bool temp = (origin != 0 && string(XtName(origin)).contains("temp"));
 
-        Widget& drag_stop = 
-            temp ? drag_temps[k] : 
-            cond ? drag_conds[k] : 
+        Widget& drag_stop =
+            temp ? drag_temps[k] :
+            cond ? drag_conds[k] :
             drag_stops[k];
-        
+
         while (drag_stop == 0)
         {
             if (CreateGlyphsWorkProc(0))
@@ -6709,7 +6723,7 @@ MString SourceView::help_on_glyph(Widget glyph, bool detailed)
 }
 
 // Return help on a breakpoint position
-MString SourceView::help_on_pos(Widget w, Utf8Pos pos, 
+MString SourceView::help_on_pos(Widget w, Utf8Pos pos,
                                 Utf8Pos& ref, bool detailed)
 {
     if (w == 0)
@@ -6773,7 +6787,7 @@ MString SourceView::help_on_bp(int bp_nr, bool detailed)
 
 // Glyph drag & drop
 
-Utf8Pos SourceView::glyph_position(Widget glyph, XEvent *e, 
+Utf8Pos SourceView::glyph_position(Widget glyph, XEvent *e,
                                           bool normalize)
 {
     Widget text_w;
@@ -6849,7 +6863,7 @@ Widget SourceView::current_drag_origin     = 0;
 // The breakpoint being dragged, or 0 if execution position
 int    SourceView::current_drag_breakpoint = -1;
 
-void SourceView::dragGlyphAct(Widget glyph, XEvent *e, String *params, 
+void SourceView::dragGlyphAct(Widget glyph, XEvent *e, String *params,
                               Cardinal *num_params)
 {
     if (e->type != ButtonPress && e->type != ButtonRelease)
@@ -6870,7 +6884,7 @@ void SourceView::dragGlyphAct(Widget glyph, XEvent *e, String *params,
     XButtonEvent *event = &e->xbutton;
     translate_glyph_pos(glyph, text_w, event->x, event->y);
     event->window = XtWindow(text_w);
-    XtCallActionProc(text_w, "source-start-select-word", e, 
+    XtCallActionProc(text_w, "source-start-select-word", e,
                      params, *num_params);
 
     // Check for double clicks
@@ -6895,9 +6909,9 @@ void SourceView::dragGlyphAct(Widget glyph, XEvent *e, String *params,
                 return;
             }
         }
-        else if (glyph == drag_stops[k] || 
-                 glyph == drag_conds[k] || 
-                 glyph == drag_temps[k] || 
+        else if (glyph == drag_stops[k] ||
+                 glyph == drag_conds[k] ||
+                 glyph == drag_temps[k] ||
                  glyph == drag_arrows[k])
         {
             // Temp glyph cannot be dragged
@@ -7000,11 +7014,11 @@ void SourceView::dropGlyphAct(Widget glyph, XEvent *e,
 
     int k;
     for (k = 0; k < 2; k++)
-        if (glyph == grey_arrows[k] || 
+        if (glyph == grey_arrows[k] ||
             glyph == past_arrows[k] ||
-            glyph == drag_stops[k] || 
-            glyph == drag_conds[k] || 
-            glyph == drag_temps[k] || 
+            glyph == drag_stops[k] ||
+            glyph == drag_conds[k] ||
+            glyph == drag_temps[k] ||
             glyph == drag_arrows[k])
             return;
 
@@ -7034,7 +7048,7 @@ void SourceView::dropGlyphAct(Widget glyph, XEvent *e,
         address = sourcecode.current_source_name() + ':' + itostring(line_nr);
     }
 
-    // std::clog << "Dropping " << XtName(glyph) << " [" << glyph << "] at " 
+    // std::clog << "Dropping " << XtName(glyph) << " [" << glyph << "] at "
     //      << address << "\n";
 
     string p = "move";
@@ -7459,12 +7473,12 @@ void SourceView::show_pc(const string& pc, bool update,
     Utf8Pos pos = find_pc(pc);
 
     // While PC not found, look for code in cache
-    for (int i = 0; 
-         pos == Utf8Pos(-1) && i < int(code_cache.size()); 
+    for (int i = 0;
+         pos == Utf8Pos(-1) && i < int(code_cache.size());
          i++)
     {
         const CodeCacheEntry& cce = code_cache[i];
-        if (compare_address(pc, cce.start) >= 0 
+        if (compare_address(pc, cce.start) >= 0
             && compare_address(pc, cce.end) <= 0)
         {
             set_code(cce.code, cce.start, cce.end);
@@ -7478,7 +7492,7 @@ void SourceView::show_pc(const string& pc, bool update,
 
         string start = pc;
         string end   = "";
-        if (app_data.max_disassemble > 0 && 
+        if (app_data.max_disassemble > 0 &&
             function_is_larger_than(pc, app_data.max_disassemble))
         {
             // Disassemble only MAX_DISASSEMBLE bytes after PC
@@ -7496,7 +7510,7 @@ void SourceView::show_pc(const string& pc, bool update,
         if (!end.empty())
             msg += " to " + end;
 
-        RefreshDisassembleInfo *info = 
+        RefreshDisassembleInfo *info =
             new RefreshDisassembleInfo(pc, update, msg);
 
         gdb_command(gdb->disassemble_command(start, end),
@@ -7624,6 +7638,7 @@ bool SourceView::get_state(std::ostream& os)
     switch (gdb->type())
     {
     case BASH:
+    case ZSH:
     case GDB:
         os << "info line " << line_of_cursor() << '\n';
         break;
@@ -7668,4 +7683,3 @@ void SourceView::reset()
 {
         BP::reset_all_bps(reset_done);
 }
-

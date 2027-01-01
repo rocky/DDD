@@ -4,23 +4,23 @@
 // Written by Michael J. Eager <eager@gnu.org>
 //
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -31,12 +31,12 @@
 #include "BreakPoint.h"
 #include "Command.h"
 
-// Note:  These target debugger configuration variables are defined 
+// Note:  These target debugger configuration variables are defined
 // here rather than in the class because they are accessed even when
-// they are not in the current target debugger instance, for example, 
-// to set or save init_commands or settings for BASH or DBX during 
+// they are not in the current target debugger instance, for example,
+// to set or save init_commands or settings for BASH or DBX during
 // startup/shutdown.  There can be only a single GDBAgent instance
-// at any time.  
+// at any time.
 
 extern GDBAgent* gdb;
 
@@ -250,6 +250,7 @@ string GDBAgent_GDB::assign_command(const string& var, const string& expr) const
     case LANGUAGE_PERL:
     case LANGUAGE_PHP:
     case LANGUAGE_PYTHON:	// FIXME: vrbl names can conflict with commands
+    case LANGUAGE_ZSH:
     case LANGUAGE_OTHER:
 	cmd += "=";
 	break;
@@ -265,7 +266,7 @@ string GDBAgent_GDB::assign_command(const string& var, const string& expr) const
 }
 
 // Parse breakpoint info response
-void GDBAgent_GDB::parse_break_info (BreakPoint *bp, string &info) 
+void GDBAgent_GDB::parse_break_info (BreakPoint *bp, string &info)
 {
     // Actual parsing code is in BreakPoint
     bp->process_gdb (info);

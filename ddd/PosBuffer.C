@@ -6,25 +6,25 @@
 // Copyright (C) 2003, 2005, 2008 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -159,6 +159,7 @@ void PosBuffer::filter (string& answer)
     // Check program state
     switch (gdb->type())
     {
+    case ZSH:
     case BASH:
     {
  	if (has_prefix(answer, "Reading "))
@@ -227,7 +228,7 @@ void PosBuffer::filter (string& answer)
 	int j = i;
 	while (j > 0 && answer[j - 1] != '\n')
 	    j--;
-	
+
 #if RUNTIME_REGEX
 	static regex rxterminated("([Tt]he )?[Pp]rogram "
 				  "(exited|terminated"
@@ -237,7 +238,7 @@ void PosBuffer::filter (string& answer)
 	    terminated = true;
     }
 
-    if (answer.contains("no active process") 
+    if (answer.contains("no active process")
 	|| answer.contains("execution completed")
 	|| answer.contains("application exited"))
 	terminated = true;
@@ -271,7 +272,7 @@ void PosBuffer::filter (string& answer)
 	    string cmd = answer.from(index);
 	    if (cmd.contains('\n'))
 		cmd = cmd.through('\n');
-	    answer = 
+	    answer =
 		answer.before(index) + answer.from(int(index + cmd.length()));
 	    cmd = cmd.after(pfx);
 	    auto_cmd_buffer += cmd;
@@ -308,7 +309,7 @@ void PosBuffer::filter (string& answer)
 	case BASH:
 	    filter_bash(answer);
 	    break;
-	
+
 	case GDB:
 	    filter_gdb(answer);
 	    break;
@@ -319,6 +320,10 @@ void PosBuffer::filter (string& answer)
 
 	case PERL:
 	    filter_perl(answer);
+	    break;
+
+	case ZSH:
+	    filter_bash(answer);
 	    break;
 
         case DEBUGGER_INVALID:
@@ -336,8 +341,8 @@ void PosBuffer::filter_bash(string& answer)
 {
     // Check for regular source info
     int index1 = answer.index ("\032\032");
-	    
-    if (index1 < 0) 
+
+    if (index1 < 0)
     {
 	int index_p = answer.index ("\032");
 	if (index_p >= 0 && index_p == int(answer.length()) - 1)
@@ -353,7 +358,7 @@ void PosBuffer::filter_bash(string& answer)
     {
 	// ANSWER contains position info
 	int index2 = answer.index("\n", index1);
-	    
+
 	if (index2 == -1)
 	{
 	    // Position info is incomplete
@@ -365,7 +370,7 @@ void PosBuffer::filter_bash(string& answer)
 	else
 	{
 	    assert (index1 < index2);
-	    
+
 	    // Position info is complete
 	    already_read = PosComplete;
 	    pos_buffer = answer.at(index1 + 2, index2 - (index1 + 2));
@@ -385,7 +390,7 @@ void PosBuffer::filter_bash(string& answer)
 	    if (line.contains('\n'))
 		line = line.before('\n');
 	    strip_trailing_space(line);
-		    
+
 #if RUNTIME_REGEX
 	    static regex rxbashpos("[(][^:]*:[1-9][0-9]*[)]:");
 #endif
@@ -434,23 +439,23 @@ void PosBuffer::filter_gdb(string& answer)
 	{
 	    int addr_index = answer.index('=');
 	    fetch_address(answer, addr_index, pc_buffer);
-		    
+
 	    // Strip this line from ANSWER
 	    int end_line = answer.index('\n', pc_index);
 	    int start_line = pc_index;
-	    while (start_line > 0 
+	    while (start_line > 0
 		   && answer[start_line - 1] != '\n')
 		start_line--;
-		    
+
 	    if (end_line < 0)
 		answer.from(start_line) = "";
 	    else
-		answer.at(start_line, end_line - start_line + 1) 
+		answer.at(start_line, end_line - start_line + 1)
 		    = "";
 	}
     }
-	    
-    if ((check_pc && pc_buffer.empty()) || 
+
+    if ((check_pc && pc_buffer.empty()) ||
 	(check_func && func_buffer.empty()))
     {
 	// `Breakpoint N, ADDRESS in FUNCTION (ARGS...)'
@@ -467,8 +472,8 @@ void PosBuffer::filter_gdb(string& answer)
 	    fetch_in_function(answer, pc_index, func_buffer);
 	}
     }
-	    
-    if ((check_pc && pc_buffer.empty()) || 
+
+    if ((check_pc && pc_buffer.empty()) ||
 	(check_func && func_buffer.empty()))
     {
 	// `#FRAME ADDRESS in FUNCTION (ARGS...)'
@@ -480,16 +485,16 @@ void PosBuffer::filter_gdb(string& answer)
 	    fetch_in_function(answer, pc_index, func_buffer);
 	}
     }
-	    
-    if ((check_pc && pc_buffer.empty()) || 
+
+    if ((check_pc && pc_buffer.empty()) ||
 	(check_func && func_buffer.empty()))
     {
-	// `No line number available for 
+	// `No line number available for
 	// address ADDRESS <FUNCTION>'
 #if RUNTIME_REGEX
 	static regex rxaddr("address  *" RXADDRESS);
 #endif
-		
+
 	int pc_index = index(answer, rxaddr, "address ");
 	if (pc_index >= 0)
 	{
@@ -513,7 +518,7 @@ void PosBuffer::filter_gdb(string& answer)
 	static regex rxaddress_in(RXADDRESS " in ");
 #endif
 	int pc_index = -1;
-	if (is_address_start(answer[0]) 
+	if (is_address_start(answer[0])
 	    && answer.contains(rxaddress_in, 0))
 	{
 	    pc_index = 0;
@@ -525,7 +530,7 @@ void PosBuffer::filter_gdb(string& answer)
 #endif
 	    pc_index = index(answer, rxnladdress_in, "\n");
 	}
-		
+
 	if (pc_index >= 0)
 	{
 	    fetch_address(answer, pc_index, pc_buffer);
@@ -567,7 +572,7 @@ void PosBuffer::filter_gdb(string& answer)
 	int at_index = answer.index(" at ");
 	if (at_index > 0)
 	{
-	    int nl_index = 
+	    int nl_index =
 		answer.index('\n', at_index - answer.length() - 1) + 1;
 	    fetch_function(answer, nl_index, func_buffer);
 
@@ -585,15 +590,15 @@ void PosBuffer::filter_gdb(string& answer)
 		already_read = PosComplete;
 		return;
 	    }
-		
+
 	}
     }
-	    
+
     // Look for regular source info
     // (GDB's annotations are prefixed with "^Z^Z")
     int index1 = answer.index ("\032\032");
-	    
-    if (index1 < 0) 
+
+    if (index1 < 0)
     {
 	int index_p = answer.index ("\032");
 	if (index_p >= 0 && index_p == int(answer.length()) - 1)
@@ -604,7 +609,7 @@ void PosBuffer::filter_gdb(string& answer)
 	    already_read = PosPart;
 	    return;
 	}
-		
+
 	// Handle erroneous `info line' output like
 	// `Line number 10 is out of range for "t1.f".'
 	// At least get the file name.
@@ -638,14 +643,14 @@ void PosBuffer::filter_gdb(string& answer)
 	    }
 	}
 	// Try FUNCTION (ARGS...) at FILE:POS
-	// here to properly handle up/down commands 
+	// here to properly handle up/down commands
 	int at_index = answer.index(" at ");
 	int br_index = answer.index("Break");
         int fi_index = answer.index(" file ");
         int te_index = answer.index("Temporary");
 	if ( (at_index > 0) && (br_index < 0) && (fi_index < 0) && (te_index < 0))
 	{
-	    int nl_index = 
+	    int nl_index =
 		answer.index('\n', at_index - answer.length() - 1) + 1;
 	    fetch_function(answer, nl_index, func_buffer);
 
@@ -658,13 +663,13 @@ void PosBuffer::filter_gdb(string& answer)
 		already_read = PosComplete;
 		return;
 	    }
-		
+
 	}
-	
+
 	// Nothing found
 	return;
     }
-	    
+
     // ANSWER contains position info
     int index2 = answer.index ("\n", index1);
 
@@ -703,8 +708,8 @@ void PosBuffer::filter_make(string& answer)
 {
     // Check for regular source info
     int index1 = answer.index ("\032\032");
-	    
-    if (index1 < 0) 
+
+    if (index1 < 0)
     {
 	int index_p = answer.index ("\032");
 	if (index_p >= 0 && index_p == int(answer.length()) - 1)
@@ -720,7 +725,7 @@ void PosBuffer::filter_make(string& answer)
     {
 	// ANSWER contains position info
 	int index2 = answer.index("\n", index1);
-	    
+
 	if (index2 == -1)
 	{
 	    // Position info is incomplete
@@ -732,7 +737,7 @@ void PosBuffer::filter_make(string& answer)
 	else
 	{
 	    assert (index1 < index2);
-	    
+
 	    // Position info is complete
 	    already_read = PosComplete;
 	    pos_buffer = answer.at(index1 + 2, index2 - (index1 + 2));
@@ -752,7 +757,7 @@ void PosBuffer::filter_make(string& answer)
 	    if (line.contains('\n'))
 		line = line.before('\n');
 	    strip_trailing_space(line);
-		    
+
 #if RUNTIME_REGEX
 	    static regex rxmakepos("(<-|->|\\+\\+|--)?[ \t]*[(][^:]*:[1-9][0-9]*[)].*");
 #endif
@@ -787,8 +792,8 @@ void PosBuffer::filter_perl(string& answer)
 {
     // Check for regular source info
     int index1 = answer.index ("\032\032");
-	    
-    if (index1 < 0) 
+
+    if (index1 < 0)
     {
 	int index_p = answer.index ("\032");
 	if (index_p >= 0 && index_p == int(answer.length()) - 1)
@@ -804,7 +809,7 @@ void PosBuffer::filter_perl(string& answer)
     {
 	// ANSWER contains position info
 	int index2 = answer.index("\n", index1);
-	    
+
 	if (index2 == -1)
 	{
 	    // Position info is incomplete
@@ -816,7 +821,7 @@ void PosBuffer::filter_perl(string& answer)
 	else
 	{
 	    assert (index1 < index2);
-	    
+
 	    // Position info is complete
 	    already_read = PosComplete;
 	    pos_buffer = answer.at(index1 + 2, index2 - (index1 + 2));
@@ -836,7 +841,7 @@ void PosBuffer::filter_perl(string& answer)
 	    if (line.contains('\n'))
 		line = line.before('\n');
 	    strip_trailing_space(line);
-		    
+
 #if RUNTIME_REGEX
 	    static regex rxperlpos("[^(]*::[^(]*[(][^:]*:[1-9][0-9]*[)]:");
 #endif
@@ -869,7 +874,7 @@ void PosBuffer::filter_perl(string& answer)
 
 string PosBuffer::answer_ended ()
 {
-    switch (already_read) 
+    switch (already_read)
     {
     case Null:
     {

@@ -6,25 +6,25 @@
 // Copyright (C) 2001-2025 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -84,6 +84,7 @@ char comm_manager_rcsid[] =
 
 extern char *GDBAgent_BASH_settings;
 extern char *GDBAgent_PERL_settings;
+extern char *GDBAgent_ZSH_settings;
 
 //-----------------------------------------------------------------------------
 // Data
@@ -133,12 +134,13 @@ public:
     string      init_perl;	  // Perl restart commands
     string      init_bash;	  // Bash restart commands
     string      init_make;	  // Make restart commands
+    string      init_zsh;	  // Zsh restart commands
 
     XtIntervalId position_timer;  // Still waiting for partial position
     XtIntervalId display_timer;   // Still waiting for partial display
 
 private:
-    static void clear_origin(Widget w, XtPointer client_data, 
+    static void clear_origin(Widget w, XtPointer client_data,
 			     XtPointer call_data);
 
 public:
@@ -330,8 +332,8 @@ static void start_done()
 {
     // One last command to clear the delay, set up breakpoints and
     // issue prompt
-    if (gdb->type() == BASH) return;
-  
+    if ((gdb->type() == BASH) || (gdb->type() == ZSH)) return;
+
     Command c("# reset");
     c.priority = COMMAND_PRIORITY_INIT;
     c.echo     = false;
@@ -414,6 +416,7 @@ void start_gdb()
 	break;
 
     case BASH:
+    case ZSH:
     case PERL:
 	// All of these start immediately with execution.
 	cmd_data->new_exec_pos = true;
@@ -487,7 +490,7 @@ static void SourceDoneCB(const string& answer, void *qu_data)
 }
 
 // Enqueue init commands
-void init_session(const string& restart, const string& settings, 
+void init_session(const string& restart, const string& settings,
 		  Boolean try_source)
 {
     string init_commands = restart + settings;
@@ -512,7 +515,7 @@ void init_session(const string& restart, const string& settings,
 		string cmd = init_commands.before('\n');
 		init_commands = init_commands.after('\n');
 
-		if (!recording_defines && 
+		if (!recording_defines &&
 		    (is_file_cmd(cmd, gdb) || is_core_cmd(cmd)))
 		{
 		    // This is a `file' command that is not part of
@@ -717,7 +720,7 @@ void send_gdb_command(string cmd,
     // (`_Dbg_do_run' then mentions `--debugger') and when bashdb was
     // started as `bashdb SCRIPT' (`_Dbg_script' set).
     // TODO: remove once a fixed bashdb release is common.
-    if (gdb->type() == BASH && (is_run_cmd(cmd) || cmd == "restart" || cmd.contains("restart ", 0)))
+    if ((gdb->type() == BASH || gdb->type() == BASH) && (is_run_cmd(cmd) || cmd == "restart" || cmd.contains("restart ", 0)))
     {
         gdb_question("eval (( _Dbg_script )) "
                      "|| [[ \"$(declare -f _Dbg_do_run)\" == *--debugger* ]] "
@@ -759,7 +762,7 @@ void send_gdb_command(string cmd,
 	extra_data->refresh_threads = true;
     }
 
-    if (data_disp->count_data_displays() == 0 || 
+    if (data_disp->count_data_displays() == 0 ||
 	!gdb->has_display_command())
     {
 	// No displays
@@ -773,9 +776,9 @@ void send_gdb_command(string cmd,
 #endif
 	string arg = cmd.after(rxwhite);
 	strip_space(arg);
-	if (arg.empty() || 
-	    arg.contains('-', 0) || 
-	    arg.contains('+', 0) || 
+	if (arg.empty() ||
+	    arg.contains('-', 0) ||
+	    arg.contains('+', 0) ||
 	    arg.contains(rxlist_range))
 	{
 	    // Ordinary `list', `list +', `list -', or `list N, M'.
@@ -790,6 +793,7 @@ void send_gdb_command(string cmd,
 		switch (gdb->type())
 		{
 		case BASH:
+		case ZSH:
 		case GDB:
 		case MAKE:
 		    // Translate `list' to `info line'.
@@ -814,10 +818,10 @@ void send_gdb_command(string cmd,
 	abort_undo = false;
     }
 
-    if (!check || 
+    if (!check ||
 	gdb->recording() ||
-	is_nop_cmd(cmd) || 
-	is_graph_cmd(cmd) || 
+	is_nop_cmd(cmd) ||
+	is_graph_cmd(cmd) ||
 	(gdb->type() == GDB && starts_recording(cmd)))
     {
 	cmd_data->filter_disp = NoFilter;
@@ -861,7 +865,7 @@ void send_gdb_command(string cmd,
 	    cmd_data->graph_cmd = cmd;
 
 	    string base = cmd.after("graph ");
-	    if (is_apply_theme_cmd(base) || 
+	    if (is_apply_theme_cmd(base) ||
 		is_unapply_theme_cmd(base) ||
 		is_toggle_theme_cmd(base))
 	    {
@@ -870,8 +874,8 @@ void send_gdb_command(string cmd,
 		string pattern = theme.after(" ");
 		strip_space(pattern);
 		theme = theme.before(" ");
-		
-		cmd_data->undo_command = 
+
+		cmd_data->undo_command =
 		    data_disp->toggle_theme_cmd(theme, pattern);
 
 		cmd_data->undo_is_exec = false;
@@ -899,7 +903,7 @@ void send_gdb_command(string cmd,
 
 	if (gdb->has_display_command())
 	    extra_data->refresh_disp_info = true;
-	
+
 	switch (gdb->type())
 	{
 	case PERL:
@@ -917,6 +921,7 @@ void send_gdb_command(string cmd,
 	    break;
 
 	case BASH:
+	case ZSH:
 	    if (!is_reset_cmd)
 	    {
 		// We're restarting bash.  Make sure the state is preserved.
@@ -1171,7 +1176,7 @@ void send_gdb_command(string cmd,
     }
 
     if (cmd_data->new_exec_pos
-	|| extra_data->refresh_frame 
+	|| extra_data->refresh_frame
 	|| extra_data->refresh_data)
     {
 	// New program state: clear value cache
@@ -1310,10 +1315,10 @@ void send_gdb_command(string cmd,
 	if (extra_data->refresh_threads)
 	    cmds.push_back("info threads");
 	if (extra_data->refresh_data)
-	    extra_data->n_refresh_data = 
+	    extra_data->n_refresh_data =
 		data_disp->add_refresh_data_commands(cmds);
 	if (extra_data->refresh_user)
-	    extra_data->n_refresh_user = 
+	    extra_data->n_refresh_user =
 		data_disp->add_refresh_user_commands(cmds);
 	if (extra_data->refresh_disp_info)
 	    cmds.push_back(gdb->info_display_command());
@@ -1334,6 +1339,7 @@ void send_gdb_command(string cmd,
 	break;
 
     case BASH:
+    case ZSH:
     case PERL:
 	if (extra_data->refresh_pwd)
 	    cmds.push_back(gdb->pwd_command());
@@ -1344,10 +1350,10 @@ void send_gdb_command(string cmd,
 	if (extra_data->refresh_frame)
 	    cmds.push_back(gdb->frame_command());
 	if (extra_data->refresh_data)
-	    extra_data->n_refresh_data = 
+	    extra_data->n_refresh_data =
 		data_disp->add_refresh_data_commands(cmds);
 	if (extra_data->refresh_user)
-	    extra_data->n_refresh_user = 
+	    extra_data->n_refresh_user =
 		data_disp->add_refresh_user_commands(cmds);
 	if (extra_data->refresh_setting)
 	    cmds.push_back(show_command(cmd, gdb->type()));
@@ -1363,10 +1369,10 @@ void send_gdb_command(string cmd,
 	if (extra_data->refresh_frame)
 	    cmds.push_back(gdb->frame_command());
 	if (extra_data->refresh_data)
-	    extra_data->n_refresh_data = 
+	    extra_data->n_refresh_data =
 		data_disp->add_refresh_data_commands(cmds);
 	if (extra_data->refresh_user)
-	    extra_data->n_refresh_user = 
+	    extra_data->n_refresh_user =
 		data_disp->add_refresh_user_commands(cmds);
 	if (extra_data->refresh_setting)
 	    cmds.push_back(show_command(cmd, gdb->type()));
@@ -1496,7 +1502,7 @@ static void partial_answer_received(const string& answer, void *data)
 	// Filter position
 	cmd_data->pos_buffer->filter(ans);
 
-	if (cmd_data->pos_buffer->pos_found() || 
+	if (cmd_data->pos_buffer->pos_found() ||
 	    cmd_data->pos_buffer->partial_pos_found())
 	{
 	    if (cmd_data->position_timer != 0)
@@ -1511,9 +1517,9 @@ static void partial_answer_received(const string& answer, void *data)
 	    {
 		assert(cmd_data->position_timer == 0);
 
-		cmd_data->position_timer = 
+		cmd_data->position_timer =
 		    XtAppAddTimeOut(app_con, app_data.position_timeout,
-				    CancelPartialPositionCB, 
+				    CancelPartialPositionCB,
 				    XtPointer(cmd_data));
 	    }
 	}
@@ -1524,7 +1530,7 @@ static void partial_answer_received(const string& answer, void *data)
 	// Filter displays
 	cmd_data->disp_buffer->filter(ans);
 
-	if (cmd_data->disp_buffer->displays_found() || 
+	if (cmd_data->disp_buffer->displays_found() ||
 	    cmd_data->disp_buffer->partial_displays_found())
 	{
 	    if (cmd_data->display_timer != 0)
@@ -1539,7 +1545,7 @@ static void partial_answer_received(const string& answer, void *data)
 	    {
 		assert(cmd_data->display_timer == 0);
 
-		cmd_data->display_timer = 
+		cmd_data->display_timer =
 		    XtAppAddTimeOut(app_con, app_data.display_timeout,
 				    CancelPartialDisplayCB,
 				    XtPointer(cmd_data));
@@ -1597,20 +1603,27 @@ static void command_completed(void *data)
 
     if (!cmd_data->undo_command.empty())
     {
-	undo_buffer.add_command(cmd_data->undo_command, 
+	undo_buffer.add_command(cmd_data->undo_command,
 				cmd_data->undo_is_exec);
     }
 
     if (!cmd_data->init_perl.empty())
     {
-	init_session(cmd_data->init_perl, GDBAgent_PERL_settings, 
+	init_session(cmd_data->init_perl, GDBAgent_PERL_settings,
 		     app_data.source_init_commands);
 	start_done();
     }
 
     if (!cmd_data->init_bash.empty())
     {
-	init_session(cmd_data->init_bash, GDBAgent_BASH_settings, 
+	init_session(cmd_data->init_bash, GDBAgent_BASH_settings,
+		     app_data.source_init_commands);
+	start_done();
+    }
+
+    if (!cmd_data->init_zsh.empty())
+    {
+	init_session(cmd_data->init_bash, GDBAgent_ZSH_settings,
 		     app_data.source_init_commands);
 	start_done();
     }
@@ -1679,7 +1692,7 @@ static void command_completed(void *data)
     {
 	// Process graph command
 	string cmd = cmd_data->graph_cmd;
-	bool ok = handle_graph_cmd(cmd, cmd_data->user_answer, 
+	bool ok = handle_graph_cmd(cmd, cmd_data->user_answer,
 				   cmd_data->user_verbose,
 				   cmd_data->user_prompt);
 	if (!ok)
@@ -1726,6 +1739,7 @@ static void command_completed(void *data)
 	    case BASH:
 	    case GDB:
 	    case MAKE:
+	    case ZSH:
 		// GDB always issues file names on positions...
 		break;
 
@@ -1741,7 +1755,7 @@ static void command_completed(void *data)
 
 	if (cmd_data->new_exec_pos || cmd_data->new_frame_pos)
 	{
-	    source_view->show_execution_position(pos, cmd_data->new_exec_pos, 
+	    source_view->show_execution_position(pos, cmd_data->new_exec_pos,
 						 pos_buffer->signaled_found());
 	}
 	else
@@ -1789,7 +1803,7 @@ static void command_completed(void *data)
     // Process displays
     if (check && cmd_data->filter_disp != NoFilter)
     {
-	assert(cmd_data->filter_disp == TryFilter || 
+	assert(cmd_data->filter_disp == TryFilter ||
 	       gdb->has_display_command());
 
 	if (verbose)
@@ -1799,8 +1813,8 @@ static void command_completed(void *data)
 	    || cmd_data->disp_buffer->displays_found())
 	{
 	    string displays = cmd_data->disp_buffer->get_displays();
-	    const string not_my_displays = 
-		data_disp->process_displays(displays, 
+	    const string not_my_displays =
+		data_disp->process_displays(displays,
 					    cmd_data->disabling_occurred);
 
 	    if (verbose)
@@ -1898,7 +1912,7 @@ static bool read_displays(string arg, std::vector<int>& numbers, bool verbose)
 
 // Handle graph command in CMD, with WHERE_ANSWER being the GDB reply
 // to a `where 1' command; return true iff recognized
-static bool handle_graph_cmd(string& cmd, const string& where_answer, 
+static bool handle_graph_cmd(string& cmd, const string& where_answer,
 			     bool verbose, bool do_prompt)
 {
     string scope;
@@ -2023,7 +2037,7 @@ static bool handle_graph_cmd(string& cmd, const string& where_answer,
 	    // If no arg is given, apply command to all numbers
 	    if (numbers.size() == 0)
 		data_disp->get_all_display_numbers(numbers);
-	    
+
 	    if (is_delete_display_cmd(cmd))
 	    {
 		data_disp->delete_displaySQ(numbers, verbose, do_prompt);
@@ -2102,16 +2116,16 @@ bool is_known_command(const string& answer)
 	ans = ans.through('\n') + ans.from(last_nl + 1);
     }
 
-    if (gdb->type() == BASH) {
+    if (gdb->type() == BASH || gdb->type() == BASH) {
       // Note: Current versions of the bash don't use this.
       // This can be removed at some convenient cleanup point.
-      if (ans.contains("help subcommands fully not done")) 
+      if (ans.contains("help subcommands fully not done"))
 	return false;
     } else if (gdb->type() == PERL) {
-      if (ans.contains("is not a debugger command"))  
+      if (ans.contains("is not a debugger command"))
 	return false;
     }
-    
+
 
     if (ans.contains("program is not active")) // DBX
 	return true;
@@ -2131,7 +2145,7 @@ bool is_known_command(const string& answer)
     if (ans.contains("there is no running program")) // Ladebug
 	return true;
 
-    if (ans.contains("undefined command"))    // BASH, GDB, MAKE
+    if (ans.contains("undefined command"))    // BASH, GDB, MAKE, ZSH
 	return false;
 
     if (ans.contains("ambiguous command"))    // GDB
@@ -2299,6 +2313,7 @@ static void extra_completed (std::vector<string>& answers,
 	case BASH:
 	case MAKE:
 	case PERL:
+	case ZSH:
 	{
             // Clear caches and such
             string dummy = "";
@@ -2319,7 +2334,7 @@ static void extra_completed (std::vector<string>& answers,
 
     if (extra_data->refresh_breakpoints)
     {
-	source_view->process_info_bp(answers[qu_count++], 
+	source_view->process_info_bp(answers[qu_count++],
 				     extra_data->break_arg);
 	update_arg_buttons();
     }
@@ -2456,5 +2471,3 @@ static void AsyncAnswerHP(Agent *, void *, void *call_data)
     const string& answer = *((const string *)call_data);
     _gdb_out(answer);
 }
-
-

@@ -4,29 +4,29 @@
 // Copyright (C) 1996-1998 Technische Universitaet Braunschweig, Germany.
 // Copyright (C) 2000 Universitaet Passau, Germany.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char complete_rcsid[] = 
+char complete_rcsid[] =
     "$Id$";
 
 #include "complete.h"
@@ -72,14 +72,14 @@ static void uniq(string *a, int& size)
     for (int i = 1; i < size; i++)
 	if (a[i] != a[j - 1])
 	    a[j++] = a[i];
-    
+
     size = j;
 }
 
 // Info passed to reply functions
 struct CompletionInfo {
     Widget widget;		// Widget
-    XEvent *event;		// Event 
+    XEvent *event;		// Event
     string input;		// Current input
     string cmd;			// Current command
     string prefix;		// Current prefix
@@ -103,7 +103,7 @@ static void set_completion(const CompletionInfo& info, const string& completion)
 	private_gdb_output = true;
 
 	XmTextReplace(gdb_w, promptPosition,
-		      XmTextGetLastPosition(gdb_w), 
+		      XmTextGetLastPosition(gdb_w),
 		      XMST(completion.chars()));
 
 	private_gdb_output = false;
@@ -143,7 +143,7 @@ static void completion_done(const CompletionInfo& info)
 {
     if (XmIsTextField(info.widget))
     {
-	XmTextPosition last_pos = 
+	XmTextPosition last_pos =
 	    XmTextFieldGetLastPosition(info.widget);
 	XmTextFieldSetInsertionPosition(info.widget, last_pos);
 	XmTextFieldShowPosition(info.widget, last_pos);
@@ -151,7 +151,7 @@ static void completion_done(const CompletionInfo& info)
     }
     else if (XmIsText(info.widget))
     {
-	XmTextPosition last_pos = 
+	XmTextPosition last_pos =
 	    XmTextGetLastPosition(info.widget);
 	XmTextSetInsertionPosition(info.widget, last_pos);
 	XmTextShowPosition(info.widget, last_pos);
@@ -173,6 +173,7 @@ static string completion_command(const string& cmd)
     switch (gdb->type())
     {
     case BASH:
+    case ZSH:
     case GDB:
 	return "complete " + cmd;
 
@@ -214,7 +215,7 @@ static void complete(Widget w, XEvent *e, const string& input, string cmd)
     static int    last_completion_index = -1;
     static string last_completion       = string(char(-1));
 
-    if (completions_size > 0 
+    if (completions_size > 0
 	&& completions
 	&& !(completions[0].empty())
 	&& w == last_completion_w)
@@ -230,7 +231,7 @@ static void complete(Widget w, XEvent *e, const string& input, string cmd)
 	    next_completion = complete_single_completion(completions[0]);
 	}
 	else if (completions_size > 1
-		 && last_completion_index >= 0 
+		 && last_completion_index >= 0
 		 && input == complete_single_completion(
 		     completions[last_completion_index]))
 	{
@@ -293,7 +294,7 @@ static void complete(Widget w, XEvent *e, const string& input, string cmd)
     else if (XmIsText(w))
 	XmTextSetEditable(w, False);
     XmTextSetEditable(gdb_w, False);
-    
+
     gdb_command(complete_cmd, complete_reply, (void *)&info);
 
     completion_delay = new Delay;
@@ -362,7 +363,7 @@ static void complete_reply(const string& complete_answer, void *qu_data)
 	    {
 		// Show possible expansions in command window.
 		int skip = common_pfx.index(rxwhite, -1) + 1;
-	    
+
 		string insertion;
 		if (from_gdb_w)
 		    insertion += input;
@@ -375,7 +376,7 @@ static void complete_reply(const string& complete_answer, void *qu_data)
 		gdb_out(insertion);
 		gdb_out(gdb->prompt());
 
-		XmTextSetInsertionPosition(gdb_w, 
+		XmTextSetInsertionPosition(gdb_w,
 					   XmTextGetLastPosition(gdb_w));
 	    }
 	}
@@ -442,13 +443,13 @@ void complete_commandAct(Widget w, XEvent *e, String* args, Cardinal* num_args)
 
 
 // Complete GDB argument
-static void _complete_argAct(Widget w, 
-			     XEvent *e, 
-			     String* args, 
+static void _complete_argAct(Widget w,
+			     XEvent *e,
+			     String* args,
 			     Cardinal* num_args,
 			     bool tab)
 {
-    if ((tab && !app_data.global_tab_completion) 
+    if ((tab && !app_data.global_tab_completion)
 	|| (gdb->type() != GDB && gdb->type() != PERL)
 	|| !can_do_gdb_command())
     {

@@ -4,23 +4,23 @@
 // Written by Michael J. Eager <eager@gnu.org>
 //
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -117,7 +117,7 @@ int GDBAgent_PERL::write_cmd(const string& cmd)
 
 string GDBAgent_PERL::print_command(const char *expr, bool internal) const
 {
-    /* UNUSED */ (void (internal)); 
+    /* UNUSED */ (void (internal));
     string cmd = "x";
 
     if (strlen(expr) != 0) {
@@ -142,7 +142,7 @@ string GDBAgent_PERL::info_locals_command() const { return "V"; }
 
 string GDBAgent_PERL::pwd_command() const { return "p $ENV{'PWD'} || `pwd`"; }
 
-string GDBAgent_PERL::echo_command(const string& text) const 
+string GDBAgent_PERL::echo_command(const string& text) const
 {
     return "print DB::OUT " + quote(text, '\"');
 }
@@ -188,6 +188,7 @@ string GDBAgent_PERL::assign_command(const string& var, const string& expr) cons
     case LANGUAGE_PERL:
     case LANGUAGE_PHP:
     case LANGUAGE_PYTHON:	// FIXME: vrbl names can conflict with commands
+    case LANGUAGE_ZSH:
     case LANGUAGE_OTHER:
 	cmd += "=";
 	break;
@@ -214,7 +215,7 @@ string GDBAgent_PERL::assign_command(const string& var, const string& expr) cons
 // so, turn it OFF.
 
 string GDBAgent_PERL::clean_member_name (string member_name,
-                                        bool &strip_qualifiers) 
+                                        bool &strip_qualifiers)
 {
     if (member_name.contains('\'', 0) && member_name.contains('\'', -1))
     {
@@ -234,7 +235,7 @@ void GDBAgent_PERL::clean_history_line (string &line)
 }
 
 // Parse breakpoint info response
-void GDBAgent_PERL::parse_break_info (BreakPoint *bp, string &info) 
+void GDBAgent_PERL::parse_break_info (BreakPoint *bp, string &info)
 {
     // Actual parsing code is in BreakPoint
     bp->process_perl (info);
@@ -246,7 +247,7 @@ void GDBAgent_PERL::parse_break_info (BreakPoint *bp, string &info)
 // to increase the breakpoint number.  If ADDR is set, use ADDR as
 // (fake) address.  If COND is set, use COND as (fake) condition.
 // Return true iff successful.
-void GDBAgent_PERL::restore_breakpoint_command (std::ostream& os, 
+void GDBAgent_PERL::restore_breakpoint_command (std::ostream& os,
                         BreakPoint *bp, string pos, string num,
                         string cond, bool as_dummy)
 {

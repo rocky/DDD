@@ -32,4 +32,6 @@ extern char *GDBAgent_MAKE_init_commands;
 extern char *GDBAgent_MAKE_settings;
 extern char *GDBAgent_PERL_init_commands;
 extern char *GDBAgent_PERL_settings;
+extern char *GDBAgent_ZSH_init_commands;
+extern char *GDBAgent_ZSH_settings;
 

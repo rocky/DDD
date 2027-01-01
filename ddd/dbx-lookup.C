@@ -3,29 +3,29 @@
 
 // Copyright (C) 1996-1998 Technische Universitaet Braunschweig, Germany.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char dbx_lookup_rcsid[] = 
+char dbx_lookup_rcsid[] =
     "$Id$";
 
 #include "dbx-lookup.h"
@@ -75,6 +75,7 @@ string dbx_lookup(const string& func_name, bool silent)
 	break;
 
     case BASH:
+    case ZSH:
 	reply = gdb_question("l " + func_name, 0);
 	break;
 
@@ -107,6 +108,7 @@ string dbx_lookup(const string& func_name, bool silent)
     case BASH:
     case MAKE:
     case PERL:
+    case ZSH:
 	line = line_of_listing(reply, silent);
 	file = source_view->line_of_cursor();
 	file = file.before(':');
@@ -134,8 +136,8 @@ int line_of_listing(string& listing, bool silent)
 {
     string message;
     while (!listing.empty()
-	   && !listing.contains('>', 0) 
-	   && !listing.contains('*', 1) 
+	   && !listing.contains('>', 0)
+	   && !listing.contains('*', 1)
 	   && atoi(listing.chars()) == 0)
     {
 	message += listing.through('\n');

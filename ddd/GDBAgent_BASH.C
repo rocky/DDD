@@ -4,23 +4,23 @@
 // Written by Michael J. Eager <eager@gnu.org>
 //
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -95,14 +95,14 @@ void GDBAgent_BASH::cut_off_prompt(string& answer) const
     // Check for prompt at the end of the last line
     if (answer.contains(last_prompt, -1))
     {
-        answer = answer.before(int(answer.length()) - 
+        answer = answer.before(int(answer.length()) -
     			       int(last_prompt.length()));
     }
 }
 
 string GDBAgent_BASH::print_command(const char *expr, bool internal) const
 {
-    /* UNUSED */ (void (internal)); 
+    /* UNUSED */ (void (internal));
     string cmd = "x";
 
     if (strlen(expr) != 0) {
@@ -127,7 +127,7 @@ string GDBAgent_BASH::watch_command(const string& expr, WatchMode w) const
     return "";
 }
 
-string GDBAgent_BASH::echo_command(const string& text) const 
+string GDBAgent_BASH::echo_command(const string& text) const
 {
   return "print " + quote(text);
 }
@@ -176,6 +176,7 @@ string GDBAgent_BASH::assign_command(const string& var, const string& expr) cons
     switch (program_language())
     {
     case LANGUAGE_BASH:
+    case LANGUAGE_ZSH:
     case LANGUAGE_C:
     case LANGUAGE_FORTRAN:
     case LANGUAGE_JAVA:
@@ -198,7 +199,7 @@ string GDBAgent_BASH::assign_command(const string& var, const string& expr) cons
 }
 
 // Parse breakpoint info response
-void GDBAgent_BASH::parse_break_info (BreakPoint *bp, string &info) 
+void GDBAgent_BASH::parse_break_info (BreakPoint *bp, string &info)
 {
     // Actual parsing code is in BreakPoint
     // Handle this like GDB
@@ -206,7 +207,7 @@ void GDBAgent_BASH::parse_break_info (BreakPoint *bp, string &info)
 }
 
 // Same as GDBAgent_GDB::restore_breakpoint_command()
-void GDBAgent_BASH::restore_breakpoint_command (std::ostream& os, 
+void GDBAgent_BASH::restore_breakpoint_command (std::ostream& os,
                         BreakPoint *bp, string pos, string num,
                         string cond, bool as_dummy)
 {

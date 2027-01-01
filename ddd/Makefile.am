@@ -9,25 +9,25 @@
 # Written by Andreas Zeller <zeller@gnu.org>.
 #
 # Copyright (C) 2001-2004, 2006 Free Software Foundation, USA.
-# 
+#
 # This file is part of DDD.
-# 
+#
 # DDD is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public
 # License as published by the Free Software Foundation; either
 # version 3 of the License, or (at your option) any later version.
-# 
+#
 # DDD is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 # See the GNU General Public License for more details.
-# 
+#
 # You should have received a copy of the GNU General Public
 # License along with DDD -- see the file COPYING.
 # If not, see <http://www.gnu.org/licenses/>.
-# 
+#
 # DDD is the data display debugger.
-# For details, see the DDD World-Wide-Web page, 
+# For details, see the DDD World-Wide-Web page,
 # `http://www.gnu.org/software/ddd/',
 # or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -514,6 +514,8 @@ DDD_SRC = \
 	GDBAgent_MAKE.h \
 	GDBAgent_PERL.C \
 	GDBAgent_PERL.h \
+	GDBAgent_ZSH.C \
+	GDBAgent_ZSH.h \
 	HelpCB.C     \
 	HelpCB.h     \
 	HistoryD.C   \
@@ -581,7 +583,7 @@ LIBM       = @LIBM@
 LIBC       = @LIBC@
 # Socket library (-lsocket)
 #LIBSOCKET  = @LIBSOCKET@
-LIBSOCKET  = 
+LIBSOCKET  =
 # NSL library (-lnsl)
 LIBNSL     = @LIBNSL@
 # Additional libraries required for non-X programs (-lsocket -lnsl)
@@ -730,7 +732,7 @@ $(top_builddir)/ddd/default.xml: $(srcdir)/defconfig.xml
 	cp $(srcdir)/defconfig.xml $@
 
 $(srcdir)/x11/Ddd.in: $(srcdir)/../m4/Ddd.in.m4 $(srcdir)/../m4/tips.m4 \
-	$(srcdir)/../m4/macros.m4 $(srcdir)/../m4/colors.m4 
+	$(srcdir)/../m4/macros.m4 $(srcdir)/../m4/colors.m4
 	$(M4) -D srcdir=$(srcdir) $(srcdir)/../m4/Ddd.in.m4 $(srcdir)/../m4/tips.m4 \
 	  | $(DELETE_CR) > $@
 
@@ -1046,7 +1048,7 @@ XPM_ICONS = \
 	$(srctoolbardir)/uncluster.xpm \
 	$(srctoolbardir)/undisplay.xpm \
 	$(srctoolbardir)/unwatch.xpm \
-	$(srctoolbardir)/watch.xpm 
+	$(srctoolbardir)/watch.xpm
 
 # XPMXX icons (insensitive XPM icons) are derived from XBM sources
 XPM_XX_ICONS = \
@@ -1075,7 +1077,7 @@ XPM_XX_ICONS = \
 	$(toolbardir)/uncluster.xpmxx \
 	$(toolbardir)/undisplay.xpmxx \
 	$(toolbardir)/unwatch.xpmxx \
-	$(toolbardir)/watch.xpmxx 
+	$(toolbardir)/watch.xpmxx
 
 
 # All icons
@@ -1171,7 +1173,7 @@ $(htmldir)/ddd.html $(htmldir)/ddd-themes.html: $(JPG_IMAGES) \
 # Manual page
 man_MANS = ddd.1
 
-ddd.1:	ddd.man 
+ddd.1:	ddd.man
 	cp ddd.man ddd.1
 
 xmldir = $(datarootdir)/ddd-@VERSION@
@@ -1224,7 +1226,7 @@ GSOPT = -q -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -dCompatibilityLevel=1.4
 	$(GS) $(GSOPT) -o $@ $@.tmp.pdf
 	rm $@.tmp.pdf
 
-%.jpg: %.fig 
+%.jpg: %.fig
 	@-test -d $(buildpicdir) || mkdir $(buildpicdir)
 	$(FIG2JPG) $< $@
 
@@ -1405,7 +1407,7 @@ PROG_STUFF = vsl-lex.L vsl-lex.C \
 	     $(srcdir)/ddd.info \
              xlibdir.txt xlibdir.C header.str \
 	     trailer.str $(srcdir)/eps-code.x eps-code.h \
-	     .gdbinit $(ICONS) 
+	     .gdbinit $(ICONS)
 
 # Additional files to be included in the distribution.
 DIST_STUFF = $(srcdir)/header.ps $(srcdir)/trailer.ps \

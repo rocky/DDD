@@ -6,25 +6,25 @@
 // Copyright (C) 2001, 2003, 2005 Free Software Foundation, Inc.
 // Written by Dorothea Luetkehaus <luetke@ips.cs.tu-bs.de>
 // and Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
@@ -127,13 +127,13 @@ BreakPoint::BreakPoint(string& info_output, const string& arg,
 }
 
 
-// Parse the output of a a gdb "info break" line. This routine is 
+// Parse the output of a a gdb "info break" line. This routine is
 // also used for BASH, MAKE and possibly others (e.g. DBG, PYDB)
 //
 // Sample gdb info output:
 // 1   breakpoint     keep y   0x080696fa in main at ddd.C:3160
 //
-// Sample bashdb output: 
+// Sample bashdb output:
 // 1   breakpoint     keep y   /etc/init.d/network:20
 
 void BreakPoint::process_gdb(string& info_output)
@@ -143,7 +143,7 @@ void BreakPoint::process_gdb(string& info_output)
     const string word1 = info_output.before('\n');
     const string word2 = word1.after(rxblanks_or_tabs);
 
-    if (word1.contains("watchpoint", 0) || 
+    if (word1.contains("watchpoint", 0) ||
 	word2.contains("watchpoint", 0))
     {
 	mytype = WATCHPOINT;
@@ -156,7 +156,7 @@ void BreakPoint::process_gdb(string& info_output)
 	else
 	    mywatch_mode = WATCH_CHANGE;
     }
-    else if (word1.contains("breakpoint", 0) || 
+    else if (word1.contains("breakpoint", 0) ||
 	     word2.contains("breakpoint", 0))
     {
 	mytype = BREAKPOINT;
@@ -723,6 +723,7 @@ X(ADA_FALSE,"FALSE")
     case LANGUAGE_MAKE:
     case LANGUAGE_PYTHON:
     case LANGUAGE_OTHER:
+    case LANGUAGE_ZSH:
 	return Falses[C_FALSE];
 
     case LANGUAGE_PERL:
@@ -777,6 +778,7 @@ X(PYTHON_AND," and ")
     case LANGUAGE_MAKE:
     case LANGUAGE_JAVA:
     case LANGUAGE_PHP:
+    case LANGUAGE_ZSH:
     case LANGUAGE_OTHER:
 	return Ands[C_AND];
 
@@ -1549,6 +1551,7 @@ void enable(const std::vector<int>& nrs)
         switch(gdb->type())
         {
         case BASH:
+        case ZSH:
         case GDB:
         case MAKE:
             if (!has_nr(info_output))

@@ -393,6 +393,10 @@ String SourceCode::read_from_gdb(const string& file_name, long& length,
         command = "";
         break;
 
+    case ZSH:
+        command = "list 1," HUGE_LINE_NUMBER;
+        break;
+
     case DEBUGGER_INVALID:
         break;
     }
@@ -872,7 +876,8 @@ string SourceCode::get_source_name(string filename)
         break;
 
     case BASH:
-        // bashdb resolves relative file names against its working
+    case ZSH:
+        // bashdb and zshdb resolve relative file names against its working
         // directory, not against the loaded scripts, so a base name
         // only works if the script is in the current directory.
         source = full_path(filename);
@@ -902,5 +907,3 @@ string SourceCode::current_source_name()
 {
     return get_source_name("");
 }
-
-

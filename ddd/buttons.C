@@ -5,29 +5,29 @@
 // Copyright (C) 2000-2001 Universitaet Passau, Germany.
 // Copyright (C) 2001, 2003 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char buttons_rcsid[] = 
+char buttons_rcsid[] =
     "$Id$";
 
 #include "buttons.h"
@@ -95,8 +95,8 @@ int max_value_doc_length = 128;
 // Button callbacks
 //-----------------------------------------------------------------------------
 
-static void YnButtonCB(Widget dialog, 
-		       XtPointer client_data, 
+static void YnButtonCB(Widget dialog,
+		       XtPointer client_data,
 		       XtPointer call_data)
 {
     _gdb_out(string(STATIC_CAST(char *,client_data)) + '\n');
@@ -130,7 +130,7 @@ static void showDocumentationInStatusLine(const MString& doc)
 	    else
 	    {
 		// Message has been overwritten.
-#if 0 
+#if 0
 		// This is a button effect, hence clear the message.
 		set_status("");
 #endif
@@ -243,6 +243,7 @@ static string gdbSettingsValue(const string& command)
     switch (gdb->type())
     {
     case BASH:
+    case ZSH:
     case GDB:
     case MAKE:
 	if (command.contains("set ", 0))
@@ -373,7 +374,7 @@ string assignment_value(const string& expr)
 	    value[member_name_index - 1] == ',')
 	{
 	    // Keep the space after ','
-	    while (member_name_index < eq_index && 
+	    while (member_name_index < eq_index &&
 		   isspace(value[member_name_index]))
 		member_name_index++;
 	}
@@ -398,7 +399,7 @@ static void strip_through(string& s, const string& key)
 static XmTextPosition textPosOfEvent(Widget widget, XEvent *event)
 {
     Utf8Pos startpos, endpos;
-    string expr = 
+    string expr =
 	source_view->get_word_at_event(widget, event, startpos, endpos);
 
 #if 0				// We might point at a text breakpoint
@@ -410,13 +411,13 @@ static XmTextPosition textPosOfEvent(Widget widget, XEvent *event)
 }
 
 // Get tip string for text widget WIDGET.
-static MString gdbDefaultValueText(Widget widget, XEvent *event, 
+static MString gdbDefaultValueText(Widget widget, XEvent *event,
 				   bool for_documentation)
 {
     assert (XmIsText(widget)||XmhIsColorTextView(widget));
 
     Utf8Pos startpos, endpos;
-    string expr = 
+    string expr =
 	source_view->get_word_at_event(widget, event, startpos, endpos);
 
 #if LOG_VALUE_TIPS
@@ -424,7 +425,7 @@ static MString gdbDefaultValueText(Widget widget, XEvent *event,
 #endif
 
     // If we're at a breakpoint, return appropriate help
-    MString bp_help = 
+    MString bp_help =
 	source_view->help_on_pos(widget, startpos, endpos, for_documentation);
 
     if (bp_help.xmstring() == 0 && expr.empty())
@@ -435,8 +436,8 @@ static MString gdbDefaultValueText(Widget widget, XEvent *event,
     // Otherwise, we might point at `i++' or `f()' and have weird side
     // effects.
     MString clear = for_documentation ? rm(" ") : MString(0, true);
-    if (bp_help.xmstring() == 0 && !expr.matches(rxchain) 
-	&& !(BASH == gdb->type() || MAKE == gdb->type()))
+    if (bp_help.xmstring() == 0 && !expr.matches(rxchain)
+	&& !(BASH == gdb->type() || (ZSH == gdb->type() || MAKE == gdb->type())))
 	return clear;
 
     // Change EVENT such that the popup tip will remain at the same
@@ -446,8 +447,8 @@ static MString gdbDefaultValueText(Widget widget, XEvent *event,
     if (XmhIsColorTextView(widget))
 	res = XmhColorTextViewPosToXY(widget, startpos, &x, &y);
     else
-	res = XmTextPosToXY(widget, startpos, &x, &y);	
-	
+	res = XmTextPosToXY(widget, startpos, &x, &y);
+
     if (res)
     {
 	switch (event->type)
@@ -530,7 +531,7 @@ static MString gdbDefaultValueText(Widget widget, XEvent *event,
 }
 
 // Get tip string for button widget WIDGET.
-static MString gdbDefaultButtonText(Widget widget, XEvent *, 
+static MString gdbDefaultButtonText(Widget widget, XEvent *,
 				    bool for_documentation)
 {
     MString bp_help = source_view->help_on_glyph(widget, for_documentation);
@@ -549,7 +550,7 @@ static MString gdbDefaultButtonText(Widget widget, XEvent *,
     if (base.contains(' '))
 	base = command.before(' ');
 
-    if (help_name.length() == 2 && 
+    if (help_name.length() == 2 &&
 	help_name[0] == 'r' && isdigit(help_name[1]))
     {
 	// Return help on `recent file' item
@@ -609,7 +610,7 @@ static MString gdbDefaultButtonText(Widget widget, XEvent *,
 	    strip_leading_space(tip);
 	}
     }
-    
+
     strip_through(tip, " # ");
     strip_through(tip, " - ");
 
@@ -634,7 +635,7 @@ static MString gdbDefaultButtonText(Widget widget, XEvent *,
 }
 
 
-static MString gdbDefaultText(Widget widget, XEvent *event, 
+static MString gdbDefaultText(Widget widget, XEvent *event,
 			      bool for_documentation)
 {
     if (XmIsText(widget)||XmhIsColorTextView(widget))
@@ -683,7 +684,7 @@ static void VerifyButtonWorkProc(XtPointer client_data, XtIntervalId *id)
 	}
 
 	XtCallbackList callbacks = 0;
-	XtVaGetValues(button, 
+	XtVaGetValues(button,
 		      XmNactivateCallback, &callbacks,
 		      XtPointer(0));
 
@@ -700,9 +701,9 @@ static void VerifyButtonWorkProc(XtPointer client_data, XtIntervalId *id)
 	    if (!cmd.empty())
 	    {
 		int next_invocation = 0;
-		XtAppContext app_context = 
+		XtAppContext app_context =
 		    XtWidgetToApplicationContext(button);
-		
+
 		string answer;
 		if (!emptyCommandQueue())
 		{
@@ -727,7 +728,7 @@ static void VerifyButtonWorkProc(XtPointer client_data, XtIntervalId *id)
 		}
 
 		verify_id = XtAppAddTimeOut(app_context, next_invocation,
-					    VerifyButtonWorkProc, 
+					    VerifyButtonWorkProc,
 					    client_data);
 		return;
 	    }
@@ -756,7 +757,7 @@ void verify_button(Widget button)
 #endif
 
     buttons_to_be_verified.push_back(button);
-    XtAddCallback(button, XtNdestroyCallback, 
+    XtAddCallback(button, XtNdestroyCallback,
 		  DontVerifyButtonCB, XtPointer(0));
 
     // Procedure id
@@ -764,7 +765,7 @@ void verify_button(Widget button)
     if (verify_id == 0)
     {
 	verify_id = XtAppAddTimeOut(XtWidgetToApplicationContext(button),
-				    0, VerifyButtonWorkProc, 
+				    0, VerifyButtonWorkProc,
 				    XtPointer(&verify_id));
     }
 }
@@ -788,10 +789,10 @@ void refresh_buttons()
     for (i = 0; i < int(down_buttons.size()); i++)
 	set_sensitive(down_buttons[i], source_view->can_go_down());
     for (i = 0; i < int(undo_buttons.size()); i++)
-	set_sensitive(undo_buttons[i], 
+	set_sensitive(undo_buttons[i],
 		      undo_buffer.undo_action() != NO_GDB_ANSWER);
     for (i = 0; i < int(redo_buttons.size()); i++)
-	set_sensitive(redo_buttons[i], 
+	set_sensitive(redo_buttons[i],
 		      undo_buffer.redo_action() != NO_GDB_ANSWER);
     for (i = 0; i < int(edit_buttons.size()); i++)
 	set_sensitive(edit_buttons[i], source_view->have_source());
@@ -813,7 +814,7 @@ static void register_button(WidgetArray& arr, Widget w)
 }
 
 // Create a button work area from BUTTON_LIST named NAME
-Widget make_buttons(Widget parent, const char *name, 
+Widget make_buttons(Widget parent, const char *name,
 		    const _XtString button_list)
 {
     Arg args[10];
@@ -957,9 +958,9 @@ void set_buttons(Widget buttons, const _XtString _button_list, bool manage)
 
 	if (foundLabel.str() == name)
 	{
-	    // User did not specify a specific labelString - 
+	    // User did not specify a specific labelString -
 	    // use the specified button command as label
-	    XtVaSetValues(button, 
+	    XtVaSetValues(button,
 			  XmNlabelString, label.xmstring(), XtPointer(0));
 	}
 
@@ -1034,10 +1035,10 @@ void set_buttons(Widget buttons, const _XtString _button_list, bool manage)
 	    XtQueryGeometry(buttons, (XtWidgetGeometry *)0, &size);
 
 	    XtVaSetValues(buttons,
-			  XmNpaneMinimum, size.height, 
+			  XmNpaneMinimum, size.height,
 			  XmNpaneMaximum, size.height,
 			  XtPointer(0));
-	    
+
 	    manage_paned_child(buttons);
 	}
 	else
@@ -1143,7 +1144,7 @@ static void ResetTextCB(Widget, XtPointer, XtPointer)
 
 static void ChangeTextCB(Widget w, XtPointer client_data, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
     ChangeTextInfo *info = (ChangeTextInfo *)client_data;
 
@@ -1156,7 +1157,7 @@ static void ChangeTextCB(Widget w, XtPointer client_data, XtPointer call_data)
 
 	const string str = normalize(*info->str);
 	XmTextSetString(info->text, XMST(str.chars()));
-	XtAddCallback(info->dialog, XmNhelpCallback, 
+	XtAddCallback(info->dialog, XmNhelpCallback,
 		      HelpOnThisCB, XtPointer(w));
 
 	if (info->shortcuts)
@@ -1166,22 +1167,22 @@ static void ChangeTextCB(Widget w, XtPointer client_data, XtPointer call_data)
     }
     else
     {
-	XtRemoveCallback(info->dialog, XmNhelpCallback, 
+	XtRemoveCallback(info->dialog, XmNhelpCallback,
 			 HelpOnThisCB, XtPointer(w));
     }
 }
 
 static void SetVerifyButtonsCB(Widget, XtPointer, XtPointer call_data)
 {
-    XmToggleButtonCallbackStruct *cbs = 
+    XmToggleButtonCallbackStruct *cbs =
 	(XmToggleButtonCallbackStruct *)call_data;
 
     app_data.verify_buttons = cbs->set;
 }
 
 
-static Widget add_button(const _XtString name, 
-			 Widget dialog, Widget buttons, 
+static Widget add_button(const _XtString name,
+			 Widget dialog, Widget buttons,
 			 Widget text, Widget vfy,
 			 const _XtString& str, bool shortcuts = false)
 {
@@ -1197,7 +1198,7 @@ static Widget add_button(const _XtString name,
     info->vfy       = vfy;
     info->shortcuts = shortcuts;
 
-    XtAddCallback(button, XmNvalueChangedCallback, ChangeTextCB, 
+    XtAddCallback(button, XmNvalueChangedCallback, ChangeTextCB,
 		  XtPointer(info));
 
     return button;
@@ -1212,12 +1213,12 @@ static void create_buttons_dialog(Widget parent)
     Cardinal arg = 0;
     XtSetArg(args[arg], XmNvisibleItemCount, 0); arg++;
     XtSetArg(args[arg], XmNautoUnmanage, False); arg++;
-    buttons_dialog = 
-	verify(XmCreatePromptDialog(find_shell(parent), 
+    buttons_dialog =
+	verify(XmCreatePromptDialog(find_shell(parent),
 				    XMST("edit_buttons"), args, arg));
 
     XtAddCallback(buttons_dialog, XmNokCallback,     SetTextCB, 0);
-    XtAddCallback(buttons_dialog, XmNokCallback,     
+    XtAddCallback(buttons_dialog, XmNokCallback,
 		  UnmanageThisCB, buttons_dialog);
     XtAddCallback(buttons_dialog, XmNapplyCallback,  SetTextCB, 0);
     XtAddCallback(buttons_dialog, XmNcancelCallback, ResetTextCB, 0);
@@ -1226,7 +1227,7 @@ static void create_buttons_dialog(Widget parent)
 					 XmDIALOG_APPLY_BUTTON));
     XtUnmanageChild(XmSelectionBoxGetChild(buttons_dialog,
 					   XmDIALOG_SELECTION_LABEL));
-    XtUnmanageChild(XmSelectionBoxGetChild(buttons_dialog, 
+    XtUnmanageChild(XmSelectionBoxGetChild(buttons_dialog,
 					   XmDIALOG_TEXT));
     Delay::register_shell(buttons_dialog);
 
@@ -1235,7 +1236,7 @@ static void create_buttons_dialog(Widget parent)
     XtSetArg(args[arg], XmNmarginHeight, 0); arg++;
     XtSetArg(args[arg], XmNborderWidth,  0); arg++;
     XtSetArg(args[arg], XmNadjustMargin, False); arg++;
-    Widget box = 
+    Widget box =
 	verify(XmCreateRowColumn(buttons_dialog, XMST("box"), args, arg));
     XtManageChild(box);
 
@@ -1244,7 +1245,7 @@ static void create_buttons_dialog(Widget parent)
     XtSetArg(args[arg], XmNmarginHeight, 0); arg++;
     XtSetArg(args[arg], XmNborderWidth,  0); arg++;
     XtSetArg(args[arg], XmNalignment, XmALIGNMENT_BEGINNING); arg++;
-    shortcut_label = verify(XmCreateLabel(box, 
+    shortcut_label = verify(XmCreateLabel(box,
 					  XMST("shortcuts"), args, arg));
     XtManageChild(shortcut_label);
 
@@ -1253,7 +1254,7 @@ static void create_buttons_dialog(Widget parent)
     XtSetArg(args[arg], XmNmarginHeight, 0); arg++;
     XtSetArg(args[arg], XmNborderWidth,  0); arg++;
     XtSetArg(args[arg], XmNorientation,  XmHORIZONTAL); arg++;
-    button_box = 
+    button_box =
 	verify(XmCreateRadioBox(box, XMST("buttons"), args, arg));
     XtManageChild(button_box);
 
@@ -1263,24 +1264,24 @@ static void create_buttons_dialog(Widget parent)
 
     if (!app_data.retro_style)
         modernize_scrollbar(text);
- 
+
     XtManageChild(text);
 
     arg = 0;
     XtSetArg(args[arg], XmNset, app_data.verify_buttons); arg++;
-    Widget vfy = verify(XmCreateToggleButton(box, 
+    Widget vfy = verify(XmCreateToggleButton(box,
 					     XMST("verify"), args, arg));
     XtManageChild(vfy);
     XtAddCallback(vfy, XmNvalueChangedCallback, SetVerifyButtonsCB, 0);
     XtAddCallback(vfy, XmNvalueChangedCallback, SetTextCB, 0);
 
-    console_w = 
+    console_w =
 	add_button("console", buttons_dialog, button_box, text, vfy,
 		   app_data.console_buttons);
-    Widget source_w = 
+    Widget source_w =
 	add_button("source", buttons_dialog, button_box, text, vfy,
 		   app_data.source_buttons);
-    Widget data_w = 
+    Widget data_w =
 	add_button("data", buttons_dialog, button_box, text, vfy,
 		   app_data.data_buttons);
 
@@ -1295,14 +1296,15 @@ static void create_buttons_dialog(Widget parent)
     switch (gdb->type())
     {
     case BASH: str = &app_data.bash_display_shortcuts; break;
+    case ZSH: str = &app_data.bash_display_shortcuts; break;
     case GDB:  str = &app_data.gdb_display_shortcuts;  break;
     case MAKE: str = &app_data.make_display_shortcuts; break;
     case PERL: str = &app_data.perl_display_shortcuts; break;
     case DEBUGGER_INVALID: break;
     }
 
-    shortcut_w = 
-	add_button("shortcuts", buttons_dialog, button_box, text, vfy, 
+    shortcut_w =
+	add_button("shortcuts", buttons_dialog, button_box, text, vfy,
 		   *str, true);
 
     XmToggleButtonSetState(source_w, True, False);
@@ -1325,7 +1327,7 @@ void dddEditButtonsCB(Widget w, XtPointer, XtPointer)
     XtUnmanageChild(shortcut_w);
     XtUnmanageChild(shortcut_label);
 
-    XtVaSetValues(XtParent(buttons_dialog), XmNtitle, 
+    XtVaSetValues(XtParent(buttons_dialog), XmNtitle,
 		  DDD_NAME ": Button Editor", XtPointer(0));
 
     manage_and_raise(buttons_dialog);
@@ -1345,7 +1347,7 @@ void dddEditShortcutsCB(Widget w, XtPointer, XtPointer)
     XtManageChild(shortcut_label);
     XtUnmanageChild(button_box);
 
-    XtVaSetValues(XtParent(buttons_dialog), XmNtitle, 
+    XtVaSetValues(XtParent(buttons_dialog), XmNtitle,
 		  DDD_NAME ": Shortcut Editor", XtPointer(0));
 
     manage_and_raise(buttons_dialog);
@@ -1371,6 +1373,7 @@ void refresh_button_editor()
     switch (gdb->type())
     {
     case BASH: str = &app_data.bash_display_shortcuts; break;
+    case ZSH: str = &app_data.bash_display_shortcuts; break;
     case GDB:  str = &app_data.gdb_display_shortcuts;  break;
     case MAKE: str = &app_data.make_display_shortcuts; break;
     case PERL: str = &app_data.perl_display_shortcuts; break;
@@ -1390,7 +1393,7 @@ void refresh_button_editor()
 
 static void nop(Widget, XtPointer, XtPointer) {}
 
-static MMDesc desc[] = 
+static MMDesc desc[] =
 {
     { "", MMFlatPush, { nop, 0 }, 0, 0, 0, 0 },
     MMEnd

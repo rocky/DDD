@@ -5,29 +5,29 @@
 // Copyright (C) 2000 Universitaet Passau, Germany.
 // Copyright (C) 2003 Free Software Foundation, Inc.
 // Written by Andreas Zeller <zeller@gnu.org>.
-// 
+//
 // This file is part of DDD.
-// 
+//
 // DDD is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public
 // License as published by the Free Software Foundation; either
 // version 3 of the License, or (at your option) any later version.
-// 
+//
 // DDD is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public
 // License along with DDD -- see the file COPYING.
 // If not, see <http://www.gnu.org/licenses/>.
-// 
+//
 // DDD is the data display debugger.
-// For details, see the DDD World-Wide-Web page, 
+// For details, see the DDD World-Wide-Web page,
 // `http://www.gnu.org/software/ddd/',
 // or send a mail to the DDD developers <ddd@gnu.org>.
 
-char exectty_rcsid[] = 
+char exectty_rcsid[] =
     "$Id$";
 
 #include "exectty.h"
@@ -146,10 +146,10 @@ static void launch_separate_tty(string& ttyname, pid_t& pid, string& term,
     {
         Arg args[10];
         Cardinal arg = 0;
-        XtSetArg(args[arg], XmNdialogStyle, 
+        XtSetArg(args[arg], XmNdialogStyle,
                  XmDIALOG_FULL_APPLICATION_MODAL); arg++;
-        dialog = verify(XmCreateWorkingDialog(find_shell(origin), 
-                                              XMST("launch_tty_dialog"), 
+        dialog = verify(XmCreateWorkingDialog(find_shell(origin),
+                                              XMST("launch_tty_dialog"),
                                               args, arg));
         if (!app_data.retro_style)
         {
@@ -159,7 +159,7 @@ static void launch_separate_tty(string& ttyname, pid_t& pid, string& term,
         }
         XtUnmanageChild(XmMessageBoxGetChild(dialog,
                                              XmDIALOG_OK_BUTTON));
-        XtUnmanageChild(XmMessageBoxGetChild(dialog, 
+        XtUnmanageChild(XmMessageBoxGetChild(dialog,
                                              XmDIALOG_HELP_BUTTON));
         XtAddCallback(dialog, XmNcancelCallback, CancelTTYCB,
                       XtPointer(&canceled));
@@ -179,8 +179,8 @@ static void launch_separate_tty(string& ttyname, pid_t& pid, string& term,
     ttyname = "";
     pid     = -1;
 
-    string command = 
-        
+    string command =
+
         // Set up a temporary file in TMP.
         "tmp=${TMPDIR-/tmp}/ddd$$; export tmp; "
 
@@ -257,7 +257,7 @@ static void launch_separate_tty(string& ttyname, pid_t& pid, string& term,
     {
         if (!canceled)
         {
-            post_error("The execution window could not be started.", 
+            post_error("The execution window could not be started.",
                        "tty_exec_error", origin);
         }
 
@@ -324,7 +324,7 @@ static int set_term_env(const string& cmd, const string& term_type,
     {
         if (!silent)
         {
-            post_warning(string("Cannot set terminal type to ") 
+            post_warning(string("Cannot set terminal type to ")
                          + quote(term_type), "tty_type_error", origin);
         }
     }
@@ -423,6 +423,7 @@ static int gdb_set_tty(string tty_name = "",
 
         case BASH:
         case MAKE:
+        case ZSH:
         case DEBUGGER_INVALID:
             // No way to set environment variables
             break;
@@ -462,7 +463,7 @@ static void add_rc_redirection(string& gdb_redirection,
 {
     // rc (from tim@pipex.net)
     bool stdout_redirected = has_redirection(args, ">");
-    bool stderr_redirected = 
+    bool stderr_redirected =
         has_redirection(args, "2>") || has_redirection(args, ">[2");
 
     if (!stdout_redirected && !stderr_redirected)
@@ -565,7 +566,8 @@ static void redirect_process(string& command,
         }
 
         case BASH:
-            break;                        // No redirection in BASH (for now)
+        case ZSH:
+            break;                        // No redirection in BASH or zsh(for now)
 
         case MAKE:
             break;                        // No redirection in MAKE (for now)
@@ -779,13 +781,13 @@ void startup_exec_tty(string& command, Widget origin)
 {
     bool started = false;
 
-    if (app_data.separate_exec_window 
+    if (app_data.separate_exec_window
         && separate_tty_pid >= 0
         && can_do_gdb_command()
         && gdb->has_redirection())
     {
         // Launch separate tty if not running
-        launch_separate_tty(separate_tty_name, 
+        launch_separate_tty(separate_tty_name,
                             separate_tty_pid,
                             separate_tty_term,
                             separate_tty_window,
@@ -858,7 +860,7 @@ void kill_exec_tty(bool killed)
         if (remote_gdb())
         {
             std::ostringstream os;
-            os << "kill -" << SIGHUP << " " << separate_tty_pid 
+            os << "kill -" << SIGHUP << " " << separate_tty_pid
                << " >/dev/null </dev/null 2>&1 &";
             Agent agent(sh_command(string(os)));
             agent.start();
